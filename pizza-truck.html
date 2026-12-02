@@ -2621,7 +2621,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;back
   const safe = (n, f) => { try { f(); } catch (e) { console.error('[polish7] ' + n + ' failed:', e); } };
   // A wrapper that throws is switched off for good (and logged); the previous behaviour is used instead.
   const guard = (orig, fn, name) => { let bad = false; return (...a) => { if (!bad) { try { return fn(...a); } catch (e) { bad = true; console.error('[polish7] ' + name + ' disabled:', e); } } return orig(...a); }; };
-  const O = { newOrder, updateTop, snapshot, applySnapshot, runAct, interact, tipFor, updatePrompt, makeItemMesh, updatePizzaMesh, tickFloorItems, cookU: modes.cook.update, driveU: modes.drive.update, win: stationActs.window, crate: stationActs.crate };
+  const O = { newOrder, updateTop, snapshot, applySnapshot, runAct, interact, tipFor, updatePrompt, makeItemMesh, updatePizzaMesh, tickFloorItems, renderLobby, broadcastLobby, clientMsg, cookU: modes.cook.update, driveU: modes.drive.update, win: stationActs.window, crate: stationActs.crate };
 
   // ---- tuning ----
   const HANDS_CLICKS = 3, CLOTH_CLICKS = 2, CLOTH_MAX = 4;                                    // hard: sink clicks, cloth wash clicks, scrubs before the cloth is too dirty
@@ -2735,10 +2735,23 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;back
   // ---------- Difficulty: Easy / Normal / Hard ----------
   safe('difficulty', () => {
     try { const v = localStorage.getItem('pizzatruck_diff'); diff = ['easy', 'normal', 'hard'].includes(v) ? v : localStorage.getItem('pizzatruck_hard') === '1' ? 'hard' : 'normal'; } catch {}
-    const LABEL = { easy: 'Easy', normal: 'Normal', hard: 'HARD' }, btn = document.createElement('button'); btn.id = 'bHard'; btn.className = 'alt';
-    const paint = () => { btn.textContent = 'Difficulty: ' + LABEL[diff]; };
-    btn.onclick = e => { try { if (e) e.stopPropagation(); diff = diff === 'easy' ? 'normal' : diff === 'normal' ? 'hard' : 'easy'; paint(); syncStations(); localStorage.setItem('pizzatruck_diff', diff); } catch (err) { console.error('[polish7] difficulty button:', err); } };
-    paint(); $('#menu').insertBefore(btn, $('#bPlay')); syncStations();
+    const LABEL = { easy: 'Easy', normal: 'Normal', hard: 'HARD' }, btn = document.createElement('button'), lb = document.createElement('button');
+    btn.id = 'bHard'; lb.id = 'bHardLobby'; btn.className = lb.className = 'alt';
+    const paint = () => { const t = 'Difficulty: ' + LABEL[D()]; btn.textContent = t; lb.textContent = net.role === 'client' ? t + ' (host picks)' : t; lb.disabled = net.role === 'client'; };
+    const cycle = e => {   // menu button and the online-lobby button (host only) share this
+      try {
+        if (e && e.stopPropagation) e.stopPropagation(); if (net.role === 'client') return;
+        diff = diff === 'easy' ? 'normal' : diff === 'normal' ? 'hard' : 'easy'; paint(); syncStations(); localStorage.setItem('pizzatruck_diff', diff);
+        if (net.role === 'host') net.broadcast({ t: 'diff', d: diff });
+      } catch (err) { console.error('[polish7] difficulty button:', err); }
+    };
+    btn.onclick = lb.onclick = cycle;
+    paint(); $('#menu').insertBefore(btn, $('#bPlay')); $('#lobby').insertBefore(lb, $('#bLbStart')); syncStations();
+    const _rl = renderLobby; renderLobby = () => { _rl(); paint(); };                                     // keep the lobby label right (host: clickable, clients: read-only)
+    const _bl = broadcastLobby; broadcastLobby = () => { _bl(); net.broadcast({ t: 'diff', d: diff }); };   // tell joining clients the current difficulty
+    const _cm = clientMsg;
+    clientMsg = m => { if (m && m.t === 'diff') { diffC = ['easy', 'normal', 'hard'].includes(m.d) ? m.d : 'normal'; syncStations(); paint(); return; } _cm(m); };
+    const _me = modes.menu.enter; modes.menu.enter = () => { _me(); paint(); };
 
     const _no = newOrder;                                   // easy: longer patience. hard: bigger orders, more drinks, less patience
     newOrder = () => {
@@ -2830,6 +2843,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;back
     runAct = guard(O.runAct, runAct, 'runAct'); interact = guard(O.interact, interact, 'interact'); tipFor = guard(O.tipFor, tipFor, 'tipFor');
     updatePrompt = guard(O.updatePrompt, updatePrompt, 'updatePrompt'); makeItemMesh = guard(O.makeItemMesh, makeItemMesh, 'makeItemMesh');
     updatePizzaMesh = guard(O.updatePizzaMesh, updatePizzaMesh, 'updatePizzaMesh'); tickFloorItems = guard(O.tickFloorItems, tickFloorItems, 'tickFloorItems');
+    renderLobby = guard(O.renderLobby, renderLobby, 'renderLobby'); broadcastLobby = guard(O.broadcastLobby, broadcastLobby, 'broadcastLobby'); clientMsg = guard(O.clientMsg, clientMsg, 'clientMsg');
     modes.cook.update = guard(O.cookU, modes.cook.update, 'cook.update'); modes.drive.update = guard(O.driveU, modes.drive.update, 'drive.update');
     stationActs.window = guard(O.win, stationActs.window, 'window'); stationActs.crate = guard(O.crate, stationActs.crate, 'crate');
   });
