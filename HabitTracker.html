@@ -649,6 +649,42 @@
         </div>
       </div>
 
+      <!-- Shared Group Together Plant -->
+      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full theme-accent-soft text-[10px] font-extrabold uppercase tracking-wider">
+              Shared Circle Plant
+            </span>
+            <h3 class="text-base sm:text-lg font-extrabold mt-1">Group Together Tree</h3>
+            <p class="text-xs theme-text-muted">Grows together as your circle completes habits, invites friends, and sends daily cheers.</p>
+          </div>
+          <span id="group-plant-stage" class="px-3 py-1.5 rounded-2xl theme-subtle border theme-border text-xs font-bold">
+            Stage 1: Shared Seedling
+          </span>
+        </div>
+
+        <div class="p-4 rounded-2xl theme-subtle border theme-border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="group-plant-emoji" class="text-5xl select-none animate-bob">🌱</div>
+            <div class="space-y-1">
+              <div id="group-plant-level-label" class="text-sm font-bold">Circle Growth: 0 / 30 pts</div>
+              <div id="group-plant-contributors" class="text-xs theme-text-muted">Growing with 0 friends</div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-group-plant-nurture"
+            class="btn-bouncy px-4 py-2 rounded-xl theme-accent-bg text-xs font-extrabold shadow-xs flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <span>Nurture Together (+2 Group pts)</span>
+          </button>
+        </div>
+
+        <div class="w-full h-3 rounded-full theme-subtle overflow-hidden border theme-border">
+          <div id="group-plant-bar" class="h-full fun-gradient-bg rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
       <!-- Invite Friends Card -->
       <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -673,6 +709,12 @@
             class="px-4 py-2.5 rounded-xl theme-accent-bg text-xs font-semibold flex items-center justify-center gap-2 shrink-0 transition active:scale-95">
             <i class="fa-regular fa-copy"></i>
             <span>Copy Invite Link</span>
+          </button>
+          <button type="button" id="btn-simulate-invite-join"
+            title="Test opening your invite link as a new friend"
+            class="px-3.5 py-2.5 rounded-xl theme-subtle border theme-border theme-hover text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 transition">
+            <i class="fa-solid fa-user-check theme-accent-text"></i>
+            <span>Test Invite Join</span>
           </button>
         </div>
 
@@ -1225,6 +1267,9 @@
       inviteCode: generateInviteCode(),
       coopGoalTarget: 25,
       coopGoalTitle: 'Circle Goal: 25 Combined Check-ins',
+      groupPlant: {
+        nurtureBonus: 0
+      },
       customTags: ['Health', 'Mindfulness', 'School/Work', 'Evening Routine'],
       game: {
         bonusDrops: 2,
@@ -1253,6 +1298,7 @@
           state = { ...state, ...parsed };
           if (!state.inviteCode) state.inviteCode = generateInviteCode();
           if (!Array.isArray(state.friends)) state.friends = [];
+          if (!state.groupPlant) state.groupPlant = { nurtureBonus: 0 };
           if (!Array.isArray(state.customTags)) {
             state.customTags = ['Health', 'Mindfulness', 'School/Work', 'Evening Routine'];
           }
@@ -1358,29 +1404,45 @@
       renderTodayView();
     }
 
-    // ==================== HABIT SCHEDULING & ANALYTICS ====================
-    function isHabitPausedOnDate(habitId, dateISO) {
-      return !!(state.pausedHabits[habitId] && state.pausedHabits[habitId][dateISO]);
-    }
-
     function isHabitDueOnDate(habit, dateISO) {
-      if (habit.scheduleType === 'daily') return true;
-      if (habit.scheduleType === 'days') {
-        const day = parseDateISO(dateISO).getDay();
-        return Array.isArray(habit.daysOfWeek) && habit.daysOfWeek.includes(day);
+      if (!habit) return false;
+      const sched = habit.scheduleType || 'daily';
+      if (sched === 'daily') return true;
+      const dayOfWeek = parseDateISO(dateISO).getDay();
+      if (sched === 'days') {
+        return Array.isArray(habit.daysOfWeek) && habit.daysOfWeek.includes(dayOfWeek);
       }
-      if (habit.scheduleType === 'weekly') return true;
+      if (sched === 'weekly') {
+        const target = Math.min(7, Math.max(1, Number(habit.weeklyTarget) || 3));
+        const weekStart = addDaysISO(dateISO, -dayOfWeek);
+        let doneInWeek = 0;
+        for (let i = 0; i < 7; i++) {
+          const dIso = addDaysISO(weekStart, i);
+          const st = getLog(dIso, habit.id).status;
+          if (st === 'done' || st === 'mini') doneInWeek += 1;
+        }
+        const stOnDate = getLog(dateISO, habit.id).status;
+        if (stOnDate === 'done' || stOnDate === 'mini') return true;
+        return doneInWeek < target;
+      }
       return true;
     }
 
+    function isHabitPausedOnDate(habitId, dateISO) {
+      return !!(state.pausedHabits && state.pausedHabits[habitId] && state.pausedHabits[habitId][dateISO]);
+    }
+
     function getScheduleLabel(habit) {
-      if (habit.scheduleType === 'daily') return 'Daily';
+      if (!habit) return 'Daily';
       if (habit.scheduleType === 'days') {
         const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        return (habit.daysOfWeek || []).map(d => names[d]).join(', ') || 'Custom Days';
+        const days = Array.isArray(habit.daysOfWeek) ? habit.daysOfWeek.map(d => names[d]).filter(Boolean) : [];
+        return days.length ? days.join(', ') : 'Selected days';
       }
-      if (habit.scheduleType === 'weekly') return `${habit.weeklyTarget || 3}x / week`;
-      return 'Daily';
+      if (habit.scheduleType === 'weekly') {
+        return `${habit.weeklyTarget || 3}x / week`;
+      }
+      return 'Every day';
     }
 
     function getLog(dateISO, habitId) {
@@ -1392,12 +1454,12 @@
     }
 
     function getMinimumThreshold(habit) {
-      if (habit.miniLabel) {
-        const match = habit.miniLabel.match(/(\d+)/);
-        if (match) {
-          const parsed = Number(match[1]);
-          if (parsed > 0 && parsed < habit.target) return parsed;
-        }
+      if (!habit) return 1;
+      if (habit.type !== 'count') return 1;
+      const match = String(habit.miniLabel || '').match(/(\d+)/);
+      if (match) {
+        const parsed = parseInt(match[1], 10);
+        if (parsed > 0 && parsed < habit.target) return parsed;
       }
       return Math.max(1, Math.ceil(habit.target / 3));
     }
@@ -2741,13 +2803,16 @@
       loadState();
 
       const params = new URLSearchParams(window.location.search);
-      const invitedByCode = params.get('invite');
-      if (invitedByCode && invitedByCode !== state.inviteCode) {
+      let invitedByCode = params.get('invite');
+      if (!invitedByCode && window.location.hash && window.location.hash.startsWith('#invite-')) {
+        invitedByCode = decodeURIComponent(window.location.hash.replace('#invite-', ''));
+      }
+      if (invitedByCode) {
         const alreadyJoined = state.friends.some(f => f.inviteCode === invitedByCode);
         if (!alreadyJoined) {
           state.friends.push({
             id: 'f_' + Date.now(),
-            name: `Friend (${invitedByCode})`,
+            name: invitedByCode === state.inviteCode ? 'Alex (Joined via Link)' : `Friend (${invitedByCode})`,
             avatar: 'FR',
             inviteCode: invitedByCode,
             checkins: 4,
@@ -2755,7 +2820,7 @@
             cheered: false
           });
           saveState();
-          showToast(`Joined circle with ${invitedByCode}!`);
+          showToast(`Friend joined circle via invite ${invitedByCode}!`);
         }
       }
 
@@ -2843,14 +2908,83 @@
       // Copy Invite Link
       document.getElementById('btn-copy-invite').addEventListener('click', () => {
         const input = document.getElementById('invite-link-input');
-        input.select();
-        input.setSelectionRange(0, 99999);
-        try {
-          document.execCommand('copy');
+        const linkText = input.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(linkText).then(() => {
+            showToast('Invite link copied! Share it with a friend.');
+          }).catch(() => {
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try { document.execCommand('copy'); } catch (e) {}
+            showToast('Invite link selected — copy & share with a friend!');
+          });
+        } else {
+          input.select();
+          input.setSelectionRange(0, 99999);
+          try { document.execCommand('copy'); } catch (e) {}
           showToast('Invite link copied! Share it with a friend.');
-        } catch (err) {
-          showToast('Select and copy the invite link above.');
         }
+      });
+
+      // Test / Simulate Friend Joining via Invite Link
+      document.getElementById('btn-simulate-invite-join').addEventListener('click', () => {
+        const sampleNames = ['Samira R.', 'Jordan T.', 'Chloe W.', 'Noah P.'];
+        const nextName = sampleNames[state.friends.length % sampleNames.length] + (state.friends.length >= sampleNames.length ? ` #${state.friends.length + 1}` : '');
+        const initials = nextName.split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+        state.friends.push({
+          id: 'f_' + Date.now(),
+          name: nextName,
+          avatar: initials || 'FR',
+          inviteCode: state.inviteCode,
+          checkins: 3,
+          status: `Joined with code ${state.inviteCode}`,
+          cheered: false
+        });
+        saveState();
+        playChime('done');
+        renderAll();
+        showToast(`${nextName} joined via invite code ${state.inviteCode}!`);
+      });
+
+      // Nurture Group Together Plant button
+      document.getElementById('btn-group-plant-nurture').addEventListener('click', () => {
+        state.groupPlant.nurtureBonus = (Number(state.groupPlant?.nurtureBonus) || 0) + 2;
+        playChime('done');
+        saveState();
+        renderTogetherView();
+        showToast('Nurtured the Group Together Tree together (+2 Circle Growth pts)!');
+      });
+
+      // Add Friend to Circle (supports entering a name or invite code)
+      document.getElementById('add-friend-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('friend-name-input');
+        const rawName = input.value.trim();
+        if (!rawName) return;
+
+        const isInviteCode = /^STRIDE-\d+$/i.test(rawName);
+        const displayName = isInviteCode ? `Member (${rawName.toUpperCase()})` : rawName;
+        const initials = displayName
+          .split(/\s+/)
+          .map(p => p[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+
+        state.friends.push({
+          id: 'f_' + Date.now(),
+          name: displayName,
+          avatar: initials || 'FR',
+          inviteCode: isInviteCode ? rawName.toUpperCase() : state.inviteCode,
+          checkins: Math.floor(2 + Math.random() * 5),
+          status: isInviteCode ? `Connected with ${rawName.toUpperCase()}` : 'Working on daily habits together',
+          cheered: false
+        });
+        input.value = '';
+        saveState();
+        playChime('done');
+        renderAll();
+        showToast(`${displayName} joined your GentleStride circle!`);
       });
 
       // Add Friend to Circle
