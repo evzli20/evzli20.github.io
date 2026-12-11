@@ -287,8 +287,9 @@
 
         <!-- Top-Right Settings Gear Button -->
         <button id="btn-top-settings" title="Settings" aria-label="Settings"
-          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm transition">
-          <i class="fa-solid fa-gear theme-accent-text"></i>
+          class="btn-bouncy px-2.5 py-2 rounded-xl theme-card border theme-border theme-hover text-sm flex items-center gap-1.5 transition">
+          <i id="icon-top-settings" class="fa-solid fa-gear theme-accent-text"></i>
+          <span id="label-top-settings" class="hidden text-xs font-extrabold">Settings</span>
         </button>
       </div>
     </header>
@@ -775,6 +776,23 @@
 
     <!-- ==================== TAB 6: SETTINGS & BACKUP ==================== -->
     <section id="view-settings" class="hidden space-y-4">
+      <!-- Active Settings Section Banner -->
+      <div class="p-3.5 sm:p-4 rounded-2xl theme-accent-soft border border-current/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0 shadow-xs">
+            <i class="fa-solid fa-gear text-sm"></i>
+          </div>
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-80">Active View</div>
+            <h2 class="text-base font-extrabold leading-tight">Settings</h2>
+          </div>
+        </div>
+        <button type="button" onclick="switchTab('today')"
+          class="btn-bouncy px-3 py-1.5 rounded-xl theme-card border theme-border text-xs font-bold shrink-0">
+          <i class="fa-solid fa-arrow-left mr-1"></i>Back to Today
+        </button>
+      </div>
+
       <!-- Account & Profile Status Card -->
       <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -2047,10 +2065,24 @@
       }
 
       const topSettingsBtn = document.getElementById('btn-top-settings');
+      const topSettingsIcon = document.getElementById('icon-top-settings');
+      const topSettingsLabel = document.getElementById('label-top-settings');
       if (topSettingsBtn) {
-        topSettingsBtn.className = `btn-bouncy p-2.5 rounded-xl border text-sm transition ${
-          state.activeTab === 'settings' ? 'fun-gradient-bg border-transparent shadow-xs' : 'theme-card theme-border theme-hover'
+        const isSettingsActive = state.activeTab === 'settings';
+        topSettingsBtn.setAttribute('aria-pressed', String(isSettingsActive));
+        topSettingsBtn.className = `btn-bouncy px-2.5 py-2 rounded-xl border text-sm flex items-center gap-1.5 transition ${
+          isSettingsActive
+            ? 'fun-gradient-bg border-transparent shadow-md ring-2 ring-offset-2 ring-emerald-400/70'
+            : 'theme-card theme-border theme-hover'
         }`;
+        if (topSettingsIcon) {
+          topSettingsIcon.className = isSettingsActive
+            ? 'fa-solid fa-gear fa-spin text-white'
+            : 'fa-solid fa-gear theme-accent-text';
+        }
+        if (topSettingsLabel) {
+          topSettingsLabel.classList.toggle('hidden', !isSettingsActive);
+        }
       }
 
       const headerLabel = document.getElementById('header-user-label');
@@ -2092,6 +2124,12 @@
       document.getElementById('view-history').classList.toggle('hidden', state.activeTab !== 'history');
       document.getElementById('view-checkin').classList.toggle('hidden', state.activeTab !== 'checkin');
       document.getElementById('view-settings').classList.toggle('hidden', state.activeTab !== 'settings');
+
+      const hideInSettings = state.activeTab === 'settings';
+      const welcomeGuide = document.getElementById('welcome-guide');
+      const homeWidget = document.getElementById('home-widget');
+      if (welcomeGuide) welcomeGuide.classList.toggle('hidden', hideInSettings);
+      if (homeWidget) homeWidget.classList.toggle('hidden', hideInSettings);
     }
 
     function renderHomeWidget() {
@@ -3127,7 +3165,11 @@
 
       // Top-right Settings Gear button
       document.getElementById('btn-top-settings').addEventListener('click', () => {
-        switchTab(state.activeTab === 'settings' ? 'today' : 'settings');
+        const nextTab = state.activeTab === 'settings' ? 'today' : 'settings';
+        switchTab(nextTab);
+        if (nextTab === 'settings') {
+          showToast('Settings opened');
+        }
       });
 
       // Bloom Garden Mini-Game buttons
