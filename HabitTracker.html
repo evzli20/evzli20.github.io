@@ -29,87 +29,95 @@
   <style>
     /* Theme CSS Variables for smooth theme switching */
     :root {
-      --bg-app: #f4f7f5;
+      --bg-app: #f0f9f4;
       --bg-card: #ffffff;
-      --bg-subtle: #eaf0ec;
-      --bg-hover: #e1eae4;
-      --text-main: #1f2d27;
-      --text-muted: #5a6e64;
-      --border-color: #d6e2db;
-      --accent: #3d7a5d;
-      --accent-hover: #2f6149;
-      --accent-soft: #d9ede2;
+      --bg-subtle: #e6f4ec;
+      --bg-hover: #d7ede1;
+      --text-main: #182b22;
+      --text-muted: #4b695b;
+      --border-color: #cbe3d5;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: #d1fae5;
       --accent-text: #ffffff;
-      --mini-bg: #fef5e7;
-      --mini-text: #b9770e;
-      --mini-border: #fad7a0;
-      --pause-bg: #eef2f7;
-      --pause-text: #52677d;
-      --pause-border: #cbd6e2;
+      --mini-bg: #fef3c7;
+      --mini-text: #b45309;
+      --mini-border: #fcd34d;
+      --pause-bg: #e0f2fe;
+      --pause-text: #0369a1;
+      --pause-border: #bae6fd;
+      --fun-grad: var(--accent);
     }
 
     [data-theme="sand"] {
-      --bg-app: #faf7f2;
+      --bg-app: #fff8ed;
       --bg-card: #ffffff;
-      --bg-subtle: #f2ece1;
-      --bg-hover: #e8dfd0;
-      --text-main: #2e2924;
-      --text-muted: #70665c;
-      --border-color: #e3d9c8;
-      --accent: #b86b35;
-      --accent-hover: #9a5627;
-      --accent-soft: #f6e4d5;
+      --bg-subtle: #ffedd5;
+      --bg-hover: #fed7aa;
+      --text-main: #3b2314;
+      --text-muted: #7c4d2b;
+      --border-color: #fed7aa;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: #ffedd5;
       --accent-text: #ffffff;
-      --mini-bg: #fef9e7;
-      --mini-text: #9a7d0a;
-      --mini-border: #f9e79f;
-      --pause-bg: #f0eff4;
-      --pause-text: #625f70;
-      --pause-border: #d5d3e0;
+      --mini-bg: #fef9c3;
+      --mini-text: #a16207;
+      --mini-border: #fde047;
+      --pause-bg: #f3e8ff;
+      --pause-text: #6b21a8;
+      --pause-border: #e9d5ff;
+      --fun-grad: var(--accent);
     }
 
     [data-theme="lavender"] {
-      --bg-app: #f6f5fa;
+      --bg-app: #f5f3ff;
       --bg-card: #ffffff;
-      --bg-subtle: #ece9f5;
-      --bg-hover: #e1dcf0;
-      --text-main: #252236;
-      --text-muted: #655f7d;
-      --border-color: #dcd6eb;
-      --accent: #6b5ca5;
-      --accent-hover: #55478a;
-      --accent-soft: #e6e1f7;
+      --bg-subtle: #ede9fe;
+      --bg-hover: #ddd6fe;
+      --text-main: #231942;
+      --text-muted: #5e548e;
+      --border-color: #ddd6fe;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --accent-soft: #ede9fe;
       --accent-text: #ffffff;
-      --mini-bg: #fef5e7;
-      --mini-text: #b9770e;
-      --mini-border: #fad7a0;
-      --pause-bg: #eef2f5;
-      --pause-text: #566875;
-      --pause-border: #cdd8e0;
+      --mini-bg: #fef3c7;
+      --mini-text: #b45309;
+      --mini-border: #fcd34d;
+      --pause-bg: #e0e7ff;
+      --pause-text: #3730a3;
+      --pause-border: #c7d2fe;
+      --fun-grad: var(--accent);
     }
 
     [data-theme="midnight"] {
-      --bg-app: #12171d;
-      --bg-card: #1b222c;
-      --bg-subtle: #242d3a;
-      --bg-hover: #2d3848;
-      --text-main: #edf2f7;
-      --text-muted: #9aa7b8;
-      --border-color: #2f3b4c;
-      --accent: #52b788;
-      --accent-hover: #40916c;
-      --accent-soft: #1f3a31;
-      --accent-text: #0d1b15;
-      --mini-bg: #362c1e;
-      --mini-text: #f3b857;
-      --mini-border: #59462b;
-      --pause-bg: #232b36;
-      --pause-text: #8fa3ba;
-      --pause-border: #384556;
+      --bg-app: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #283548;
+      --bg-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent: #34d399;
+      --accent-hover: #10b981;
+      --accent-soft: #064e3b;
+      --accent-text: #022c22;
+      --mini-bg: #451a03;
+      --mini-text: #fbbf24;
+      --mini-border: #78350f;
+      --pause-bg: #1e3a8a;
+      --pause-text: #93c5fd;
+      --pause-border: #1d4ed8;
+      --fun-grad: var(--accent);
     }
 
     body {
       background-color: var(--bg-app);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.10), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.10), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08), transparent 40%);
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
@@ -182,103 +190,156 @@
     .animate-pop {
       animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* Fun Button & Streak Animations */
+    .btn-bouncy {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-bouncy:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.25);
+    }
+    .btn-bouncy:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes flameDance {
+      0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.45)); }
+      50% { transform: scale(1.18) rotate(4deg); filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.8)); }
+    }
+    .animate-flame {
+      display: inline-block;
+      animation: flameDance 1.5s ease-in-out infinite;
+    }
+
+    @keyframes celebratePop {
+      0% { transform: scale(0.88); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .animate-celebrate {
+      animation: celebratePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bob {
+      animation: floatBob 2.2s ease-in-out infinite;
+    }
+
+    .fun-gradient-bg {
+      background-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .fun-gradient-bg:hover {
+      background-color: var(--accent-hover);
+    }
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
 
   <!-- App Container -->
-  <div id="app" class="max-w-4xl mx-auto px-4 sm:px-6 pb-24 pt-5">
+  <div id="app" class="max-w-4xl mx-auto px-3.5 sm:px-6 pb-24 pt-4">
 
     <!-- Top Header -->
-    <header class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div class="flex items-center gap-3">
-      <!-- Quick Controls: Reminder Preview, Sound, Theme, Profile Login, Add Habit -->
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <!-- Colorful App Brand Badge -->
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-2xl fun-gradient-bg flex items-center justify-center shadow-sm">
+          <i class="fa-solid fa-seedling text-sm animate-bob"></i>
+        </div>
+        <div class="hidden xs:block">
+          <h1 class="text-sm font-extrabold tracking-tight leading-none">GentleStride</h1>
+          <span class="text-[10px] font-semibold theme-accent-text">Playful Habit Flow</span>
+        </div>
+      </div>
+
+      <!-- Quick Controls: Reminder Preview, Sound, Profile Login, Add Habit, Top-Right Settings Gear -->
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button id="btn-test-reminder" title="Preview Cue Reminder"
-          class="p-2.5 rounded-xl theme-card border theme-border theme-hover transition text-sm"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover transition text-sm"
           aria-label="Preview Cue Reminder">
-          <i class="fa-regular fa-bell"></i>
+          <i class="fa-regular fa-bell text-amber-500"></i>
         </button>
 
         <button id="btn-sound-toggle" title="Toggle Completion Chimes"
-          class="p-2.5 rounded-xl theme-card border theme-border theme-hover transition text-sm"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover transition text-sm"
           aria-label="Toggle Sound">
-          <i id="icon-sound" class="fa-solid fa-volume-high"></i>
+          <i id="icon-sound" class="fa-solid fa-volume-high text-sky-500"></i>
         </button>
-
-        <select id="theme-select" aria-label="Select Color Theme"
-          class="hidden sm:block px-3 py-2 rounded-xl theme-card border theme-border text-xs font-medium cursor-pointer focus:outline-none">
-          <option value="sage">Sage Calm</option>
-          <option value="sand">Warm Sand</option>
-          <option value="lavender">Lavender Dusk</option>
-          <option value="midnight">Midnight Slate</option>
-        </select>
 
         <!-- Account / Login Button -->
         <button id="btn-open-login" title="Account & Sign In"
-          class="px-2.5 sm:px-3 py-2 rounded-xl theme-card border theme-border theme-hover text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+          class="btn-bouncy px-2.5 sm:px-3 py-2 rounded-xl theme-card border theme-border theme-hover text-xs font-semibold flex items-center gap-1.5 transition">
           <span id="header-user-avatar" class="w-5 h-5 rounded-lg theme-accent-soft flex items-center justify-center text-[10px] font-bold">
             <i class="fa-regular fa-user"></i>
           </span>
-          <span id="header-user-label" class="max-w-[78px] truncate">Sign In</span>
+          <span id="header-user-label" class="max-w-[70px] truncate">Sign In</span>
         </button>
 
         <button id="btn-open-modal"
-          class="px-3 sm:px-3.5 py-2 rounded-xl theme-accent-bg font-medium text-xs sm:text-sm shadow-sm flex items-center gap-1.5 sm:gap-2 transition active:scale-95">
+          class="btn-bouncy px-3 sm:px-3.5 py-2 rounded-xl fun-gradient-bg font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-plus text-xs"></i>
-          <span>New Habit</span>
+          <span>New</span>
+        </button>
+
+        <!-- Top-Right Settings Gear Button -->
+        <button id="btn-top-settings" title="Settings" aria-label="Settings"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm transition">
+          <i class="fa-solid fa-gear theme-accent-text"></i>
         </button>
       </div>
     </header>
 
-    <!-- First-Time Friendly Welcome & Quick Guide Card (Dismissible) -->
-    <section id="welcome-guide" class="hidden mb-5 p-4 rounded-2xl theme-card border theme-border shadow-sm animate-pop">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl theme-accent-soft flex items-center justify-center shrink-0 mt-0.5">
-            <i class="fa-solid fa-compass"></i>
+    <!-- First-Time Friendly Welcome & Quick Guide Card (Auto-Minimized at Start) -->
+    <section id="welcome-guide" class="mb-4 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-compass text-xs"></i>
           </div>
           <div>
-            <h2 class="text-sm font-bold">Welcome to GentleStride</h2>
-            <p class="text-xs theme-text-muted mt-0.5 leading-relaxed">
-              Designed to help you build habits without streak anxiety. Here is how each button works:
-            </p>
+            <h2 class="text-xs sm:text-sm font-bold">How GentleStride Works</h2>
+            <p id="welcome-guide-sub" class="text-[11px] theme-text-muted">Tap any habit pill to complete it, or hit Expand for details.</p>
           </div>
         </div>
-        <button id="btn-dismiss-guide" class="px-2.5 py-1 rounded-lg theme-subtle theme-hover text-xs font-semibold shrink-0">
-          Got it
+        <button id="btn-toggle-guide" type="button"
+          class="btn-bouncy px-3 py-1.5 rounded-xl theme-accent-soft text-xs font-bold shrink-0">
+          Expand
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-xs">
+      <div id="welcome-guide-body" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-xs animate-pop">
         <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
           <i class="fa-solid fa-check theme-accent-text mt-0.5"></i>
           <div>
-            <span class="font-semibold block">One-Tap Check or + / Timer</span>
-            <span class="theme-text-muted text-[11px]">Tap the circle to finish, or use +/- and the built-in timer.</span>
+            <span class="font-semibold block">Single-Button Habits</span>
+            <span class="theme-text-muted text-[11px]">Tap a habit button to log it immediately, or tap Expand for +/-, timer & notes.</span>
           </div>
         </div>
         <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
           <i class="fa-solid fa-feather text-amber-500 mt-0.5"></i>
           <div>
             <span class="font-semibold block">Low-Energy Mini (Yellow)</span>
-            <span class="theme-text-muted text-[11px]">Tired day? Log a smaller minimum version to keep momentum.</span>
+            <span class="theme-text-muted text-[11px]">Tired day? Log a smaller minimum version to keep your streak glowing.</span>
           </div>
         </div>
         <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
-          <i class="fa-solid fa-umbrella-beach text-sky-600 mt-0.5"></i>
+          <i class="fa-solid fa-seedling text-emerald-500 mt-0.5"></i>
           <div>
-            <span class="font-semibold block">Grace Pause</span>
-            <span class="theme-text-muted text-[11px]">Sick or traveling? Pause a habit so your completion rate stays safe.</span>
+            <span class="font-semibold block">Bloom Garden Mini-Game</span>
+            <span class="theme-text-muted text-[11px]">Every completed habit & streak earns Water Drops to grow rare flowers!</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- In-App Cue Reminder Banner (Dismissible / Previewable) -->
-    <div id="cue-banner" class="hidden mb-5 p-3.5 rounded-2xl theme-card border theme-border shadow-sm flex items-center justify-between gap-3 animate-pop">
+    <div id="cue-banner" class="hidden mb-4 p-3.5 rounded-2xl theme-card border theme-border shadow-sm flex items-center justify-between gap-3 animate-pop">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl theme-accent-soft flex items-center justify-center shrink-0">
+        <div class="w-9 h-9 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
           <i class="fa-solid fa-sparkles"></i>
         </div>
         <div>
@@ -287,7 +348,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button id="cue-banner-done" class="px-3 py-1.5 rounded-xl theme-accent-bg text-xs font-semibold transition">
+        <button id="cue-banner-done" class="btn-bouncy px-3 py-1.5 rounded-xl theme-accent-bg text-xs font-semibold">
           Log Now
         </button>
         <button id="cue-banner-close" class="p-2 rounded-xl theme-text-muted theme-hover text-xs" aria-label="Dismiss reminder">
@@ -296,144 +357,125 @@
       </div>
     </div>
 
-    <!-- Home-Screen Quick Widget Preview (Top 3 Due Today) -->
-    <section id="home-widget" class="mb-6 p-4 rounded-2xl theme-card border theme-border shadow-sm">
-      <div class="flex items-center justify-between mb-3">
+    <!-- Home-Screen Quick Widget Preview (Auto-Minimized at Start) -->
+    <section id="home-widget" class="mb-4 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
+      <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-5 h-5 rounded-md theme-accent-soft text-xs">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-100 text-amber-600 text-xs">
             <i class="fa-solid fa-bolt"></i>
           </span>
-          <h2 class="text-xs font-semibold uppercase tracking-wider theme-text-muted">Home-Screen Quick Widget • Top Focus</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider theme-text-muted">Quick Focus Widget</h2>
         </div>
-        <button id="btn-toggle-widget" class="text-xs theme-text-muted hover:underline">Minimize</button>
+        <button id="btn-toggle-widget" class="btn-bouncy px-3 py-1 rounded-xl theme-subtle theme-hover text-xs font-bold">Expand</button>
       </div>
-      <div id="widget-body" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div id="widget-body" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 animate-pop">
         <!-- Populated dynamically with top 3 habits due on selected date -->
       </div>
     </section>
 
     <!-- ==================== TAB 1: DAILY FLOW (TODAY VIEW) ==================== -->
-    <main id="view-today" class="space-y-4">
-      <!-- Habit Cards List (Positioned right below the top controls, welcome guide, and quick widget) -->
-      <div id="habits-list" class="space-y-3">
-        <!-- Habit cards injected here -->
+    <main id="view-today" class="space-y-3.5">
+      <!-- Single-Button Habit Pills List (With Expand toggle per habit) -->
+      <div id="habits-list" class="space-y-2.5">
+        <!-- Habit single-buttons injected here -->
       </div>
 
-      <!-- Date Switcher, Completion Rates & View Filter Bar -->
-      <div class="p-3 sm:p-3.5 rounded-2xl theme-card border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <!-- Compact Date, Streak & Bloom Game Launcher Bar -->
+      <div class="p-3 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-2">
         <!-- Date Navigation -->
-        <div class="flex items-center justify-between sm:justify-start gap-1.5">
-          <div class="flex items-center gap-1.5">
-            <button id="btn-prev-day" class="p-2 rounded-xl theme-subtle theme-hover transition" aria-label="Previous Day">
-              <i class="fa-solid fa-chevron-left text-xs"></i>
-            </button>
-            <div class="px-2 text-center min-w-[115px]">
-              <div id="selected-date-label" class="text-sm font-bold">Today</div>
-              <div id="selected-date-sub" class="text-xs theme-text-muted">Thu, Dec 10</div>
-            </div>
-            <button id="btn-next-day" class="p-2 rounded-xl theme-subtle theme-hover transition" aria-label="Next Day">
-              <i class="fa-solid fa-chevron-right text-xs"></i>
-            </button>
+        <div class="flex items-center gap-1">
+          <button id="btn-prev-day" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover" aria-label="Previous Day">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <div class="px-2 text-center min-w-[105px]">
+            <div id="selected-date-label" class="text-xs sm:text-sm font-bold">Today</div>
+            <div id="selected-date-sub" class="text-[11px] theme-text-muted">Thu, Dec 10</div>
           </div>
-          <button id="btn-today-reset" class="hidden px-2.5 py-1.5 rounded-lg theme-accent-soft text-xs font-semibold">
-            Back to Today
+          <button id="btn-next-day" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover" aria-label="Next Day">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+          <button id="btn-today-reset" class="hidden btn-bouncy px-2 py-1 rounded-lg theme-accent-soft text-[11px] font-bold">
+            Today
           </button>
         </div>
 
-        <!-- Supportive Completion Rate Pills + Filter Toggle -->
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
-          <div class="flex items-center gap-2">
-            <div class="px-2.5 py-1.5 rounded-xl theme-subtle border theme-border flex items-center gap-2" title="Percentage of scheduled habits completed in the last 7 days">
-              <div>
-                <div class="text-[10px] font-medium theme-text-muted leading-none">7-Day</div>
-                <div id="metric-weekly-rate" class="text-xs sm:text-sm font-bold theme-accent-text leading-tight mt-0.5">0%</div>
-              </div>
-              <div class="w-6 h-6 rounded-full theme-accent-soft flex items-center justify-center text-[10px] font-bold">
-                7d
-              </div>
-            </div>
-
-            <div class="px-2.5 py-1.5 rounded-xl theme-subtle border theme-border flex items-center gap-2" title="Percentage of scheduled habits completed in the last 30 days">
-              <div>
-                <div class="text-[10px] font-medium theme-text-muted leading-none">30-Day</div>
-                <div id="metric-monthly-rate" class="text-xs sm:text-sm font-bold leading-tight mt-0.5">0%</div>
-              </div>
-              <div class="w-6 h-6 rounded-full theme-card border theme-border flex items-center justify-center text-[10px] font-bold theme-text-muted">
-                30d
-              </div>
-            </div>
+        <!-- Animated Streak Pill + Bloom Game Trigger -->
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-100 to-orange-100 border border-amber-200 flex items-center gap-1.5">
+            <i class="fa-solid fa-fire text-orange-500 text-sm animate-flame"></i>
+            <span id="metric-streak-days" class="text-xs font-extrabold text-amber-900">0d Streak</span>
           </div>
 
-          <!-- Today-Only vs Show All Toggle -->
-          <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] sm:text-xs font-medium select-none px-2.5 py-2 rounded-xl theme-subtle">
-            <input type="checkbox" id="toggle-show-all" class="rounded accent-emerald-600 w-3.5 h-3.5" />
-            <span>Show all</span>
-          </label>
+          <button type="button" onclick="switchTab('together')"
+            class="btn-bouncy px-3 py-1.5 rounded-xl fun-gradient-bg text-xs font-bold flex items-center gap-1.5 shadow-xs">
+            <i class="fa-solid fa-gamepad"></i>
+            <span id="metric-game-drops">Bloom Game</span>
+          </button>
         </div>
       </div>
 
-      <!-- Streaks, Achievement Badges & Shared Friend Goal Strip -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <!-- Gentle Rhythm Streak -->
-        <div class="p-3 rounded-2xl theme-card border theme-border flex items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-fire text-base"></i>
-            </div>
-            <div>
-              <div class="text-[11px] font-medium theme-text-muted">Active Streak</div>
-              <div id="metric-streak-days" class="text-sm font-bold">0 Days</div>
-            </div>
-          </div>
-          <span id="metric-best-streak" class="px-2 py-1 rounded-lg theme-subtle text-[10px] font-semibold theme-text-muted">
-            Best: 0d
-          </span>
-        </div>
-
-        <!-- Achievement Badges Preview -->
-        <button type="button" onclick="switchTab('together')"
-          class="p-3 rounded-2xl theme-card border theme-border theme-hover text-left flex items-center justify-between gap-2.5 transition">
+      <!-- Collapsible Insights & Details Drawer (Auto-Minimized at Start) -->
+      <div class="p-3.5 rounded-2xl theme-card border theme-border">
+        <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl theme-accent-soft flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-award text-base"></i>
-            </div>
+            <span class="w-7 h-7 rounded-xl theme-accent-soft flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-chart-pie text-xs"></i>
+            </span>
             <div class="min-w-0">
-              <div class="text-[11px] font-medium theme-text-muted">Achievement Badges</div>
-              <div id="metric-badges-count" class="text-sm font-bold truncate">0 / 6 Unlocked</div>
+              <div id="daily-progress-text" class="text-xs font-bold truncate">0 of 0 due habits completed</div>
+              <div class="text-[11px] theme-text-muted">Rates, filters, badges & co-op progress</div>
             </div>
           </div>
-          <i class="fa-solid fa-chevron-right text-xs theme-text-muted"></i>
-        </button>
-
-        <!-- Together With Friends Co-op Goal -->
-        <button type="button" onclick="switchTab('together')"
-          class="p-3 rounded-2xl theme-card border theme-border theme-hover text-left flex items-center justify-between gap-2.5 transition">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-user-group text-sm"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-[11px] font-medium theme-text-muted">Together Goal</div>
-              <div id="metric-coop-summary" class="text-sm font-bold truncate">0 / 25 Check-ins</div>
-            </div>
-          </div>
-          <span class="px-2 py-1 rounded-lg theme-accent-soft text-[10px] font-semibold shrink-0">Invite</span>
-        </button>
-      </div>
-
-      <!-- Category / Tag Filter Pills -->
-      <div id="tag-filter-bar" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Daily Progress Summary Bar -->
-      <div class="p-4 rounded-2xl theme-card border theme-border">
-        <div class="flex items-center justify-between text-xs font-medium mb-2">
-          <span id="daily-progress-text">0 of 0 due habits completed</span>
-          <span id="daily-encouragement" class="theme-accent-text font-semibold">Ready when you are</span>
+          <button id="btn-toggle-today-details" type="button"
+            class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle theme-hover text-xs font-bold shrink-0">
+            Expand
+          </button>
         </div>
-        <div class="w-full h-2.5 rounded-full theme-subtle overflow-hidden">
-          <div id="daily-progress-bar" class="h-full theme-accent-bg transition-all duration-300 rounded-full" style="width: 0%"></div>
+
+        <!-- Hidden by default until user clicks Expand -->
+        <div id="today-details-body" class="hidden mt-3.5 pt-3.5 border-t theme-border space-y-3 animate-pop">
+          <!-- Progress Bar -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span id="daily-encouragement" class="theme-accent-text">Ready when you are</span>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md theme-subtle text-[11px]">7d: <strong id="metric-weekly-rate">0%</strong></span>
+                <span class="px-2 py-0.5 rounded-md theme-subtle text-[11px]">30d: <strong id="metric-monthly-rate">0%</strong></span>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full theme-subtle overflow-hidden">
+              <div id="daily-progress-bar" class="h-full fun-gradient-bg transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Tag Filter Bar & Show All -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="tag-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold select-none px-2.5 py-1.5 rounded-xl theme-subtle">
+              <input type="checkbox" id="toggle-show-all" class="rounded accent-emerald-600 w-3.5 h-3.5" />
+              <span>Show all</span>
+            </label>
+          </div>
+
+          <!-- Quick Jump Cards for Badges & Co-op -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="switchTab('together')"
+              class="btn-bouncy p-2.5 rounded-xl theme-subtle border theme-border text-left flex items-center justify-between">
+              <div>
+                <div class="text-[10px] theme-text-muted font-semibold">Badges</div>
+                <div id="metric-badges-count" class="text-xs font-bold">0 / 6</div>
+              </div>
+              <i class="fa-solid fa-award text-amber-500"></i>
+            </button>
+            <button type="button" onclick="switchTab('together')"
+              class="btn-bouncy p-2.5 rounded-xl theme-subtle border theme-border text-left flex items-center justify-between">
+              <div>
+                <div class="text-[10px] theme-text-muted font-semibold">Together Goal</div>
+                <div id="metric-coop-summary" class="text-xs font-bold">0 / 25</div>
+              </div>
+              <i class="fa-solid fa-user-group text-sky-500"></i>
+            </button>
+          </div>
         </div>
       </div>
     </main>
@@ -490,68 +532,123 @@
       <div class="p-5 rounded-2xl theme-card border theme-border">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-sm font-bold">Last 35 Days Consistency Grid</h3>
-          <div class="flex items-center gap-3 text-xs theme-text-muted">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm theme-accent-bg inline-block"></span>Full</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span>Low-Energy</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-400/50 inline-block"></span>Grace/Paused</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm theme-subtle border theme-border inline-block"></span>Open</span>
+          <div class="flex items-center gap-3 text-[11px] theme-text-muted">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm theme-accent-bg inline-block"></span> Done</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Mini</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-slate-400/40 inline-block"></span> Grace</span>
           </div>
         </div>
-        <div id="heatmap-grid" class="grid grid-cols-7 gap-2"></div>
+        <div id="heatmap-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
       </div>
 
-      <!-- Monthly Calendar View -->
-      <div class="p-5 rounded-2xl theme-card border theme-border">
-        <div class="flex items-center justify-between mb-4">
-          <button id="cal-prev-month" class="p-2 rounded-xl theme-subtle theme-hover" aria-label="Previous Month">
-            <i class="fa-solid fa-chevron-left text-xs"></i>
-          </button>
+      <!-- Monthly Calendar Grid -->
+      <div class="p-5 rounded-2xl theme-card border theme-border space-y-4">
+        <div class="flex items-center justify-between">
           <h3 id="cal-month-label" class="text-sm font-bold">December 2026</h3>
-          <button id="cal-next-month" class="p-2 rounded-xl theme-subtle theme-hover" aria-label="Next Month">
-            <i class="fa-solid fa-chevron-right text-xs"></i>
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="cal-prev-month" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover text-xs" aria-label="Previous Month">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" id="cal-next-month" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover text-xs" aria-label="Next Month">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
         </div>
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold theme-text-muted mb-2">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold theme-text-muted">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
         </div>
         <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: GENTLE WEEKLY CHECK-IN ==================== -->
+    <!-- ==================== TAB 4: GENTLE WEEKLY CHECK-IN & FLOWCHART ==================== -->
     <section id="view-checkin" class="hidden space-y-4">
-      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border">
-        <h2 class="text-base font-bold">Gentle Weekly Check-In</h2>
-        <p class="text-xs theme-text-muted mt-0.5">
-          A supportive look at what felt effortless this week and where scaling down could make things smoother.
-        </p>
-      </div>
-
-      <!-- Visual Summarize Flowchart -->
+      <!-- Summarize Flowchart -->
       <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="px-2.5 py-0.5 rounded-md theme-accent-soft text-[10px] font-bold uppercase tracking-wider">
-              Summarize Flowchart
-            </span>
-            <h3 class="text-sm sm:text-base font-bold mt-1">Your Weekly Habit Flow at a Glance</h3>
+            <h2 class="text-base font-bold flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project theme-accent-text"></i>
+              <span>Weekly Habit Flow Summary</span>
+            </h2>
+            <p class="text-xs theme-text-muted mt-0.5">How your daily cues, flexible actions, and streak flow together.</p>
           </div>
-          <span id="flowchart-summary-badge" class="px-2.5 py-1 rounded-xl theme-subtle text-xs font-semibold">
-            0 Active Habits
-          </span>
+          <span id="flowchart-summary-badge" class="px-3 py-1 rounded-xl theme-accent-soft text-xs font-bold">0 Active Habits</span>
+        </div>
+        <div id="summary-flowchart" class="grid grid-cols-1 md:grid-cols-7 gap-2 items-stretch"></div>
+      </div>
+
+      <!-- Gentle Check-in Reflection Cards -->
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border">
+        <h2 class="text-base font-bold">Gentle Weekly Check-in</h2>
+        <p class="text-xs theme-text-muted mt-0.5">Supportive observations—never guilt—to help adjust habits that feel heavy.</p>
+      </div>
+      <div id="checkin-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: PLAY & TOGETHER (BLOOM GAME, BADGES, STREAKS & FRIENDS) ==================== -->
+    <section id="view-together" class="hidden space-y-4">
+      <!-- Embedded Habit & Streak Mini-Game: BLOOM GARDEN -->
+      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border shadow-sm space-y-3.5 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full fun-gradient-bg text-[10px] font-extrabold uppercase tracking-wider">
+              Habit & Streak Mini-Game
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold mt-1">Bloom Garden Quest</h2>
+            <p class="text-xs theme-text-muted">Complete habits & build streaks to earn Water Drops and grow magical plants!</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="px-3 py-1.5 rounded-2xl bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet text-sky-500 animate-bounce"></i>
+              <span id="game-water-drops">0 Drops</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-2xl bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-fire text-orange-500 animate-flame"></i>
+              <span id="game-streak-bonus">1.0x Boost</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Connected Flowchart Nodes -->
-        <div id="summary-flowchart" class="grid grid-cols-1 md:grid-cols-7 items-center gap-2 pt-1">
-          <!-- Populated dynamically by renderCheckinView() -->
+        <!-- Interactive Garden Stage -->
+        <div class="p-4 rounded-2xl bg-gradient-to-b from-sky-100/80 via-emerald-50/80 to-emerald-100/90 dark:from-slate-800 dark:to-emerald-950/60 border theme-border text-center space-y-3">
+          <div class="flex items-center justify-between text-[11px] font-bold">
+            <span id="game-stage-badge" class="px-2.5 py-1 rounded-xl theme-card border theme-border">Stage 1: Cozy Sprout</span>
+            <span id="game-xp-label" class="theme-accent-text">0 / 100 Growth XP</span>
+          </div>
+
+          <!-- Animated Plant & Garden Plots -->
+          <div id="game-garden-canvas" class="py-4 flex flex-col items-center justify-center">
+            <div id="game-plant-emoji" class="text-6xl sm:text-7xl select-none animate-bob transition-transform duration-300">
+              🌱
+            </div>
+            <div id="game-garden-blooms" class="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-xl min-h-[28px]">
+              <!-- Harvested flowers appear here -->
+            </div>
+          </div>
+
+          <!-- Growth Progress Bar -->
+          <div class="w-full h-3 rounded-full bg-white/70 dark:bg-slate-900/60 overflow-hidden p-0.5 border theme-border">
+            <div id="game-growth-bar" class="h-full fun-gradient-bg rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <!-- Game Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button type="button" id="btn-game-water"
+              class="btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-extrabold shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-droplet"></i>
+              <span>Water Plant (1 Drop)</span>
+            </button>
+            <button type="button" id="btn-game-harvest"
+              class="hidden btn-bouncy px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 animate-celebrate">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Harvest Rare Bloom (+50 Bonus!)</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div id="checkin-cards" class="space-y-3"></div>
-    </section>
-
-    <!-- ==================== TAB 5: TOGETHER (BADGES, STREAKS & FRIENDS) ==================== -->
-    <section id="view-together" class="hidden space-y-4">
       <!-- Invite Friends Card -->
       <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -648,19 +745,22 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-settings-login" type="button" class="px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-semibold transition">
+          <button id="btn-settings-login" type="button" class="btn-bouncy px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-semibold">
             Sign In / Switch Account
           </button>
-          <button id="btn-settings-logout" type="button" class="hidden px-3.5 py-2 rounded-xl theme-subtle border theme-border theme-hover text-xs font-semibold transition">
+          <button id="btn-settings-logout" type="button" class="hidden btn-bouncy px-3.5 py-2 rounded-xl theme-subtle border theme-border theme-hover text-xs font-semibold">
             Sign Out
           </button>
         </div>
       </div>
 
-      <!-- Appearance, Sound & Guide Preferences -->
+      <!-- Settings (Previously App Preferences) -->
       <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-4">
         <div>
-          <h2 class="text-base font-bold">App Preferences</h2>
+          <h2 class="text-base font-bold flex items-center gap-2">
+            <i class="fa-solid fa-gear theme-accent-text"></i>
+            <span>Settings</span>
+          </h2>
           <p class="text-xs theme-text-muted mt-0.5">
             Personalize colors, completion chimes, and quick help tips.
           </p>
@@ -670,24 +770,24 @@
           <div class="p-3 rounded-xl theme-subtle border theme-border flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-bold">Color Theme</div>
-              <div class="text-[11px] theme-text-muted">Choose a soothing palette</div>
+              <div class="text-[11px] theme-text-muted">Choose a vibrant palette</div>
             </div>
             <select id="settings-theme-select" aria-label="Color Theme"
               class="px-3 py-1.5 rounded-xl theme-card border theme-border text-xs font-semibold cursor-pointer focus:outline-none">
-              <option value="sage">Sage Calm</option>
-              <option value="sand">Warm Sand</option>
-              <option value="lavender">Lavender Dusk</option>
-              <option value="midnight">Midnight Slate</option>
+              <option value="sage">Emerald Fresh</option>
+              <option value="sand">Sunset Coral</option>
+              <option value="lavender">Berry Pop</option>
+              <option value="midnight">Neon Midnight</option>
             </select>
           </div>
 
           <div class="p-3 rounded-xl theme-subtle border theme-border flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-bold">Completion Chimes</div>
-              <div class="text-[11px] theme-text-muted">Gentle audio feedback</div>
+              <div class="text-[11px] theme-text-muted">Playful audio feedback</div>
             </div>
             <button id="btn-settings-sound" type="button"
-              class="px-3 py-1.5 rounded-xl theme-card border theme-border text-xs font-semibold transition">
+              class="btn-bouncy px-3 py-1.5 rounded-xl theme-card border theme-border text-xs font-semibold">
               Enabled
             </button>
           </div>
@@ -695,8 +795,8 @@
 
         <div class="pt-1 flex flex-wrap items-center justify-between gap-2 border-t theme-border">
           <span class="text-xs theme-text-muted">Need a quick refresher on how buttons work?</span>
-          <button id="btn-show-guide" type="button" class="px-3 py-1.5 rounded-xl theme-accent-soft text-xs font-semibold transition">
-            Show Quick Guide
+          <button id="btn-show-guide" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl theme-accent-soft text-xs font-semibold">
+            Expand Quick Guide
           </button>
         </div>
       </div>
@@ -765,12 +865,9 @@
           </div>
           <div>
             <label class="block text-xs font-semibold mb-1">Group / Tag</label>
-            <select id="habit-tag" class="w-full px-3 py-2.5 rounded-xl theme-subtle border theme-border text-sm focus:outline-none">
-              <option value="Health">Health</option>
-              <option value="Mindfulness">Mindfulness</option>
-              <option value="School/Work">School/Work</option>
-              <option value="Evening Routine">Evening Routine</option>
-            </select>
+            <input type="text" id="habit-tag" list="habit-tag-suggestions" required placeholder="e.g., Health, Fitness, Reading"
+              class="w-full px-3 py-2.5 rounded-xl theme-subtle border theme-border text-sm focus:outline-none" />
+            <datalist id="habit-tag-suggestions"></datalist>
           </div>
         </div>
 
@@ -842,6 +939,19 @@
           <label class="block text-xs font-semibold mb-1">Daily Cue or Moment (Optional)</label>
           <input type="text" id="habit-cue" placeholder="e.g., Right after morning coffee • 08:30 AM"
             class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border text-sm focus:outline-none" />
+        </div>
+
+        <!-- Shared With Multiple People (Optional) -->
+        <div class="p-3.5 rounded-2xl theme-subtle space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold">
+              <i class="fa-solid fa-user-group theme-accent-text mr-1.5"></i>Do Together With Friends
+            </label>
+            <span class="text-[11px] theme-text-muted">Select 1 or more</span>
+          </div>
+          <div id="habit-participants-picker" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically with friends from your circle -->
+          </div>
         </div>
 
         <!-- Modal Footer Actions -->
@@ -955,32 +1065,28 @@
     <button id="toast-action" class="hidden ml-2 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">Confirm</button>
   </div>
 
-  <!-- Fixed Bottom Navigation Tab Bar -->
-  <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 px-1.5 sm:px-3 pb-2.5 sm:pb-3 pt-2 pointer-events-none">
-    <div class="max-w-2xl mx-auto p-1 sm:p-1.5 rounded-2xl theme-card border theme-border shadow-lg flex items-center justify-between gap-0.5 sm:gap-1 pointer-events-auto">
-      <button data-tab="today" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+  <!-- Fixed Bottom Navigation Tab Bar (Settings moved to top-right gear icon) -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-0 inset-x-0 z-40 px-2 sm:px-3 pb-2.5 sm:pb-3 pt-2 pointer-events-none">
+    <div class="max-w-xl mx-auto p-1.5 rounded-2xl theme-card border theme-border shadow-lg flex items-center justify-between gap-1 pointer-events-auto">
+      <button data-tab="today" class="nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
         <i class="fa-regular fa-circle-check text-sm"></i>
         <span>Today</span>
       </button>
-      <button data-tab="manage" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="manage" class="nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
         <i class="fa-solid fa-pen-to-square text-sm"></i>
         <span>Habits</span>
       </button>
-      <button data-tab="together" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <i class="fa-solid fa-trophy text-sm"></i>
-        <span>Together</span>
+      <button data-tab="together" class="nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+        <i class="fa-solid fa-gamepad text-sm"></i>
+        <span>Play & Club</span>
       </button>
-      <button data-tab="history" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="history" class="nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
         <i class="fa-regular fa-calendar text-sm"></i>
         <span>History</span>
       </button>
-      <button data-tab="checkin" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
+      <button data-tab="checkin" class="nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
         <i class="fa-solid fa-heart-pulse text-sm"></i>
         <span>Check-in</span>
-      </button>
-      <button data-tab="settings" class="nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5">
-        <i class="fa-solid fa-gear text-sm"></i>
-        <span>Settings</span>
       </button>
     </div>
   </nav>
@@ -1036,7 +1142,8 @@
           scheduleType: 'daily',
           daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
           weeklyTarget: 7,
-          cue: 'Right after waking up • 07:30 AM'
+          cue: 'Right after waking up • 07:30 AM',
+          participants: []
         },
         {
           id: 'h_stretch',
@@ -1049,7 +1156,8 @@
           scheduleType: 'daily',
           daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
           weeklyTarget: 7,
-          cue: 'After morning coffee • 08:30 AM'
+          cue: 'After morning coffee • 08:30 AM',
+          participants: []
         },
         {
           id: 'h_read',
@@ -1062,7 +1170,8 @@
           scheduleType: 'daily',
           daysOfWeek: [0, 1, 2, 3, 4, 5, 6],
           weeklyTarget: 7,
-          cue: 'Before turning off bedside lamp • 09:30 PM'
+          cue: 'Before turning off bedside lamp • 09:30 PM',
+          participants: []
         },
         {
           id: 'h_focus',
@@ -1075,7 +1184,8 @@
           scheduleType: 'days',
           daysOfWeek: [1, 3, 5],
           weeklyTarget: 3,
-          cue: 'After lunch break • 01:30 PM'
+          cue: 'After lunch break • 01:30 PM',
+          participants: []
         }
       ];
 
@@ -1097,11 +1207,12 @@
       return { habits, logs, pausedHabits: {}, friends };
     }
 
-    // Application State
+    // Application State (Auto-minimized drawers on load)
     let state = {
       theme: 'sage',
       soundEnabled: true,
-      guideDismissed: false,
+      guideExpanded: false,
+      todayDetailsExpanded: false,
       user: null,
       activeTab: 'today',
       selectedDate: getTodayISO(),
@@ -1109,17 +1220,25 @@
       selectedTag: 'ALL',
       manageTagFilter: 'ALL',
       manageStatusFilter: 'all',
-      widgetMinimized: false,
+      widgetMinimized: true,
       calMonthOffset: 0,
       inviteCode: generateInviteCode(),
       coopGoalTarget: 25,
       coopGoalTitle: 'Circle Goal: 25 Combined Check-ins',
+      customTags: ['Health', 'Mindfulness', 'School/Work', 'Evening Routine'],
+      game: {
+        bonusDrops: 2,
+        spentDrops: 0,
+        growthXp: 25,
+        harvested: ['🌼']
+      },
       friends: [],
       habits: [],
       logs: {},
       pausedHabits: {}
     };
 
+    const expandedHabits = {};
     const expandedNotes = {};
     const activeTimers = {};
     let activeBannerHabitId = null;
@@ -1134,6 +1253,19 @@
           state = { ...state, ...parsed };
           if (!state.inviteCode) state.inviteCode = generateInviteCode();
           if (!Array.isArray(state.friends)) state.friends = [];
+          if (!Array.isArray(state.customTags)) {
+            state.customTags = ['Health', 'Mindfulness', 'School/Work', 'Evening Routine'];
+          }
+          state.habits.forEach(h => {
+            if (h.tag && !state.customTags.includes(h.tag)) state.customTags.push(h.tag);
+          });
+          if (!state.game) {
+            state.game = { bonusDrops: 2, spentDrops: 0, growthXp: 25, harvested: ['🌼'] };
+          }
+          // Auto-minimize expandable panels at start
+          state.widgetMinimized = true;
+          state.guideExpanded = false;
+          state.todayDetailsExpanded = false;
         } else {
           const sample = generateSampleData();
           state.habits = sample.habits;
@@ -1201,6 +1333,29 @@
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.add('hidden'), duration);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      renderNavigation();
+      applyTheme();
+      if (tabName === 'today') {
+        renderHomeWidget();
+        renderTodayView();
+      } else if (tabName === 'manage') {
+        renderManageView();
+      } else if (tabName === 'together') {
+        renderTogetherView();
+      } else if (tabName === 'history') {
+        renderHistoryView();
+      } else if (tabName === 'checkin') {
+        renderCheckinView();
+      }
+    }
+
+    function selectTagFilter(tag) {
+      state.selectedTag = tag;
+      renderTodayView();
     }
 
     // ==================== HABIT SCHEDULING & ANALYTICS ====================
@@ -1276,7 +1431,6 @@
       let totalCompletedLogs = 0;
       let totalMiniLogs = 0;
 
-      // Count total completed logs across all saved history
       Object.keys(state.logs).forEach(dateKey => {
         const dayMap = state.logs[dateKey] || {};
         Object.values(dayMap).forEach(entry => {
@@ -1288,7 +1442,6 @@
         });
       });
 
-      // Evaluate last 90 days for gentle streaks (Full, Low-Energy Mini, or Grace Paused keep streak safe)
       const isDaySuccessful = (dateISO) => {
         if (!state.habits.length) return false;
         let hasCompletion = false;
@@ -1301,7 +1454,6 @@
         return hasCompletion || allPaused;
       };
 
-      // Current streak counting backwards from today (allowing today to still be in progress)
       for (let i = 0; i < 90; i++) {
         const dIso = addDaysISO(today, -i);
         if (isDaySuccessful(dIso)) {
@@ -1313,7 +1465,6 @@
         }
       }
 
-      // Best streak across last 90 days
       for (let i = 89; i >= 0; i--) {
         const dIso = addDaysISO(today, -i);
         if (isDaySuccessful(dIso)) {
@@ -1476,7 +1627,6 @@
       renderAll();
     }
 
-    // Press-and-hold stepper support
     let holdTimeout = null;
     let holdInterval = null;
     function startHoldStep(habitId, delta) {
@@ -1496,7 +1646,6 @@
     window.addEventListener('mouseup', stopHoldStep);
     window.addEventListener('touchend', stopHoldStep);
 
-    // Built-in Timer for Timed Habits
     function isTimedHabit(habit) {
       const u = (habit.unit || '').toLowerCase();
       return habit.type === 'count' && (u.includes('min') || u.includes('hour') || u.includes('sec'));
@@ -1549,14 +1698,60 @@
       renderTodayView();
     }
 
-    function saveHabitNote(habitId, text) {
-      const log = getLog(state.selectedDate, habitId);
-      log.note = text.trim();
-      saveState();
-      showToast('Reflection note saved');
+    function toggleHabitExpand(habitId) {
+      expandedHabits[habitId] = !expandedHabits[habitId];
+      renderTodayView();
     }
 
-    // ==================== DELETE & MANAGE HABITS ====================
+    function getAvailableWaterDrops() {
+      const stats = calculateStreaksAndTotals();
+      const g = state.game || { bonusDrops: 2, spentDrops: 0, growthXp: 0, harvested: [] };
+      const earned = stats.totalCompletedLogs + (stats.currentStreak * 2) + (Number(g.bonusDrops) || 0);
+      return Math.max(0, earned - (Number(g.spentDrops) || 0));
+    }
+
+    function waterGardenPlant() {
+      const drops = getAvailableWaterDrops();
+      if (drops <= 0) {
+        showToast('Complete a habit to earn more Water Drops!');
+        return;
+      }
+      const stats = calculateStreaksAndTotals();
+      const multiplier = 1 + Math.min(1.5, stats.currentStreak * 0.1);
+      const gain = Math.round(25 * multiplier);
+
+      state.game.spentDrops = (Number(state.game.spentDrops) || 0) + 1;
+      state.game.growthXp = Math.min(100, (Number(state.game.growthXp) || 0) + gain);
+      playChime('done');
+      saveState();
+      renderTogetherView();
+      renderTodayView();
+      showToast(`Splash! +${gain} Growth XP (${multiplier.toFixed(1)}x streak boost)`);
+    }
+
+    function harvestGardenBloom() {
+      if ((state.game.growthXp || 0) < 100) return;
+      const flowers = ['🌻', '🌺', '🌸', '🌷', '🪷', '🌹', '💐'];
+      const pick = flowers[Math.floor(Math.random() * flowers.length)];
+      if (!Array.isArray(state.game.harvested)) state.game.harvested = [];
+      state.game.harvested.push(pick);
+      state.game.growthXp = 0;
+      state.game.bonusDrops = (Number(state.game.bonusDrops) || 0) + 1;
+      playChime('done');
+      saveState();
+      renderTogetherView();
+      renderTodayView();
+      showToast(`Harvested ${pick}! +1 Bonus Water Drop earned!`);
+    }
+
+    function saveHabitNote(habitId, text) {
+      const log = getLog(state.selectedDate, habitId);
+      log.note = text;
+      saveState();
+      showToast('Note saved');
+    }
+
+    // ==================== DELETE HABIT (MODAL + UNDO) ====================
     function requestDeleteHabit(habitId) {
       const habit = state.habits.find(h => h.id === habitId);
       if (!habit) return;
@@ -1572,67 +1767,66 @@
 
     function confirmDeleteHabit() {
       if (!pendingDeleteHabitId) return;
-      const idx = state.habits.findIndex(h => h.id === pendingDeleteHabitId);
-      if (idx === -1) {
+      const id = pendingDeleteHabitId;
+      const index = state.habits.findIndex(h => h.id === id);
+      if (index === -1) {
         closeDeleteModal();
         return;
       }
 
-      const removedHabit = state.habits[idx];
-      const removedLogs = {};
-      Object.keys(state.logs).forEach(d => {
-        if (state.logs[d] && state.logs[d][removedHabit.id]) {
-          removedLogs[d] = state.logs[d][removedHabit.id];
-          delete state.logs[d][removedHabit.id];
+      const deletedHabit = state.habits[index];
+      const deletedPaused = state.pausedHabits[id] ? { ...state.pausedHabits[id] } : null;
+      const deletedLogs = {};
+      Object.keys(state.logs).forEach(dateKey => {
+        if (state.logs[dateKey] && Object.prototype.hasOwnProperty.call(state.logs[dateKey], id)) {
+          deletedLogs[dateKey] = state.logs[dateKey][id];
+          delete state.logs[dateKey][id];
         }
       });
-      const removedPaused = state.pausedHabits[removedHabit.id] || null;
-      delete state.pausedHabits[removedHabit.id];
 
-      state.habits.splice(idx, 1);
-      saveState();
-      closeDeleteModal();
+      if (activeTimers[id] && activeTimers[id].intervalId) {
+        clearInterval(activeTimers[id].intervalId);
+      }
+      delete activeTimers[id];
+      delete expandedNotes[id];
+      delete expandedHabits[id];
+      delete state.pausedHabits[id];
+      state.habits.splice(index, 1);
+
       closeHabitModal();
+      closeDeleteModal();
+      saveState();
       renderAll();
 
-      showToast(`Deleted "${removedHabit.name}"`, 'Undo', () => {
-        state.habits.splice(idx, 0, removedHabit);
-        Object.keys(removedLogs).forEach(d => {
-          if (!state.logs[d]) state.logs[d] = {};
-          state.logs[d][removedHabit.id] = removedLogs[d];
+      showToast(`Deleted "${deletedHabit.name}"`, 'Undo', () => {
+        state.habits.splice(Math.min(index, state.habits.length), 0, deletedHabit);
+        if (deletedPaused) state.pausedHabits[id] = deletedPaused;
+        Object.keys(deletedLogs).forEach(dateKey => {
+          if (!state.logs[dateKey]) state.logs[dateKey] = {};
+          state.logs[dateKey][id] = deletedLogs[dateKey];
         });
-        if (removedPaused) state.pausedHabits[removedHabit.id] = removedPaused;
         saveState();
         renderAll();
-        showToast(`Restored "${removedHabit.name}"`);
+        showToast(`Restored "${deletedHabit.name}"`);
       }, 5000);
     }
 
-    function switchTab(tabName) {
-      state.activeTab = tabName;
-      saveState();
-      renderAll();
-    }
-
-    function selectTagFilter(tag) {
-      state.selectedTag = tag;
-      renderTodayView();
-    }
-
+    // ==================== EDIT & MANAGE ALL HABITS VIEW ====================
     function selectManageTagFilter(tag) {
       state.manageTagFilter = tag;
       renderManageView();
     }
 
     function toggleGlobalHabitPause(habitId) {
-      const d = state.selectedDate;
+      const today = getTodayISO();
       if (!state.pausedHabits[habitId]) state.pausedHabits[habitId] = {};
-      if (state.pausedHabits[habitId][d]) {
-        delete state.pausedHabits[habitId][d];
-        showToast('Habit resumed');
+      const isPausedToday = !!state.pausedHabits[habitId][today];
+      if (isPausedToday) {
+        delete state.pausedHabits[habitId][today];
+        showToast('Habit resumed for today');
       } else {
-        state.pausedHabits[habitId][d] = true;
-        showToast('Habit paused with Grace');
+        state.pausedHabits[habitId][today] = true;
+        showToast('Habit paused for today (Grace active)');
       }
       saveState();
       renderAll();
@@ -1640,35 +1834,142 @@
 
     function moveHabitOrder(habitId, direction) {
       const idx = state.habits.findIndex(h => h.id === habitId);
+      if (idx === -1) return;
       const targetIdx = idx + direction;
-      if (idx === -1 || targetIdx < 0 || targetIdx >= state.habits.length) return;
+      if (targetIdx < 0 || targetIdx >= state.habits.length) return;
       const [moved] = state.habits.splice(idx, 1);
       state.habits.splice(targetIdx, 0, moved);
       saveState();
       renderAll();
     }
 
+    function renderManageView() {
+      const tagBar = document.getElementById('manage-tag-filter-bar');
+      const listEl = document.getElementById('manage-habits-list');
+      if (!tagBar || !listEl) return;
+
+      const tags = ['ALL', ...new Set([...(state.customTags || []), ...state.habits.map(h => h.tag).filter(Boolean)])];
+      tagBar.innerHTML = tags.map(t => `
+        <button type="button" onclick="selectManageTagFilter('${escapeHTML(t)}')"
+          class="btn-bouncy px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${
+            state.manageTagFilter === t ? 'fun-gradient-bg' : 'theme-subtle theme-hover'
+          }">
+          ${t === 'ALL' ? 'All Areas' : escapeHTML(t)}
+        </button>
+      `).join('');
+
+      const today = getTodayISO();
+      let filtered = [...state.habits];
+      if (state.manageTagFilter !== 'ALL') {
+        filtered = filtered.filter(h => h.tag === state.manageTagFilter);
+      }
+      if (state.manageStatusFilter === 'active') {
+        filtered = filtered.filter(h => !isHabitPausedOnDate(h.id, today));
+      } else if (state.manageStatusFilter === 'paused') {
+        filtered = filtered.filter(h => isHabitPausedOnDate(h.id, today));
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-2xl theme-card border theme-border text-center space-y-2">
+            <p class="text-sm font-bold">No habits match this filter</p>
+            <p class="text-xs theme-text-muted">Try another area pill or click "+ Add New Habit" above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(h => {
+        const globalIdx = state.habits.findIndex(item => item.id === h.id);
+        const isPausedToday = isHabitPausedOnDate(h.id, today);
+        const rate7 = calculateCompletionRate(7, h.id);
+        const rate30 = calculateCompletionRate(30, h.id);
+        const sharedFriends = Array.isArray(h.participants)
+          ? h.participants.map(pid => state.friends.find(f => f.id === pid)).filter(Boolean)
+          : [];
+
+        return `
+          <div class="p-4 rounded-2xl theme-card border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold truncate">${escapeHTML(h.name)}</h3>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-subtle theme-text-muted">${escapeHTML(h.tag || 'General')}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-accent-soft">${escapeHTML(getScheduleLabel(h))}</span>
+                ${isPausedToday ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold badge-pause border">Paused Today</span>` : ''}
+                ${sharedFriends.length ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-subtle"><i class="fa-solid fa-user-group mr-1 theme-accent-text"></i>${sharedFriends.map(sf => escapeHTML(sf.name)).join(', ')}</span>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs theme-text-muted">
+                <span>
+                  <i class="fa-solid fa-bullseye mr-1"></i>
+                  ${h.type === 'count' ? `${h.target} ${escapeHTML(h.unit || '')}` : 'Simple check-off'}
+                </span>
+                ${h.miniLabel ? `<span><i class="fa-solid fa-feather text-amber-500 mr-1"></i>Mini: ${escapeHTML(h.miniLabel)}</span>` : ''}
+                ${h.cue ? `<span><i class="fa-regular fa-clock mr-1"></i>${escapeHTML(h.cue)}</span>` : ''}
+                <span class="font-semibold theme-accent-text">7d: ${rate7}% • 30d: ${rate30}%</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" onclick="moveHabitOrder('${h.id}', -1)" ${globalIdx === 0 ? 'disabled' : ''}
+                title="Move Up" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover text-xs disabled:opacity-35">
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+              <button type="button" onclick="moveHabitOrder('${h.id}', 1)" ${globalIdx === state.habits.length - 1 ? 'disabled' : ''}
+                title="Move Down" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover text-xs disabled:opacity-35">
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
+              <button type="button" onclick="toggleGlobalHabitPause('${h.id}')"
+                class="btn-bouncy px-3 py-2 rounded-xl border text-xs font-semibold ${
+                  isPausedToday ? 'badge-pause' : 'theme-subtle theme-border theme-hover'
+                }">
+                ${isPausedToday ? 'Resume' : 'Pause'}
+              </button>
+              <button type="button" onclick="openEditModal('${h.id}')"
+                class="btn-bouncy px-3 py-2 rounded-xl theme-accent-soft text-xs font-semibold flex items-center gap-1.5">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>Edit</span>
+              </button>
+              <button type="button" onclick="requestDeleteHabit('${h.id}')"
+                title="Delete Habit" class="btn-bouncy px-3 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // ==================== RENDERING ====================
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('theme-select').value = state.theme;
       const settingsTheme = document.getElementById('settings-theme-select');
       if (settingsTheme) settingsTheme.value = state.theme;
 
       const soundIcon = document.getElementById('icon-sound');
-      soundIcon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark theme-text-muted';
+      if (soundIcon) {
+        soundIcon.className = state.soundEnabled ? 'fa-solid fa-volume-high text-sky-500' : 'fa-solid fa-volume-xmark theme-text-muted';
+      }
 
       const settingsSoundBtn = document.getElementById('btn-settings-sound');
       if (settingsSoundBtn) {
         settingsSoundBtn.textContent = state.soundEnabled ? 'Sound On' : 'Muted';
       }
 
-      const guideEl = document.getElementById('welcome-guide');
-      if (guideEl) {
-        guideEl.classList.toggle('hidden', !!state.guideDismissed);
+      const guideBody = document.getElementById('welcome-guide-body');
+      const guideBtn = document.getElementById('btn-toggle-guide');
+      if (guideBody && guideBtn) {
+        guideBody.classList.toggle('hidden', !state.guideExpanded);
+        guideBtn.textContent = state.guideExpanded ? 'Minimize' : 'Expand';
       }
 
-      // Sync User Login UI
+      const topSettingsBtn = document.getElementById('btn-top-settings');
+      if (topSettingsBtn) {
+        topSettingsBtn.className = `btn-bouncy p-2.5 rounded-xl border text-sm transition ${
+          state.activeTab === 'settings' ? 'fun-gradient-bg border-transparent shadow-xs' : 'theme-card theme-border theme-hover'
+        }`;
+      }
+
       const headerLabel = document.getElementById('header-user-label');
       const headerAvatar = document.getElementById('header-user-avatar');
       const settingsName = document.getElementById('settings-user-name');
@@ -1697,8 +1998,8 @@
     function renderNavigation() {
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const isActive = btn.dataset.tab === state.activeTab;
-        btn.className = `nav-tab flex-1 py-2 px-0.5 sm:px-2 rounded-xl text-[10px] sm:text-sm font-semibold transition flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
-          isActive ? 'theme-accent-bg shadow-xs' : 'theme-text-muted theme-hover'
+        btn.className = `nav-tab btn-bouncy flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 ${
+          isActive ? 'fun-gradient-bg shadow-xs' : 'theme-text-muted theme-hover'
         }`;
       });
 
@@ -1729,7 +2030,7 @@
         const isMini = log.status === 'mini';
         return `
           <button type="button" onclick="toggleHabitDone('${h.id}')"
-            class="p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition active:scale-95 ${
+            class="btn-bouncy p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 ${
               isDone ? 'theme-accent-soft border-transparent' : isMini ? 'badge-mini' : 'theme-subtle theme-border theme-hover'
             }">
             <div class="min-w-0">
@@ -1754,47 +2055,50 @@
       document.getElementById('btn-today-reset').classList.toggle('hidden', isToday);
       document.getElementById('toggle-show-all').checked = state.showAllHabits;
 
-      // Update completion rate pills
       document.getElementById('metric-weekly-rate').textContent = `${calculateCompletionRate(7)}%`;
       document.getElementById('metric-monthly-rate').textContent = `${calculateCompletionRate(30)}%`;
 
-      // Update Streak, Badges & Together summary strip
       const streakStats = calculateStreaksAndTotals();
       const achievements = getAchievementsList();
       const unlockedCount = achievements.filter(a => a.unlocked).length;
       const coop = getCoopProgress();
+      const drops = getAvailableWaterDrops();
 
-      document.getElementById('metric-streak-days').textContent = `${streakStats.currentStreak} Day${streakStats.currentStreak === 1 ? '' : 's'}`;
-      document.getElementById('metric-best-streak').textContent = `Best: ${streakStats.bestStreak}d`;
-      document.getElementById('metric-badges-count').textContent = `${unlockedCount} / ${achievements.length} Unlocked`;
-      document.getElementById('metric-coop-summary').textContent = `${coop.total} / ${coop.target} Check-ins`;
+      document.getElementById('metric-streak-days').textContent = `${streakStats.currentStreak}d Streak`;
+      document.getElementById('metric-game-drops').textContent = `Bloom (${drops}💧)`;
+      document.getElementById('metric-badges-count').textContent = `${unlockedCount} / ${achievements.length}`;
+      document.getElementById('metric-coop-summary').textContent = `${coop.total} / ${coop.target}`;
 
-      // Tag filter bar
-      const tags = ['ALL', ...new Set(state.habits.map(h => h.tag).filter(Boolean))];
+      const detailsBody = document.getElementById('today-details-body');
+      const detailsBtn = document.getElementById('btn-toggle-today-details');
+      if (detailsBody && detailsBtn) {
+        detailsBody.classList.toggle('hidden', !state.todayDetailsExpanded);
+        detailsBtn.textContent = state.todayDetailsExpanded ? 'Minimize' : 'Expand';
+      }
+
+      const tags = ['ALL', ...new Set([...(state.customTags || []), ...state.habits.map(h => h.tag).filter(Boolean)])];
       document.getElementById('tag-filter-bar').innerHTML = tags.map(t => `
         <button type="button" onclick="selectTagFilter('${escapeHTML(t)}')"
-          class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-            state.selectedTag === t ? 'theme-accent-bg' : 'theme-card border theme-border theme-hover'
+          class="btn-bouncy px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap ${
+            state.selectedTag === t ? 'fun-gradient-bg' : 'theme-subtle theme-hover'
           }">
           ${t === 'ALL' ? 'All Areas' : escapeHTML(t)}
         </button>
       `).join('');
 
-      // Filter habits due today
       const dueHabits = state.habits.filter(h => isHabitDueOnDate(h, state.selectedDate));
       let visibleHabits = state.showAllHabits ? state.habits : dueHabits;
       if (state.selectedTag !== 'ALL') {
         visibleHabits = visibleHabits.filter(h => h.tag === state.selectedTag);
       }
 
-      // Daily progress bar
       const activeDue = dueHabits.filter(h => !isHabitPausedOnDate(h.id, state.selectedDate));
       const completedDue = activeDue.filter(h => {
         const st = getLog(state.selectedDate, h.id).status;
         return st === 'done' || st === 'mini';
       });
       const pct = activeDue.length ? Math.round((completedDue.length / activeDue.length) * 100) : 0;
-      document.getElementById('daily-progress-text').textContent = `${completedDue.length} of ${activeDue.length} due habits completed`;
+      document.getElementById('daily-progress-text').textContent = `${completedDue.length} of ${activeDue.length} due habits done (${pct}%)`;
       document.getElementById('daily-encouragement').textContent =
         pct === 100 && activeDue.length > 0 ? 'All done for today!' : pct >= 50 ? 'Great momentum!' : 'Ready when you are';
       document.getElementById('daily-progress-bar').style.width = `${pct}%`;
@@ -1802,9 +2106,9 @@
       const listEl = document.getElementById('habits-list');
       if (!visibleHabits.length) {
         listEl.innerHTML = `
-          <div class="p-8 rounded-2xl theme-card border theme-border text-center space-y-2">
+          <div class="p-6 rounded-2xl theme-card border theme-border text-center space-y-2">
             <p class="text-sm font-bold">No habits scheduled here</p>
-            <p class="text-xs theme-text-muted">Tap "+ New Habit" above or toggle "Show all" to see your full list.</p>
+            <p class="text-xs theme-text-muted">Tap "+ New" at the top to add a habit button!</p>
           </div>
         `;
         return;
@@ -1815,222 +2119,210 @@
         const isDone = log.status === 'done';
         const isMini = log.status === 'mini';
         const isPaused = isHabitPausedOnDate(h.id, state.selectedDate);
+        const isExpanded = !!expandedHabits[h.id];
         const noteOpen = !!expandedNotes[h.id] || !!(log.note && log.note.trim());
+        const curVal = Number(log.value) || 0;
+
+        const pillStyle = isDone
+          ? 'fun-gradient-bg border-transparent shadow-sm animate-celebrate'
+          : isMini
+          ? 'badge-mini border shadow-2xs'
+          : isPaused
+          ? 'badge-pause border opacity-80'
+          : 'theme-card theme-border theme-hover shadow-2xs';
+
+        const statusBadgeText = isDone
+          ? (h.type === 'count' ? `${curVal}/${h.target} ${h.unit}` : 'Done!')
+          : isMini
+          ? 'Mini'
+          : isPaused
+          ? 'Paused'
+          : (h.type === 'count' ? `${curVal}/${h.target}` : getScheduleLabel(h));
 
         return `
-          <article class="p-3.5 sm:p-4 rounded-2xl theme-card border theme-border shadow-2xs transition ${isPaused ? 'opacity-75' : ''}">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
-              <!-- Left Check Button + Info -->
-              <div class="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
-                <button onclick="toggleHabitDone('${h.id}')"
-                  aria-label="Toggle ${escapeHTML(h.name)}"
-                  class="mt-0.5 w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 transition active:scale-90 ${
-                    isDone
-                      ? 'theme-accent-bg border-transparent shadow-xs'
-                      : isMini
-                      ? 'bg-amber-400 text-amber-950 border-amber-500'
-                      : 'theme-subtle theme-border theme-hover'
+          <div class="rounded-2xl transition">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleHabitDone('${h.id}')"
+                aria-label="Toggle ${escapeHTML(h.name)}"
+                class="btn-bouncy flex-1 px-3.5 py-3 rounded-2xl border flex items-center justify-between gap-2.5 text-left min-w-0 ${pillStyle}">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
+                    isDone ? 'bg-white/25 text-white' : isMini ? 'bg-amber-400 text-amber-950' : 'theme-accent-soft'
                   }">
-                  <i class="fa-solid ${isDone ? 'fa-check' : isMini ? 'fa-feather' : 'fa-check opacity-25'} text-sm"></i>
-                </button>
-
-                <div class="min-w-0 flex-1">
-                  <!-- Habit Name & Badges above the + / - controls -->
-                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <h3 class="text-sm sm:text-base font-bold leading-snug ${isDone ? 'line-through opacity-70' : ''}">
-                      ${escapeHTML(h.name)}
-                    </h3>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-subtle theme-text-muted">
-                      ${escapeHTML(h.tag || 'General')}
-                    </span>
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-accent-soft">
-                      ${escapeHTML(getScheduleLabel(h))}
-                    </span>
-                    ${isMini ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border badge-mini">Low-Energy Done</span>` : ''}
-                    ${isPaused ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border badge-pause">Grace Paused</span>` : ''}
-                  </div>
-
-                  ${h.cue ? `<p class="text-xs theme-text-muted mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${escapeHTML(h.cue)}</p>` : ''}
-
-                  <!-- Count / Minutes Stepper & Built-in Timer (if applicable) -->
-                  ${h.type === 'count' ? (() => {
-                    const curVal = Number(log.value) || 0;
-                    const minThresh = getMinimumThreshold(h);
-                    const isMinReached = curVal >= minThresh && curVal < h.target;
-                    const timed = isTimedHabit(h);
-                    const timerObj = activeTimers[h.id];
-                    const isRunning = !!(timerObj && timerObj.running);
-                    const displaySecs = timerObj ? timerObj.elapsedSeconds : curVal * ((h.unit || '').toLowerCase().startsWith('hour') ? 3600 : 60);
-
-                    return `
-                      <div class="mt-2.5 flex flex-wrap items-center gap-2">
-                        <div class="inline-flex items-center gap-1.5 p-1 rounded-xl theme-subtle border theme-border">
-                          <button type="button"
-                            onmousedown="startHoldStep('${h.id}', -1)"
-                            ontouchstart="event.preventDefault(); startHoldStep('${h.id}', -1)"
-                            aria-label="Decrease ${escapeHTML(h.name)}"
-                            class="w-7 h-7 rounded-lg theme-card border theme-border theme-hover flex items-center justify-center text-xs font-bold select-none active:scale-90">
-                            <i class="fa-solid fa-minus"></i>
-                          </button>
-
-                          <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold transition ${
-                            isDone ? 'theme-accent-soft' : (isMini || isMinReached) ? 'badge-mini border' : ''
-                          }">
-                            ${curVal} / ${h.target} ${escapeHTML(h.unit || '')}
-                          </span>
-
-                          <button type="button"
-                            onmousedown="startHoldStep('${h.id}', 1)"
-                            ontouchstart="event.preventDefault(); startHoldStep('${h.id}', 1)"
-                            aria-label="Increase ${escapeHTML(h.name)}"
-                            class="w-7 h-7 rounded-lg theme-card border theme-border theme-hover flex items-center justify-center text-xs font-bold select-none active:scale-90">
-                            <i class="fa-solid fa-plus"></i>
-                          </button>
-                        </div>
-
-                        ${timed ? `
-                          <button type="button" onclick="toggleHabitTimer('${h.id}')"
-                            class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition ${
-                              isRunning ? 'theme-accent-bg border-transparent shadow-xs' : 'theme-subtle theme-border theme-hover'
-                            }">
-                            <i class="fa-solid ${isRunning ? 'fa-pause' : 'fa-play'} text-[10px]"></i>
-                            <span id="timer-clock-${h.id}" class="font-mono">${formatTimerClock(displaySecs)}</span>
-                          </button>
-                        ` : ''}
-                      </div>
-                    `;
-                  })() : ''}
+                    <i class="fa-solid ${isDone ? 'fa-check' : isMini ? 'fa-feather' : isPaused ? 'fa-umbrella-beach' : 'fa-play'} text-xs"></i>
+                  </span>
+                  <span class="text-sm font-bold truncate ${isDone ? 'line-through opacity-95' : ''}">
+                    ${escapeHTML(h.name)}
+                  </span>
                 </div>
-              </div>
 
-              <!-- Right Gentle Action Bar: Low-Energy Mini, Grace Pause, Quick Note -->
-              <div class="flex flex-wrap items-center sm:justify-end gap-1.5 pl-11 sm:pl-0 shrink-0">
-                <button onclick="toggleHabitMini('${h.id}')"
-                  title="${escapeHTML(h.miniLabel || 'Log smaller minimum version')}"
-                  class="px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition flex items-center gap-1.5 ${
-                    isMini ? 'badge-mini' : 'theme-subtle theme-border theme-hover'
-                  }">
-                  <i class="fa-solid fa-feather text-amber-500"></i>
-                  <span>${h.miniLabel ? escapeHTML(h.miniLabel) : 'Mini Version'}</span>
-                </button>
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold shrink-0 ${
+                  isDone ? 'bg-white/20 text-white' : 'theme-subtle theme-text-muted'
+                }">
+                  ${escapeHTML(statusBadgeText)}
+                </span>
+              </button>
 
-                <button onclick="toggleHabitGrace('${h.id}')"
-                  class="px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold transition flex items-center gap-1.5 ${
-                    isPaused ? 'badge-pause' : 'theme-subtle theme-border theme-hover'
-                  }">
-                  <i class="fa-solid fa-umbrella-beach"></i>
-                  <span>${isPaused ? 'Paused' : 'Grace'}</span>
-                </button>
-
-                <button onclick="toggleNoteBox('${h.id}')"
-                  class="px-2.5 py-1.5 rounded-lg border theme-subtle theme-border theme-hover text-[11px] font-semibold transition flex items-center gap-1.5">
-                  <i class="fa-regular fa-note-sticky"></i>
-                  <span>Note</span>
-                </button>
-              </div>
+              <button type="button" onclick="toggleHabitExpand('${h.id}')"
+                class="btn-bouncy px-3 py-3 rounded-2xl theme-card border theme-border theme-hover text-xs font-bold shrink-0">
+                ${isExpanded ? 'Hide' : 'Expand'}
+              </button>
             </div>
 
-            <!-- Optional Reflection Note Input (Kept underneath) -->
-            ${noteOpen ? `
-              <div class="mt-2.5 pl-0 sm:pl-11">
-                <input type="text"
-                  value="${escapeHTML(log.note || '')}"
-                  onchange="saveHabitNote('${h.id}', this.value)"
-                  placeholder="Quick note: What helped or got in the way today?"
-                  class="w-full px-3 py-2 rounded-xl theme-subtle border theme-border text-xs focus:outline-none" />
+            ${isExpanded ? `
+              <div class="mt-2 p-3.5 rounded-2xl theme-card border theme-border space-y-3 animate-pop">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-subtle theme-text-muted">${escapeHTML(h.tag || 'General')}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-accent-soft">${escapeHTML(getScheduleLabel(h))}</span>
+                    ${h.cue ? `<span class="text-[11px] theme-text-muted"><i class="fa-regular fa-clock mr-1"></i>${escapeHTML(h.cue)}</span>` : ''}
+                  </div>
+                </div>
+
+                ${h.type === 'count' ? (() => {
+                  const minThresh = getMinimumThreshold(h);
+                  const isMinReached = curVal >= minThresh && curVal < h.target;
+                  const timed = isTimedHabit(h);
+                  const timerObj = activeTimers[h.id];
+                  const isRunning = !!(timerObj && timerObj.running);
+                  const displaySecs = timerObj ? timerObj.elapsedSeconds : curVal * ((h.unit || '').toLowerCase().startsWith('hour') ? 3600 : 60);
+
+                  return `
+                    <div class="flex flex-wrap items-center gap-2">
+                      <div class="inline-flex items-center gap-1.5 p-1 rounded-xl theme-subtle border theme-border">
+                        <button type="button"
+                          onmousedown="startHoldStep('${h.id}', -1)"
+                          ontouchstart="event.preventDefault(); startHoldStep('${h.id}', -1)"
+                          aria-label="Decrease ${escapeHTML(h.name)}"
+                          class="btn-bouncy w-7 h-7 rounded-lg theme-card border theme-border flex items-center justify-center text-xs font-bold select-none">
+                          <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold transition ${
+                          isDone ? 'theme-accent-soft' : (isMini || isMinReached) ? 'badge-mini border' : ''
+                        }">
+                          ${curVal} / ${h.target} ${escapeHTML(h.unit || '')}
+                        </span>
+
+                        <button type="button"
+                          onmousedown="startHoldStep('${h.id}', 1)"
+                          ontouchstart="event.preventDefault(); startHoldStep('${h.id}', 1)"
+                          aria-label="Increase ${escapeHTML(h.name)}"
+                          class="btn-bouncy w-7 h-7 rounded-lg theme-card border theme-border flex items-center justify-center text-xs font-bold select-none">
+                          <i class="fa-solid fa-plus"></i>
+                        </button>
+                      </div>
+
+                      ${timed ? `
+                        <button type="button" onclick="toggleHabitTimer('${h.id}')"
+                          class="btn-bouncy px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 ${
+                            isRunning ? 'fun-gradient-bg border-transparent shadow-xs' : 'theme-subtle theme-border theme-hover'
+                          }">
+                          <i class="fa-solid ${isRunning ? 'fa-pause' : 'fa-play'} text-[10px]"></i>
+                          <span id="timer-clock-${h.id}" class="font-mono">${formatTimerClock(displaySecs)}</span>
+                        </button>
+                      ` : ''}
+                    </div>
+                  `;
+                })() : ''}
+
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="toggleHabitMini('${h.id}')"
+                    class="btn-bouncy px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center gap-1.5 ${
+                      isMini ? 'badge-mini' : 'theme-subtle theme-border theme-hover'
+                    }">
+                    <i class="fa-solid fa-feather text-amber-500"></i>
+                    <span>${h.miniLabel ? escapeHTML(h.miniLabel) : 'Mini Version'}</span>
+                  </button>
+
+                  <button type="button" onclick="toggleHabitGrace('${h.id}')"
+                    class="btn-bouncy px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center gap-1.5 ${
+                      isPaused ? 'badge-pause' : 'theme-subtle theme-border theme-hover'
+                    }">
+                    <i class="fa-solid fa-umbrella-beach text-sky-500"></i>
+                    <span>${isPaused ? 'Paused' : 'Grace'}</span>
+                  </button>
+
+                  <button type="button" onclick="toggleNoteBox('${h.id}')"
+                    class="btn-bouncy px-2.5 py-1.5 rounded-xl border theme-subtle theme-border theme-hover text-[11px] font-semibold flex items-center gap-1.5">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <span>Note</span>
+                  </button>
+                </div>
+
+                ${noteOpen ? `
+                  <div>
+                    <input type="text"
+                      value="${escapeHTML(log.note || '')}"
+                      onchange="saveHabitNote('${h.id}', this.value)"
+                      placeholder="Quick note: What helped or got in the way today?"
+                      class="w-full px-3 py-2 rounded-xl theme-subtle border theme-border text-xs focus:outline-none" />
+                  </div>
+                ` : ''}
               </div>
             ` : ''}
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderManageView() {
-      const tags = ['ALL', ...new Set(state.habits.map(h => h.tag).filter(Boolean))];
-      document.getElementById('manage-tag-filter-bar').innerHTML = tags.map(t => `
-        <button type="button" onclick="selectManageTagFilter('${escapeHTML(t)}')"
-          class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-            state.manageTagFilter === t ? 'theme-accent-bg' : 'theme-subtle theme-hover'
-          }">
-          ${t === 'ALL' ? 'All Areas' : escapeHTML(t)}
-        </button>
-      `).join('');
-
-      let list = [...state.habits];
-      if (state.manageTagFilter !== 'ALL') {
-        list = list.filter(h => h.tag === state.manageTagFilter);
-      }
-      if (state.manageStatusFilter === 'active') {
-        list = list.filter(h => !isHabitPausedOnDate(h.id, state.selectedDate));
-      } else if (state.manageStatusFilter === 'paused') {
-        list = list.filter(h => isHabitPausedOnDate(h.id, state.selectedDate));
-      }
-
-      const container = document.getElementById('manage-habits-list');
-      if (!list.length) {
-        container.innerHTML = `<div class="p-6 rounded-2xl theme-card border theme-border text-center text-xs theme-text-muted">No habits match this filter.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map((h, idx) => {
-        const paused = isHabitPausedOnDate(h.id, state.selectedDate);
-        const rate7 = calculateCompletionRate(7, h.id);
-        return `
-          <div class="p-4 rounded-2xl theme-card border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-sm">${escapeHTML(h.name)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-subtle theme-text-muted">${escapeHTML(h.tag)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold theme-accent-soft">${escapeHTML(getScheduleLabel(h))}</span>
-                ${paused ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border badge-pause">Paused</span>` : ''}
-              </div>
-              <p class="text-xs theme-text-muted">
-                ${h.type === 'count' ? `Target: ${h.target} ${escapeHTML(h.unit)}` : 'Check-off habit'}
-                ${h.miniLabel ? ` • Mini: "${escapeHTML(h.miniLabel)}"` : ''}
-                • 7d Rate: <strong>${rate7}%</strong>
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button type="button" onclick="moveHabitOrder('${h.id}', -1)" ${idx === 0 ? 'disabled' : ''}
-                class="p-2 rounded-xl theme-subtle theme-hover text-xs disabled:opacity-30" title="Move Up">
-                <i class="fa-solid fa-arrow-up"></i>
-              </button>
-              <button type="button" onclick="moveHabitOrder('${h.id}', 1)" ${idx === list.length - 1 ? 'disabled' : ''}
-                class="p-2 rounded-xl theme-subtle theme-hover text-xs disabled:opacity-30" title="Move Down">
-                <i class="fa-solid fa-arrow-down"></i>
-              </button>
-              <button type="button" onclick="toggleGlobalHabitPause('${h.id}')"
-                class="px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${paused ? 'badge-pause' : 'theme-subtle theme-border theme-hover'}">
-                ${paused ? 'Resume' : 'Pause'}
-              </button>
-              <button type="button" onclick="openEditModal('${h.id}')"
-                class="px-3 py-1.5 rounded-xl theme-accent-soft text-xs font-semibold transition">
-                <i class="fa-solid fa-pen mr-1"></i>Edit
-              </button>
-              <button type="button" onclick="requestDeleteHabit('${h.id}')"
-                class="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs transition" title="Delete Habit">
-                <i class="fa-regular fa-trash-can"></i>
-              </button>
-            </div>
           </div>
         `;
       }).join('');
     }
 
     function renderTogetherView() {
+      const drops = getAvailableWaterDrops();
+      const streakStats = calculateStreaksAndTotals();
+      const multiplier = 1 + Math.min(1.5, streakStats.currentStreak * 0.1);
+      const xp = Math.min(100, Number(state.game?.growthXp) || 0);
+      const harvested = Array.isArray(state.game?.harvested) ? state.game.harvested : [];
+
+      const dropsEl = document.getElementById('game-water-drops');
+      const boostEl = document.getElementById('game-streak-bonus');
+      const stageEl = document.getElementById('game-stage-badge');
+      const xpEl = document.getElementById('game-xp-label');
+      const plantEl = document.getElementById('game-plant-emoji');
+      const bloomsEl = document.getElementById('game-garden-blooms');
+      const growthBarEl = document.getElementById('game-growth-bar');
+      const harvestBtn = document.getElementById('btn-game-harvest');
+
+      if (dropsEl) dropsEl.textContent = `${drops} Drop${drops === 1 ? '' : 's'}`;
+      if (boostEl) boostEl.textContent = `${multiplier.toFixed(1)}x Streak Boost`;
+      if (xpEl) xpEl.textContent = `${xp} / 100 Growth XP`;
+      if (growthBarEl) growthBarEl.style.width = `${xp}%`;
+
+      if (stageEl && plantEl) {
+        if (xp < 30) {
+          stageEl.textContent = 'Stage 1: Cozy Sprout';
+          plantEl.textContent = '🌱';
+        } else if (xp < 70) {
+          stageEl.textContent = 'Stage 2: Leafy Sapling';
+          plantEl.textContent = '🌿';
+        } else if (xp < 100) {
+          stageEl.textContent = 'Stage 3: Budding Blossom';
+          plantEl.textContent = '🪴';
+        } else {
+          stageEl.textContent = 'Stage 4: Full Radiant Bloom!';
+          plantEl.textContent = '🌻';
+        }
+      }
+
+      if (bloomsEl) {
+        bloomsEl.innerHTML = harvested.length
+          ? harvested.map(f => `<span class="inline-block hover:scale-125 transition">${f}</span>`).join('')
+          : `<span class="text-[11px] theme-text-muted">Harvested flowers will appear in your garden bed!</span>`;
+      }
+
+      if (harvestBtn) {
+        harvestBtn.classList.toggle('hidden', xp < 100);
+      }
+
       const inviteUrl = `${window.location.origin}${window.location.pathname}?invite=${encodeURIComponent(state.inviteCode)}`;
       document.getElementById('invite-code-pill').textContent = `CODE: ${state.inviteCode}`;
       document.getElementById('invite-link-input').value = inviteUrl;
 
-      // Co-op shared goal
       const coop = getCoopProgress();
       const pct = Math.min(100, Math.round((coop.total / coop.target) * 100));
       document.getElementById('coop-goal-title').textContent = `${state.coopGoalTitle} (${coop.target} Group Check-ins)`;
       document.getElementById('coop-progress-numbers').textContent = `${coop.total} / ${coop.target} (${pct}%)`;
       document.getElementById('coop-progress-bar').style.width = `${pct}%`;
 
-      // Circle members list (You + Friends)
       const listEl = document.getElementById('friends-circle-list');
       const hostDisplayName = state.user && state.user.name ? `${state.user.name} (You)` : 'You (Circle Host)';
       const hostInitials = state.user && state.user.name
@@ -2046,10 +2338,12 @@
                 <div class="text-[11px] theme-text-muted truncate">${coop.myRecentCheckins} check-ins this week</div>
               </div>
             </div>
-            <span class="px-2 py-1 rounded-lg theme-accent-soft text-[10px] font-bold shrink-0">+${coop.myRecentCheckins} pts</span>
+            <span class="px-2 py-1 rounded-lg theme-accent-soft text-[10px] font-bold shrink-0">Host</span>
           </div>
         `,
-        ...state.friends.map(f => `
+        ...state.friends.map(f => {
+          const cheeredToday = f.lastCheeredDate === getTodayISO();
+          return `
           <div class="p-3 rounded-xl theme-subtle border theme-border flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-9 h-9 rounded-xl theme-card border theme-border flex items-center justify-center text-xs font-bold shrink-0">
@@ -2063,20 +2357,20 @@
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="px-2 py-1 rounded-lg theme-card border theme-border text-[10px] font-bold">+${f.checkins} pts</span>
               <button type="button" onclick="cheerFriend('${f.id}')"
-                title="Send gentle encouragement"
+                ${cheeredToday ? 'disabled' : ''}
+                title="${cheeredToday ? 'Already cheered today' : 'Send gentle encouragement (+1 once per day)'}"
                 class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
-                  f.cheered ? 'badge-mini border' : 'theme-accent-soft'
+                  cheeredToday ? 'badge-mini border opacity-85 cursor-default' : 'theme-accent-soft hover:opacity-90'
                 }">
-                <i class="fa-solid fa-hands-clapping mr-1"></i>${f.cheered ? 'Cheered!' : 'Cheer'}
+                <i class="fa-solid fa-hands-clapping mr-1"></i>${cheeredToday ? 'Cheered Today' : 'Cheer'}
               </button>
             </div>
           </div>
-        `)
+        `;
+        })
       ];
       listEl.innerHTML = membersHTML.join('');
 
-      // Streaks & Achievements showcase
-      const streakStats = calculateStreaksAndTotals();
       document.getElementById('badge-streak-pill').innerHTML = `<i class="fa-solid fa-fire mr-1"></i>${streakStats.currentStreak} Day Streak (Best: ${streakStats.bestStreak}d)`;
 
       const achievements = getAchievementsList();
@@ -2103,12 +2397,16 @@
     function cheerFriend(friendId) {
       const friend = state.friends.find(f => f.id === friendId);
       if (!friend) return;
-      friend.cheered = !friend.cheered;
-      if (friend.cheered) {
-        friend.checkins = (Number(friend.checkins) || 0) + 1;
-        playChime('done');
-        showToast(`Sent encouragement to ${friend.name}! (+1 shared check-in)`);
+      const todayISO = getTodayISO();
+      if (friend.lastCheeredDate === todayISO) {
+        showToast(`You already cheered ${friend.name} today — come back tomorrow!`);
+        return;
       }
+      friend.lastCheeredDate = todayISO;
+      friend.cheered = true;
+      friend.checkins = (Number(friend.checkins) || 0) + 1;
+      playChime('done');
+      showToast(`Sent daily cheer to ${friend.name}! (+1 shared check-in)`);
       saveState();
       renderAll();
     }
@@ -2121,7 +2419,6 @@
       filterEl.value = state.habits.some(h => h.id === currentVal) ? currentVal : 'ALL';
       const selectedHabitId = filterEl.value;
 
-      // 35-day heatmap grid
       const today = getTodayISO();
       const cells = [];
       for (let i = 34; i >= 0; i--) {
@@ -2151,7 +2448,6 @@
       }
       document.getElementById('heatmap-grid').innerHTML = cells.join('');
 
-      // Monthly calendar view
       const base = new Date();
       const viewDate = new Date(base.getFullYear(), base.getMonth() + state.calMonthOffset, 1);
       document.getElementById('cal-month-label').textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
@@ -2178,7 +2474,6 @@
     }
 
     function renderCheckinView() {
-      // Render Summarize Flowchart
       const flowchartEl = document.getElementById('summary-flowchart');
       const badgeEl = document.getElementById('flowchart-summary-badge');
       const totalHabits = state.habits.length;
@@ -2206,7 +2501,6 @@
 
       if (flowchartEl) {
         flowchartEl.innerHTML = `
-          <!-- Step 1: Triggers & Cues -->
           <div class="md:col-span-2 p-3.5 rounded-2xl theme-subtle border theme-border space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider theme-accent-text">1. Daily Cues</span>
@@ -2216,13 +2510,11 @@
             <p class="text-[11px] theme-text-muted">Anchored to realistic daily moments & timers</p>
           </div>
 
-          <!-- Arrow 1 -->
           <div class="flex items-center justify-center py-0.5">
             <i class="fa-solid fa-arrow-down md:hidden text-xs theme-text-muted"></i>
             <i class="fa-solid fa-arrow-right hidden md:inline text-sm theme-text-muted"></i>
           </div>
 
-          <!-- Step 2: Adaptive Execution -->
           <div class="md:col-span-2 p-3.5 rounded-2xl theme-subtle border theme-border space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">2. Flexible Action</span>
@@ -2236,13 +2528,11 @@
             <p class="text-[11px] theme-text-muted">7-day completion rate: <strong>${rate7}%</strong></p>
           </div>
 
-          <!-- Arrow 2 -->
           <div class="flex items-center justify-center py-0.5">
             <i class="fa-solid fa-arrow-down md:hidden text-xs theme-text-muted"></i>
             <i class="fa-solid fa-arrow-right hidden md:inline text-sm theme-text-muted"></i>
           </div>
 
-          <!-- Step 3: Momentum & Circle Outcome -->
           <div class="md:col-span-1 lg:col-span-1 p-3.5 rounded-2xl theme-accent-soft border border-transparent space-y-1">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider">3. Momentum</span>
@@ -2304,11 +2594,51 @@
       });
     }
 
+    function populateTagSuggestions() {
+      const datalist = document.getElementById('habit-tag-suggestions');
+      if (!datalist) return;
+      const allTags = [...new Set([...(state.customTags || []), ...state.habits.map(h => h.tag).filter(Boolean)])];
+      datalist.innerHTML = allTags.map(t => `<option value="${escapeHTML(t)}"></option>`).join('');
+    }
+
+    function renderModalParticipantsPicker(selectedIds = []) {
+      const container = document.getElementById('habit-participants-picker');
+      if (!container) return;
+      if (!state.friends.length) {
+        container.innerHTML = `<p class="text-[11px] theme-text-muted">Add friends in the <strong>Play & Club</strong> tab to share habits with them.</p>`;
+        return;
+      }
+      container.innerHTML = state.friends.map(f => {
+        const isChecked = selectedIds.includes(f.id);
+        return `
+          <label class="participant-chip cursor-pointer">
+            <input type="checkbox" value="${escapeHTML(f.id)}" ${isChecked ? 'checked' : ''} class="hidden" />
+            <span class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition ${
+              isChecked ? 'theme-accent-bg border-transparent' : 'theme-card theme-border theme-hover'
+            }">
+              <i class="fa-solid ${isChecked ? 'fa-check' : 'fa-user-plus'} text-[10px]"></i>
+              <span>${escapeHTML(f.name)}</span>
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.participant-chip input').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const current = [];
+          container.querySelectorAll('input:checked').forEach(item => current.push(item.value));
+          renderModalParticipantsPicker(current);
+        });
+      });
+    }
+
     function openCreateModal() {
       document.getElementById('modal-title').textContent = 'Create a Gentle Habit';
       document.getElementById('habit-id').value = '';
       document.getElementById('habit-name').value = '';
       document.getElementById('habit-tag').value = 'Health';
+      populateTagSuggestions();
+      renderModalParticipantsPicker([]);
       document.getElementById('habit-type').value = 'check';
       document.getElementById('habit-target').value = 15;
       document.getElementById('habit-unit').value = 'mins';
@@ -2328,6 +2658,8 @@
       document.getElementById('habit-id').value = h.id;
       document.getElementById('habit-name').value = h.name;
       document.getElementById('habit-tag').value = h.tag || 'Health';
+      populateTagSuggestions();
+      renderModalParticipantsPicker(Array.isArray(h.participants) ? h.participants : []);
       document.getElementById('habit-type').value = h.type || 'check';
       document.getElementById('habit-target').value = h.target || 15;
       document.getElementById('habit-unit').value = h.unit || 'mins';
@@ -2408,7 +2740,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
 
-      // Check if opened via a friend's invite link (?invite=CODE)
       const params = new URLSearchParams(window.location.search);
       const invitedByCode = params.get('invite');
       if (invitedByCode && invitedByCode !== state.inviteCode) {
@@ -2433,6 +2764,52 @@
       // Navigation tabs
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Date navigation
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        state.selectedDate = addDaysISO(state.selectedDate, -1);
+        renderAll();
+      });
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        state.selectedDate = addDaysISO(state.selectedDate, 1);
+        renderAll();
+      });
+      document.getElementById('btn-today-reset').addEventListener('click', () => {
+        state.selectedDate = getTodayISO();
+        renderAll();
+      });
+      document.getElementById('toggle-show-all').addEventListener('change', e => {
+        state.showAllHabits = e.target.checked;
+        renderTodayView();
+      });
+
+      // Quick Focus Widget toggle
+      document.getElementById('btn-toggle-widget').addEventListener('click', () => {
+        state.widgetMinimized = !state.widgetMinimized;
+        saveState();
+        renderHomeWidget();
+      });
+
+      // Cue Reminder Preview & Banner
+      document.getElementById('btn-test-reminder').addEventListener('click', () => {
+        const dueHabit = state.habits.find(h => isHabitDueOnDate(h, state.selectedDate)) || state.habits[0];
+        if (!dueHabit) {
+          showToast('Create a habit first to test cue reminders');
+          return;
+        }
+        activeBannerHabitId = dueHabit.id;
+        document.getElementById('cue-banner-text').textContent =
+          `${dueHabit.cue || 'Right now'} — ready for "${dueHabit.name}"?`;
+        document.getElementById('cue-banner').classList.remove('hidden');
+        playChime('mini');
+      });
+      document.getElementById('cue-banner-close').addEventListener('click', () => {
+        document.getElementById('cue-banner').classList.add('hidden');
+      });
+      document.getElementById('cue-banner-done').addEventListener('click', () => {
+        if (activeBannerHabitId) toggleHabitDone(activeBannerHabitId);
+        document.getElementById('cue-banner').classList.add('hidden');
       });
 
       // Login / Account Modal Listeners
@@ -2505,13 +2882,16 @@
         showToast(`${rawName} joined your GentleStride circle!`);
       });
 
-      // Theme & Sound controls
-      document.getElementById('theme-select').addEventListener('change', e => {
-        state.theme = e.target.value;
-        saveState();
-        applyTheme();
+      // Top-right Settings Gear button
+      document.getElementById('btn-top-settings').addEventListener('click', () => {
+        switchTab(state.activeTab === 'settings' ? 'today' : 'settings');
       });
 
+      // Bloom Garden Mini-Game buttons
+      document.getElementById('btn-game-water').addEventListener('click', waterGardenPlant);
+      document.getElementById('btn-game-harvest').addEventListener('click', harvestGardenBloom);
+
+      // Theme & Sound controls
       document.getElementById('settings-theme-select').addEventListener('change', e => {
         state.theme = e.target.value;
         saveState();
@@ -2533,71 +2913,22 @@
         if (state.soundEnabled) playChime('done');
       });
 
-      // Welcome Guide dismiss & reopen
-      document.getElementById('btn-dismiss-guide').addEventListener('click', () => {
-        state.guideDismissed = true;
+      // Auto-minimized Welcome Guide Expand / Minimize toggle
+      document.getElementById('btn-toggle-guide').addEventListener('click', () => {
+        state.guideExpanded = !state.guideExpanded;
         saveState();
         applyTheme();
       });
 
       document.getElementById('btn-show-guide').addEventListener('click', () => {
-        state.guideDismissed = false;
-        saveState();
-        applyTheme();
+        state.guideExpanded = true;
+        switchTab('today');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Cue Reminder preview banner
-      document.getElementById('btn-test-reminder').addEventListener('click', () => {
-        const due = state.habits.filter(h => isHabitDueOnDate(h, state.selectedDate) && getLog(state.selectedDate, h.id).status === 'none');
-        const targetHabit = due[0] || state.habits[0];
-        if (!targetHabit) {
-          showToast('Add a habit first to preview cue reminders');
-          return;
-        }
-        activeBannerHabitId = targetHabit.id;
-        document.getElementById('cue-banner-text').textContent =
-          `${targetHabit.cue || 'Gentle check-in moment'} — ready for "${targetHabit.name}"?`;
-        document.getElementById('cue-banner').classList.remove('hidden');
-        playChime('mini');
-      });
-
-      document.getElementById('cue-banner-done').addEventListener('click', () => {
-        if (activeBannerHabitId) {
-          toggleHabitDone(activeBannerHabitId);
-        }
-        document.getElementById('cue-banner').classList.add('hidden');
-      });
-
-      document.getElementById('cue-banner-close').addEventListener('click', () => {
-        document.getElementById('cue-banner').classList.add('hidden');
-      });
-
-      // Home Widget minimize toggle
-      document.getElementById('btn-toggle-widget').addEventListener('click', () => {
-        state.widgetMinimized = !state.widgetMinimized;
-        saveState();
-        renderHomeWidget();
-      });
-
-      // Date Navigation
-      document.getElementById('btn-prev-day').addEventListener('click', () => {
-        state.selectedDate = addDaysISO(state.selectedDate, -1);
-        renderAll();
-      });
-
-      document.getElementById('btn-next-day').addEventListener('click', () => {
-        state.selectedDate = addDaysISO(state.selectedDate, 1);
-        renderAll();
-      });
-
-      document.getElementById('btn-today-reset').addEventListener('click', () => {
-        state.selectedDate = getTodayISO();
-        renderAll();
-      });
-
-      document.getElementById('toggle-show-all').addEventListener('change', e => {
-        state.showAllHabits = e.target.checked;
+      // Auto-minimized Today Insights Drawer Expand / Minimize toggle
+      document.getElementById('btn-toggle-today-details').addEventListener('click', () => {
+        state.todayDetailsExpanded = !state.todayDetailsExpanded;
         saveState();
         renderTodayView();
       });
@@ -2641,10 +2972,21 @@
           daysOfWeek.push(Number(cb.value));
         });
 
+        const tagVal = document.getElementById('habit-tag').value.trim() || 'General';
+        if (!state.customTags.includes(tagVal)) {
+          state.customTags.push(tagVal);
+        }
+
+        const participants = [];
+        document.querySelectorAll('#habit-participants-picker input:checked').forEach(cb => {
+          participants.push(cb.value);
+        });
+
         const habitData = {
           id: existingId || 'h_' + Date.now(),
           name,
-          tag: document.getElementById('habit-tag').value,
+          tag: tagVal,
+          participants,
           type: document.getElementById('habit-type').value,
           target: Math.max(1, Number(document.getElementById('habit-target').value) || 1),
           unit: document.getElementById('habit-unit').value.trim() || 'times',
