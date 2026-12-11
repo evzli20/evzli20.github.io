@@ -636,9 +636,9 @@
           <!-- Game Action Buttons -->
           <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
             <button type="button" id="btn-game-water"
-              class="btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-extrabold shadow-sm flex items-center gap-1.5">
+              class="btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-extrabold shadow-sm flex items-center gap-1.5 disabled:opacity-45 disabled:cursor-not-allowed">
               <i class="fa-solid fa-droplet"></i>
-              <span>Water Plant (1 Drop)</span>
+              <span id="btn-game-water-label">Water Plant (1 Drop)</span>
             </button>
             <button type="button" id="btn-game-harvest"
               class="hidden btn-bouncy px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 animate-celebrate">
@@ -1274,7 +1274,7 @@
       game: {
         bonusDrops: 2,
         spentDrops: 0,
-        growthXp: 25,
+        growthXp: 0,
         harvested: ['🌼']
       },
       friends: [],
@@ -1286,6 +1286,7 @@
     const expandedHabits = {};
     const expandedNotes = {};
     const activeTimers = {};
+    const graceFlowerByDateHabit = {};
     let activeBannerHabitId = null;
     let pendingDeleteHabitId = null;
     let toastTimer = null;
@@ -1308,6 +1309,8 @@
           if (!state.game) {
             state.game = { bonusDrops: 2, spentDrops: 0, growthXp: 25, harvested: ['🌼'] };
           }
+          const normalizedXp = Math.min(100, Math.max(0, Math.round((Number(state.game.growthXp) || 0) / 20) * 20));
+          state.game.growthXp = normalizedXp;
           // Auto-minimize expandable panels at start
           state.widgetMinimized = true;
           state.guideExpanded = false;
@@ -1650,12 +1653,24 @@
     function toggleHabitGrace(habitId) {
       const d = state.selectedDate;
       if (!state.pausedHabits[habitId]) state.pausedHabits[habitId] = {};
+      const key = `${d}__${habitId}`;
+
       if (state.pausedHabits[habitId][d]) {
         delete state.pausedHabits[habitId][d];
-        showToast('Habit resumed for this day');
+        if (!Array.isArray(state.game.harvested)) state.game.harvested = [];
+        const returnedFlower = graceFlowerByDateHabit[key] || '🌸';
+        state.game.harvested.push(returnedFlower);
+        delete graceFlowerByDateHabit[key];
+        showToast(`Habit resumed — returned ${returnedFlower} to your Bloom Garden`);
       } else {
+        if (!Array.isArray(state.game.harvested) || state.game.harvested.length === 0) {
+          showToast('No harvested flower in Bloom Garden! Water & harvest a bloom first.');
+          return;
+        }
+        const usedFlower = state.game.harvested.pop();
         state.pausedHabits[habitId][d] = true;
-        showToast('Grace pause active — completion rate protected');
+        graceFlowerByDateHabit[key] = usedFlower;
+        showToast(`Used ${usedFlower} from Bloom Garden for Grace pause`);
       }
       saveState();
       renderAll();
@@ -1773,6 +1788,11 @@
     }
 
     function waterGardenPlant() {
+      const currentXp = Math.min(100, Number(state.game?.growthXp) || 0);
+      if (currentXp >= 100) {
+        showToast('Plant is at max full bloom (5/5 waters)! Harvest it to grow another.');
+        return;
+      }
       const drops = getAvailableWaterDrops();
       if (drops <= 0) {
         showToast('Complete a habit to earn more Water Drops!');
@@ -1780,15 +1800,16 @@
       }
       const stats = calculateStreaksAndTotals();
       const multiplier = 1 + Math.min(1.5, stats.currentStreak * 0.1);
-      const gain = Math.round(25 * multiplier);
+      const gain = 20;
 
       state.game.spentDrops = (Number(state.game.spentDrops) || 0) + 1;
-      state.game.growthXp = Math.min(100, (Number(state.game.growthXp) || 0) + gain);
+      state.game.growthXp = Math.min(100, currentXp + gain);
+      const watersUsed = Math.round(state.game.growthXp / 20);
       playChime('done');
       saveState();
       renderTogetherView();
       renderTodayView();
-      showToast(`Splash! +${gain} Growth XP (${multiplier.toFixed(1)}x streak boost)`);
+      showToast(`Watered (${watersUsed}/5)! +${gain} XP (${multiplier.toFixed(1)}x streak boost)`);
     }
 
     function harvestGardenBloom() {
@@ -2080,13 +2101,46 @@
       body.classList.toggle('hidden', state.widgetMinimized);
       if (state.widgetMinimized) return;
 
-      const topDue = state.habits.filter(h => isHabitDueOnDate(h, state.selectedDate)).slice(0, 3);
-      if (!topDue.length) {
+      const dueHabits = state.habits.filter(h => isHabitDueOnDate(h, state.selectedDate));
+      const remainingDue = dueHabits.filter(h => {
+        const log = getLog(state.selectedDate, h.id);
+        const isPaused = isHabitPausedOnDate(h.id, state.selectedDate);
+        return !isPaused && log.status !== 'done' && log.status !== 'mini';
+      });
+      const widgetHabits = (remainingDue.length ? remainingDue : dueHabits).slice(0, 3);
+
+      if (!widgetHabits.length) {
         body.innerHTML = `<p class="text-xs theme-text-muted col-span-3">No habits due on this date. Add a habit or switch days.</p>`;
         return;
       }
 
-      body.innerHTML = topDue.map(h => {
+      if (remainingDue.length === 0 && dueHabits.length > 0) {
+        body.innerHTML = `<p class="text-xs font-semibold theme-accent-text col-span-3 mb-1">All due habits done for this day! Here are your scheduled habits:</p>` + widgetHabits.map(h => {
+          const log = getLog(state.selectedDate, h.id);
+          const isDone = log.status === 'done';
+          const isMini = log.status === 'mini';
+          const isPaused = isHabitPausedOnDate(h.id, state.selectedDate);
+          return `
+            <button type="button" onclick="toggleHabitDone('${h.id}')"
+              class="btn-bouncy p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 ${
+                isDone ? 'theme-accent-soft border-transparent' : isMini ? 'badge-mini' : isPaused ? 'badge-pause' : 'theme-subtle theme-border theme-hover'
+              }">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate ${isDone ? 'line-through opacity-80' : ''}">${escapeHTML(h.name)}</div>
+                <div class="text-[10px] theme-text-muted truncate">${isDone ? 'Completed' : isMini ? 'Low-Energy Done' : isPaused ? '🌸 Grace Paused' : escapeHTML(getScheduleLabel(h))}</div>
+              </div>
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+                isDone ? 'theme-accent-bg' : isMini ? 'bg-amber-400 text-amber-950' : isPaused ? 'bg-sky-100 text-sky-600' : 'theme-card border theme-border'
+              }">
+                <i class="fa-solid ${isDone ? 'fa-check' : isMini ? 'fa-feather' : isPaused ? 'fa-spa' : 'fa-plus'} text-[10px]"></i>
+              </span>
+            </button>
+          `;
+        }).join('');
+        return;
+      }
+
+      body.innerHTML = widgetHabits.map(h => {
         const log = getLog(state.selectedDate, h.id);
         const isDone = log.status === 'done';
         const isMini = log.status === 'mini';
@@ -2211,7 +2265,7 @@
                   <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
                     isDone ? 'bg-white/25 text-white' : isMini ? 'bg-amber-400 text-amber-950' : 'theme-accent-soft'
                   }">
-                    <i class="fa-solid ${isDone ? 'fa-check' : isMini ? 'fa-feather' : isPaused ? 'fa-umbrella-beach' : 'fa-play'} text-xs"></i>
+                    <i class="fa-solid ${isDone ? 'fa-check' : isMini ? 'fa-feather' : isPaused ? 'fa-spa' : 'fa-play'} text-xs"></i>
                   </span>
                   <span class="text-sm font-bold truncate ${isDone ? 'line-through opacity-95' : ''}">
                     ${escapeHTML(h.name)}
@@ -2301,8 +2355,8 @@
                     class="btn-bouncy px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold flex items-center gap-1.5 ${
                       isPaused ? 'badge-pause' : 'theme-subtle theme-border theme-hover'
                     }">
-                    <i class="fa-solid fa-umbrella-beach text-sky-500"></i>
-                    <span>${isPaused ? 'Paused' : 'Grace'}</span>
+                    <span>${isPaused ? (graceFlowerByDateHabit[`${state.selectedDate}__${h.id}`] || '🌸') : ((state.game?.harvested?.length || 0) > 0 ? state.game.harvested[state.game.harvested.length - 1] : '🌸')}</span>
+                    <span>${isPaused ? 'Paused' : `Grace (${state.game?.harvested?.length || 0})`}</span>
                   </button>
 
                   <button type="button" onclick="toggleNoteBox('${h.id}')"
@@ -2333,6 +2387,7 @@
       const streakStats = calculateStreaksAndTotals();
       const multiplier = 1 + Math.min(1.5, streakStats.currentStreak * 0.1);
       const xp = Math.min(100, Number(state.game?.growthXp) || 0);
+      const watersCount = Math.min(5, Math.round(xp / 20));
       const harvested = Array.isArray(state.game?.harvested) ? state.game.harvested : [];
 
       const dropsEl = document.getElementById('game-water-drops');
@@ -2342,25 +2397,33 @@
       const plantEl = document.getElementById('game-plant-emoji');
       const bloomsEl = document.getElementById('game-garden-blooms');
       const growthBarEl = document.getElementById('game-growth-bar');
+      const waterBtn = document.getElementById('btn-game-water');
+      const waterBtnLabel = document.getElementById('btn-game-water-label');
       const harvestBtn = document.getElementById('btn-game-harvest');
 
       if (dropsEl) dropsEl.textContent = `${drops} Drop${drops === 1 ? '' : 's'}`;
       if (boostEl) boostEl.textContent = `${multiplier.toFixed(1)}x Streak Boost`;
-      if (xpEl) xpEl.textContent = `${xp} / 100 Growth XP`;
+      if (xpEl) xpEl.textContent = `${watersCount} / 5 Waters (${xp} / 100 XP)`;
       if (growthBarEl) growthBarEl.style.width = `${xp}%`;
 
       if (stageEl && plantEl) {
-        if (xp < 30) {
-          stageEl.textContent = 'Stage 1: Cozy Sprout';
+        if (watersCount === 0) {
+          stageEl.textContent = 'Stage 1: Cozy Sprout (0/5)';
           plantEl.textContent = '🌱';
-        } else if (xp < 70) {
-          stageEl.textContent = 'Stage 2: Leafy Sapling';
+        } else if (watersCount === 1) {
+          stageEl.textContent = 'Stage 2: Tiny Bud (1/5)';
           plantEl.textContent = '🌿';
-        } else if (xp < 100) {
-          stageEl.textContent = 'Stage 3: Budding Blossom';
+        } else if (watersCount === 2) {
+          stageEl.textContent = 'Stage 3: Growing Stem (2/5)';
           plantEl.textContent = '🪴';
+        } else if (watersCount === 3) {
+          stageEl.textContent = 'Stage 4: Leafy Bush (3/5)';
+          plantEl.textContent = '🌷';
+        } else if (watersCount === 4) {
+          stageEl.textContent = 'Stage 5: Almost Blooming (4/5)';
+          plantEl.textContent = '🌸';
         } else {
-          stageEl.textContent = 'Stage 4: Full Radiant Bloom!';
+          stageEl.textContent = 'Max Stage: Full Radiant Bloom! (5/5)';
           plantEl.textContent = '🌻';
         }
       }
@@ -2369,6 +2432,14 @@
         bloomsEl.innerHTML = harvested.length
           ? harvested.map(f => `<span class="inline-block hover:scale-125 transition">${f}</span>`).join('')
           : `<span class="text-[11px] theme-text-muted">Harvested flowers will appear in your garden bed!</span>`;
+      }
+
+      if (waterBtn) {
+        const isMax = xp >= 100;
+        waterBtn.disabled = isMax;
+        if (waterBtnLabel) {
+          waterBtnLabel.textContent = isMax ? 'Max Bloom (5/5)' : `Water Plant (${watersCount}/5 • 1 Drop)`;
+        }
       }
 
       if (harvestBtn) {
