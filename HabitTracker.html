@@ -2426,6 +2426,12 @@
                 }">
                 <i class="fa-solid fa-hands-clapping mr-1"></i>${cheeredToday ? 'Cheered Today' : 'Cheer'}
               </button>
+              <button type="button" onclick="removeFriendFromCircle('${f.id}')"
+                title="Remove ${escapeHTML(f.name)} from circle"
+                aria-label="Remove ${escapeHTML(f.name)} from circle"
+                class="btn-bouncy p-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-[11px] font-semibold transition">
+                <i class="fa-solid fa-user-minus"></i>
+              </button>
             </div>
           </div>
         `;
@@ -2471,6 +2477,38 @@
       showToast(`Sent daily cheer to ${friend.name}! (+1 shared check-in)`);
       saveState();
       renderAll();
+    }
+
+    function removeFriendFromCircle(friendId) {
+      const idx = state.friends.findIndex(f => f.id === friendId);
+      if (idx === -1) return;
+
+      const removedFriend = state.friends[idx];
+      const affectedHabitIds = [];
+      state.habits.forEach(h => {
+        if (Array.isArray(h.participants) && h.participants.includes(friendId)) {
+          h.participants = h.participants.filter(pid => pid !== friendId);
+          affectedHabitIds.push(h.id);
+        }
+      });
+
+      state.friends.splice(idx, 1);
+      saveState();
+      renderAll();
+
+      showToast(`Removed ${removedFriend.name} from circle`, 'Undo', () => {
+        state.friends.splice(Math.min(idx, state.friends.length), 0, removedFriend);
+        affectedHabitIds.forEach(hid => {
+          const habit = state.habits.find(h => h.id === hid);
+          if (habit) {
+            if (!Array.isArray(habit.participants)) habit.participants = [];
+            if (!habit.participants.includes(friendId)) habit.participants.push(friendId);
+          }
+        });
+        saveState();
+        renderAll();
+        showToast(`Restored ${removedFriend.name} to circle`);
+      }, 5000);
     }
 
     function renderHistoryView() {
