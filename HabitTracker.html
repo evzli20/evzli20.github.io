@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GentleStride — Supportive Habit Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d7a5d'/%3E%3Cpath d='M32 48V28M32 34c-8 0-14-6-14-14 8 0 14 6 14 14zm0-4c8 0 14-6 14-14-8 0-14 6-14 14z' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -313,6 +314,11 @@
 
     <!-- ==================== TAB 1: DAILY FLOW (TODAY VIEW) ==================== -->
     <main id="view-today" class="space-y-4">
+      <!-- Habit Cards List (Positioned right below the top controls, welcome guide, and quick widget) -->
+      <div id="habits-list" class="space-y-3">
+        <!-- Habit cards injected here -->
+      </div>
+
       <!-- Date Switcher, Completion Rates & View Filter Bar -->
       <div class="p-3 sm:p-3.5 rounded-2xl theme-card border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <!-- Date Navigation -->
@@ -429,11 +435,6 @@
         <div class="w-full h-2.5 rounded-full theme-subtle overflow-hidden">
           <div id="daily-progress-bar" class="h-full theme-accent-bg transition-all duration-300 rounded-full" style="width: 0%"></div>
         </div>
-      </div>
-
-      <!-- Habit Cards List -->
-      <div id="habits-list" class="space-y-3">
-        <!-- Habit cards injected here -->
       </div>
     </main>
 
