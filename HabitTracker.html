@@ -2393,14 +2393,19 @@
       });
 
       document.getElementById('btn-copy-invite')?.addEventListener('click', () => {
-        const text = `Join my GentleStride Habit Circle so we can light our 12-star constellation together!`;
+        const baseUrl = (window.location && window.location.href && window.location.href.startsWith('http'))
+          ? window.location.href.split('#')[0]
+          : 'https://gentlestride.app/circle';
+        const inviteCode = 'GS-' + String((appState.friends?.length || 0) + 12).padStart(3, '0');
+        const joinUrl = `${baseUrl}?invite=${encodeURIComponent(inviteCode)}`;
+        const text = `Join my GentleStride Habit Circle (${joinUrl}) so we can light our 12-star constellation together!`;
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('Invite message copied!');
+        showToast('Invite link copied!');
       });
 
       // Profile & Auth in Settings
