@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GentleStride — Supportive Habit Tracker</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233d7a5d'/%3E%3Cpath d='M32 48V28M32 34c-8 0-14-6-14-14 8 0 14 6 14 14zm0-4c8 0 14-6 14-14-8 0-14 6-14 14z' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <!-- Tailwind CSS -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpath d='M32 48V28M32 34c-8 0-14-6-14-14 8 0 14 6 14 14zm0-4c8 0 14-6 14-14-8 0-14 6-14 14z' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome for crisp UI icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -27,7 +24,8 @@
   </script>
 
   <style>
-    :root {
+    /* 2 Light Themes (mint, sand) & 2 Distinct Dark Themes (midnight, forest-dark) */
+    :root, [data-theme="mint"] {
       --bg-app: #f0f9f4;
       --bg-card: #ffffff;
       --bg-subtle: #e6f4ec;
@@ -39,12 +37,6 @@
       --accent-hover: #059669;
       --accent-soft: #d1fae5;
       --accent-text: #ffffff;
-      --mini-bg: #fef3c7;
-      --mini-text: #b45309;
-      --mini-border: #fcd34d;
-      --pause-bg: #e0f2fe;
-      --pause-text: #0369a1;
-      --pause-border: #bae6fd;
     }
 
     [data-theme="sand"] {
@@ -59,60 +51,41 @@
       --accent-hover: #ea580c;
       --accent-soft: #ffedd5;
       --accent-text: #ffffff;
-      --mini-bg: #fef9c3;
-      --mini-text: #a16207;
-      --mini-border: #fde047;
-      --pause-bg: #f3e8ff;
-      --pause-text: #6b21a8;
-      --pause-border: #e9d5ff;
     }
 
     [data-theme="midnight"] {
       --bg-app: #090d16;
       --bg-card: #111827;
       --bg-subtle: #1e293b;
-      --bg-hover: #273549;
+      --bg-hover: #283548;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --border-color: #263349;
+      --border-color: #293548;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
-      --accent-soft: #0c2a3e;
-      --accent-text: #061826;
-      --mini-bg: #3b2506;
-      --mini-text: #fbbf24;
-      --mini-border: #78350f;
-      --pause-bg: #2e1065;
-      --pause-text: #d8b4fe;
-      --pause-border: #581c87;
+      --accent-soft: #0c4a6e;
+      --accent-text: #04131c;
     }
 
     [data-theme="forest-dark"] {
-      --bg-app: #0c1710;
-      --bg-card: #16291d;
-      --bg-subtle: #203b2a;
-      --bg-hover: #2a4d37;
-      --text-main: #f0fdf4;
-      --text-muted: #9bc4a8;
-      --border-color: #2b4e38;
+      --bg-app: #07130d;
+      --bg-card: #0e2017;
+      --bg-subtle: #163023;
+      --bg-hover: #1f4230;
+      --text-main: #ecfdf5;
+      --text-muted: #86efac;
+      --border-color: #244f3a;
       --accent: #a3e635;
       --accent-hover: #84cc16;
-      --accent-soft: #263b14;
-      --accent-text: #142207;
-      --mini-bg: #451a03;
-      --mini-text: #fdba74;
-      --mini-border: #9a3412;
-      --pause-bg: #132a2e;
-      --pause-text: #67e8f9;
-      --pause-border: #155e75;
+      --accent-soft: #263d12;
+      --accent-text: #0c1704;
     }
 
     body {
       background-color: var(--bg-app);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.10), transparent 32%),
-        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.10), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08), transparent 40%);
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.08), transparent 36%);
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
@@ -127,88 +100,79 @@
     .theme-accent-bg:hover { background-color: var(--accent-hover); }
     .theme-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
     .theme-accent-text { color: var(--accent); }
-    .badge-mini { background-color: var(--mini-bg); color: var(--mini-text); border-color: var(--mini-border); }
-    .badge-pause { background-color: var(--pause-bg); color: var(--pause-text); border-color: var(--pause-border); }
     .fun-gradient-bg { background-color: var(--accent); color: var(--accent-text); }
     .fun-gradient-bg:hover { background-color: var(--accent-hover); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    .btn-bouncy {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-bouncy:hover { transform: translateY(-1px); }
+    .btn-bouncy:active { transform: scale(0.96); }
+
     @keyframes popIn {
-      0% { transform: scale(0.95); opacity: 0; }
+      0% { transform: scale(0.96); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop { animation: popIn 0.2s ease-out forwards; }
 
-    .btn-bouncy {
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
-    .btn-bouncy:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.25);
-    }
-    .btn-bouncy:active { transform: scale(0.94); }
-
-    @keyframes flameDance {
-      0%, 100% { transform: scale(1) rotate(-3deg); }
-      50% { transform: scale(1.18) rotate(4deg); }
-    }
-    .animate-flame { display: inline-block; animation: flameDance 1.5s ease-in-out infinite; }
-
-    @keyframes floatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .animate-bob { animation: floatBob 2.2s ease-in-out infinite; }
+    .star-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-emerald-200 selection:text-emerald-900">
+<body class="min-h-screen font-sans antialiased pb-28">
 
-  <div id="app" class="max-w-4xl mx-auto px-3.5 sm:px-6 pb-28 pt-4">
+  <div class="max-w-3xl mx-auto px-3.5 sm:px-6 pt-4">
+
     <!-- Top Header -->
     <header class="flex items-center justify-between gap-2 mb-4">
-      <button type="button" onclick="switchTab('today')" class="flex items-center gap-2 text-left" title="GentleStride Home">
+      <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-2xl fun-gradient-bg flex items-center justify-center shadow-sm">
-          <i class="fa-solid fa-seedling text-sm animate-bob"></i>
+          <i class="fa-solid fa-seedling text-sm"></i>
         </div>
-      </button>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-tight leading-none">GentleStride</h1>
+          <span class="text-[10px] font-semibold theme-accent-text">Supportive Habit Flow</span>
+        </div>
+      </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="btn-test-reminder" type="button" title="Preview Cue Reminder"
-          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm" aria-label="Preview Cue Reminder">
+        <button id="btn-test-reminder" type="button" title="Test Habit Alert"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm">
           <i class="fa-regular fa-bell text-amber-500"></i>
         </button>
 
-        <button id="btn-sound-toggle" type="button" title="Toggle Completion Chimes"
-          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm" aria-label="Toggle Sound">
+        <button id="btn-sound-toggle" type="button" title="Toggle Sound"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm">
           <i id="icon-sound" class="fa-solid fa-volume-high text-sky-500"></i>
         </button>
 
-        <button id="btn-open-login" type="button" title="Account & Sign In"
+        <button id="btn-header-profile" type="button" title="Account & Settings"
           class="btn-bouncy px-2.5 sm:px-3 py-2 rounded-xl theme-card border theme-border theme-hover text-xs font-semibold flex items-center gap-1.5">
-          <span id="header-user-avatar" class="w-5 h-5 rounded-lg theme-accent-soft flex items-center justify-center text-[10px] font-bold">
-            E
-          </span>
-          <span id="header-user-label" class="max-w-[70px] truncate">Evan</span>
+          <span id="header-user-avatar" class="w-5 h-5 rounded-lg theme-accent-soft flex items-center justify-center text-[10px] font-bold">E</span>
+          <span id="header-user-label" class="max-w-[76px] truncate">Evanz</span>
         </button>
 
         <button id="btn-open-modal" type="button"
-          class="btn-bouncy px-3 sm:px-3.5 py-2 rounded-xl fun-gradient-bg font-semibold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
+          class="btn-bouncy px-3 sm:px-3.5 py-2 rounded-xl fun-gradient-bg font-bold text-xs sm:text-sm shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-plus text-xs"></i>
           <span>New</span>
         </button>
 
-        <button id="btn-top-settings" type="button" title="Settings" aria-label="Settings"
-          class="btn-bouncy px-2.5 py-2 rounded-xl theme-card border theme-border theme-hover text-sm flex items-center gap-1.5">
-          <i id="icon-top-settings" class="fa-solid fa-gear theme-accent-text"></i>
-          <span id="label-top-settings" class="hidden text-xs font-extrabold">Settings</span>
+        <button id="btn-top-settings" type="button" title="Settings"
+          class="btn-bouncy p-2.5 rounded-xl theme-card border theme-border theme-hover text-sm">
+          <i class="fa-solid fa-gear theme-accent-text"></i>
         </button>
       </div>
     </header>
 
     <!-- How GentleStride Works Card -->
-    <section id="welcome-guide" class="mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
+    <section class="mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
@@ -216,7 +180,7 @@
           </div>
           <div>
             <h2 class="text-xs sm:text-sm font-bold">How GentleStride Works</h2>
-            <p class="text-[11px] theme-text-muted">Tap any habit pill to complete it, or hit Expand for details.</p>
+            <p class="text-[11px] theme-text-muted">Tap any habit pill to complete it (or +1 step), or hit Expand for details.</p>
           </div>
         </div>
         <button id="btn-toggle-guide" type="button"
@@ -226,39 +190,30 @@
       </div>
 
       <div id="welcome-guide-body" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3 text-xs animate-pop">
-        <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
-          <i class="fa-solid fa-check theme-accent-text mt-0.5"></i>
-          <div>
-            <span class="font-semibold block">Single-Button Habits</span>
-            <span class="theme-text-muted text-[11px]">Tap a habit pill to log progress immediately, or tap Expand for Mini & Grace.</span>
-          </div>
+        <div class="p-2.5 rounded-xl theme-subtle">
+          <span class="font-bold block mb-0.5"><i class="fa-solid fa-check theme-accent-text mr-1"></i>Step-by-Step Habits</span>
+          <span class="theme-text-muted text-[11px]">Single habits finish in 1 tap; multi-count habits advance +1 per tap.</span>
         </div>
-        <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
-          <i class="fa-solid fa-feather text-amber-500 mt-0.5"></i>
-          <div>
-            <span class="font-semibold block">Low-Energy Mini</span>
-            <span class="theme-text-muted text-[11px]">Tired day? Log a smaller minimum version to keep your rhythm going.</span>
-          </div>
+        <div class="p-2.5 rounded-xl theme-subtle">
+          <span class="font-bold block mb-0.5"><i class="fa-solid fa-bell text-amber-500 mr-1"></i>Exact Time Alerts</span>
+          <span class="theme-text-muted text-[11px]">Set an alert time on any habit to receive an alarm banner and browser popup.</span>
         </div>
-        <div class="p-2.5 rounded-xl theme-subtle flex items-start gap-2">
-          <i class="fa-solid fa-seedling text-emerald-500 mt-0.5"></i>
-          <div>
-            <span class="font-semibold block">Bloom Garden Quest</span>
-            <span class="theme-text-muted text-[11px]">Earn drops to grow plants, harvest flowers, and use 🌸 Grace pauses.</span>
-          </div>
+        <div class="p-2.5 rounded-xl theme-subtle">
+          <span class="font-bold block mb-0.5"><i class="fa-solid fa-stars text-sky-400 mr-1"></i>Constellation Sky</span>
+          <span class="theme-text-muted text-[11px]">Earn Starlight from habits and team up with friends to light a 12-star galaxy.</span>
         </div>
       </div>
     </section>
 
-    <!-- In-App Cue Reminder Banner -->
-    <div id="cue-banner" class="hidden mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-sm flex items-center justify-between gap-3 animate-pop">
+    <!-- In-App Habit Time Alert Banner -->
+    <div id="cue-banner" class="hidden mb-3.5 p-3.5 rounded-2xl theme-card border-2 border-amber-400 shadow-md flex items-center justify-between gap-3 animate-pop">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-bell text-xs"></i>
+        <div class="w-9 h-9 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-bell text-sm"></i>
         </div>
         <div class="min-w-0">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider theme-accent-text">Gentle Cue Reminder</p>
-          <p id="cue-banner-text" class="text-xs sm:text-sm font-medium truncate">Right now — ready for your habit check-in?</p>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-500">Habit Time Alert</p>
+          <p id="cue-banner-text" class="text-xs sm:text-sm font-bold truncate">Right now — ready for your habit check-in?</p>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -272,27 +227,26 @@
     </div>
 
     <!-- Quick Focus Widget (Undone Habits) -->
-    <section id="home-widget" class="mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
+    <section class="mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-100 text-amber-600 text-xs">
             <i class="fa-solid fa-bolt"></i>
           </span>
-          <h2 class="text-xs font-extrabold uppercase tracking-wider theme-text-muted">Quick Focus Widget</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider theme-text-muted">Quick Focus Widget</h2>
         </div>
-        <button id="btn-toggle-widget" type="button" class="btn-bouncy px-3 py-1 rounded-xl theme-accent-soft text-xs font-bold">
-          Expand
+        <button id="btn-toggle-widget" type="button" class="btn-bouncy px-3 py-1 rounded-xl theme-subtle theme-hover text-xs font-bold">
+          Minimize
         </button>
       </div>
-      <div id="widget-body" class="hidden grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 animate-pop">
-        <!-- Populated dynamically with undone habits -->
-      </div>
+      <div id="widget-body" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3"></div>
     </section>
 
-    <!-- TODAY VIEW -->
-    <main id="view-today" class="space-y-3">
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <main id="view-today" class="space-y-3.5">
       <div id="habits-list" class="space-y-2.5"></div>
 
+      <!-- Date, Streak & Starlight Launcher Bar -->
       <div class="p-3 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1">
           <button id="btn-prev-day" type="button" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover" aria-label="Previous Day">
@@ -300,7 +254,7 @@
           </button>
           <div class="px-2 text-center min-w-[105px]">
             <div id="selected-date-label" class="text-xs sm:text-sm font-bold">Today</div>
-            <div id="selected-date-sub" class="text-[11px] theme-text-muted">Fri, Dec 11</div>
+            <div id="selected-date-sub" class="text-[11px] theme-text-muted">Sun, Dec 13</div>
           </div>
           <button id="btn-next-day" type="button" class="btn-bouncy p-2 rounded-xl theme-subtle theme-hover" aria-label="Next Day">
             <i class="fa-solid fa-chevron-right text-xs"></i>
@@ -312,18 +266,19 @@
 
         <div class="flex items-center gap-2">
           <div class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-fire text-orange-500 text-sm animate-flame"></i>
-            <span id="metric-streak-days" class="text-xs font-extrabold text-amber-900">0d Streak</span>
+            <i class="fa-solid fa-fire text-orange-500 text-sm"></i>
+            <span id="metric-streak-days" class="text-xs font-extrabold text-amber-900">1d Streak</span>
           </div>
+
           <button type="button" onclick="switchTab('together')"
             class="btn-bouncy px-3 py-1.5 rounded-xl fun-gradient-bg text-xs font-bold flex items-center gap-1.5 shadow-xs">
-            <i class="fa-solid fa-gamepad"></i>
-            <span id="metric-game-drops">Bloom (0💧)</span>
+            <i class="fa-solid fa-wand-sparkles"></i>
+            <span id="metric-starlight-pill">Sky (0 ✨)</span>
           </button>
         </div>
       </div>
 
-      <!-- Expandable Daily Summary & Filters Card -->
+      <!-- Collapsible Daily Summary Card -->
       <div class="p-3.5 rounded-2xl theme-card border theme-border">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -332,7 +287,7 @@
             </span>
             <div class="min-w-0">
               <div id="daily-progress-text" class="text-xs font-bold truncate">0 of 0 due habits done (0%)</div>
-              <div class="text-[11px] theme-text-muted">Rates, filters, badges & co-op progress</div>
+              <div class="text-[11px] theme-text-muted">Rates, tag filters, badges & co-op progress</div>
             </div>
           </div>
           <button id="btn-toggle-today-details" type="button"
@@ -342,374 +297,352 @@
         </div>
 
         <div id="today-details-body" class="hidden mt-3.5 pt-3.5 border-t theme-border space-y-3 animate-pop">
-          <div id="tag-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl theme-subtle">
-              <span class="theme-text-muted block text-[10px] font-semibold">Harvested Flowers</span>
-              <strong id="summary-flowers-count">0 🌸</strong>
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span id="daily-encouragement" class="theme-accent-text">Ready when you are</span>
+              <span class="px-2 py-0.5 rounded-md theme-subtle text-[11px]">7d Rate: <strong id="metric-weekly-rate">0%</strong></span>
             </div>
-            <div class="p-2.5 rounded-xl theme-subtle">
-              <span class="theme-text-muted block text-[10px] font-semibold">Water Drops</span>
-              <strong id="summary-drops-count">0 💧</strong>
+            <div class="w-full h-2.5 rounded-full theme-subtle overflow-hidden">
+              <div id="daily-progress-bar" class="h-full fun-gradient-bg transition-all duration-300 rounded-full" style="width: 0%"></div>
             </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="tag-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold select-none px-2.5 py-1.5 rounded-xl theme-subtle">
+              <input type="checkbox" id="toggle-show-all" class="rounded accent-emerald-600 w-3.5 h-3.5" />
+              <span>Show paused</span>
+            </label>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- MANAGE VIEW -->
+    <!-- ==================== TAB 2: HABITS MANAGER ==================== -->
     <section id="view-manage" class="hidden space-y-3.5">
-      <div class="p-4 rounded-2xl theme-card border theme-border flex items-center justify-between gap-2">
+      <div class="p-4 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold">All Habits</h2>
-          <p class="text-xs theme-text-muted">Create, edit, pause, or delete habits and reminders.</p>
+          <h2 class="text-base font-bold">Manage & Edit Habits</h2>
+          <p class="text-xs theme-text-muted mt-0.5">Adjust targets, alert times, tags, or pause any habit.</p>
         </div>
-        <button type="button" onclick="openCreateModal()" class="btn-bouncy px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-bold">
-          + Add Habit
+        <button type="button" onclick="openCreateModal()" class="btn-bouncy px-3.5 py-2 rounded-xl fun-gradient-bg text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i> Add Habit
         </button>
       </div>
       <div id="manage-habits-list" class="space-y-2.5"></div>
     </section>
 
-    <!-- HISTORY VIEW -->
-    <section id="view-history" class="hidden space-y-4">
-      <div class="p-4 rounded-2xl theme-card border theme-border space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-bold">Last 35 Days</h2>
-          <span class="text-xs theme-text-muted">Completed & Mini days</span>
-        </div>
-        <div id="heatmap-grid" class="grid grid-cols-7 gap-1.5"></div>
-      </div>
-    </section>
-
-    <!-- CHECK-IN VIEW -->
-    <section id="view-checkin" class="hidden space-y-3">
-      <div id="checkin-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-    </section>
-
-    <!-- BLOOM GARDEN VIEW -->
+    <!-- ==================== TAB 3: PLAY & CLUB (CONSTELLATIONS + GROUP) ==================== -->
     <section id="view-together" class="hidden space-y-4">
-      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border space-y-4">
+      <!-- Solo 5-Star Constellation Sky Quest -->
+      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border shadow-sm space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold">Constellation Sky Quest</h2>
-            <p class="text-xs theme-text-muted">Spend Starlight earned from habits to light up a 5-star constellation and craft Sky Charms for Grace pauses.</p>
+            <span class="px-2.5 py-0.5 rounded-full fun-gradient-bg text-[10px] font-extrabold uppercase tracking-wider">
+              Solo Sky Puzzle
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold mt-1">Constellation Sky Quest</h2>
+            <p class="text-xs theme-text-muted">Complete habits to earn Starlight (✨) and ignite all 5 stars in your personal night sky.</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">
-              <i class="fa-solid fa-sparkles text-amber-500 mr-1"></i><span id="game-water-drops">0 Starlight</span>
+            <span id="solo-starlight-badge" class="px-3 py-1.5 rounded-2xl bg-indigo-950 text-amber-300 border border-indigo-700 text-xs font-extrabold">
+              0 ✨ Starlight
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 text-xs font-extrabold">
-              ✨ <span id="game-flowers-count">0 Charms</span>
+            <span id="solo-charms-badge" class="px-3 py-1.5 rounded-2xl theme-subtle border theme-border text-xs font-bold">
+              0 🌸 Charms
             </span>
           </div>
         </div>
 
-        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 border border-slate-700 text-center space-y-4">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span id="game-stage-badge" class="text-amber-300">Constellation 1 • 0 / 5 Stars Lit</span>
-            <span id="game-xp-label" class="text-sky-300">Tap any unlit star (1 Starlight)</span>
-          </div>
+        <!-- Organic Night Sky Canvas (5 Stars) -->
+        <div id="solo-sky-canvas" class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-700 bg-gradient-to-b from-[#040711] via-[#0b132b] to-[#1c2541]">
+          <!-- SVG Lines + Interactive Stars rendered via JS -->
+        </div>
 
-          <!-- Interactive 5-Star Constellation Map -->
-          <div id="constellation-sky" class="relative w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-b from-slate-950 via-indigo-950/90 to-slate-900 border border-slate-800 overflow-hidden mx-auto">
-            <!-- Subtle twinkling background specks -->
-            <div class="absolute inset-0 pointer-events-none opacity-60"
-              style="background-image: radial-gradient(1px 1px at 14% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 38% 14%, #fde68a, transparent), radial-gradient(1px 1px at 67% 28%, #fff, transparent), radial-gradient(1.5px 1.5px at 84% 19%, #bae6fd, transparent), radial-gradient(1px 1px at 26% 74%, #fff, transparent), radial-gradient(1.5px 1.5px at 73% 81%, #fde68a, transparent), radial-gradient(1px 1px at 51% 48%, #fff, transparent);">
-            </div>
-            <svg id="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
-            <div id="constellation-stars" class="relative w-full h-full">
-              <!-- Stars rendered dynamically at organic sky positions -->
-            </div>
-          </div>
-
-          <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden border border-slate-700">
-            <div id="game-growth-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" id="btn-game-water" class="btn-bouncy px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">
-              Light Next Star (1 Starlight)
-            </button>
-            <button type="button" id="btn-game-harvest" class="hidden btn-bouncy px-4 py-2 rounded-xl bg-sky-400 text-slate-950 text-xs font-extrabold">
-              Claim Sky Charm (+1 Grace)
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="solo-sky-status" class="text-xs font-semibold theme-text-muted">Tap any dim star in the sky to ignite it (1 ✨ each).</span>
+          <button type="button" id="btn-claim-solo-constellation"
+            class="hidden btn-bouncy px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold">
+            Claim Sky Charm (+1 🌸) & Next Sky
+          </button>
         </div>
       </div>
 
-      <!-- Shared Group Co-op Constellation (12 Stars Together) -->
-      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border space-y-4">
+      <!-- Shared Group 12-Star Galaxy -->
+      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border shadow-sm space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="px-2.5 py-0.5 rounded-full theme-accent-soft text-[10px] font-extrabold uppercase tracking-wider">
-              Co-op Sky Map
+              Co-op Group Sky
             </span>
             <h3 class="text-base sm:text-lg font-extrabold mt-1">Group 12-Star Galaxy</h3>
-            <p class="text-xs theme-text-muted">Every habit completed by you or your circle lights stars together in a 12-star constellation.</p>
+            <p class="text-xs theme-text-muted">Every habit completed by you or your circle ignites a star in your shared 12-star constellation.</p>
           </div>
-          <span id="group-constellation-badge" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 text-xs font-extrabold">
-            0 / 12 Group Stars
+          <span id="group-galaxy-progress" class="px-3 py-1.5 rounded-2xl theme-subtle border theme-border text-xs font-extrabold">
+            0 / 12 Stars Lit
           </span>
         </div>
 
-        <div class="p-4 rounded-2xl bg-indigo-950 text-indigo-100 border border-indigo-800 space-y-3">
-          <div class="relative w-full h-64 sm:h-72 rounded-2xl bg-gradient-to-b from-slate-950 via-indigo-950 to-purple-950/80 border border-indigo-800/80 overflow-hidden">
-            <div class="absolute inset-0 pointer-events-none opacity-70"
-              style="background-image: radial-gradient(1px 1px at 10% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 29% 12%, #bae6fd, transparent), radial-gradient(1px 1px at 49% 21%, #fff, transparent), radial-gradient(1.5px 1.5px at 78% 15%, #fde68a, transparent), radial-gradient(1px 1px at 91% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 18% 66%, #e9d5ff, transparent), radial-gradient(1px 1px at 62% 79%, #fff, transparent), radial-gradient(1.5px 1.5px at 83% 72%, #bae6fd, transparent);">
-            </div>
-            <svg id="group-constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
-            <div id="group-constellation-stars" class="relative w-full h-full">
-              <!-- 12 co-op stars injected dynamically across the night sky -->
-            </div>
-          </div>
+        <!-- Organic Night Sky Canvas (12 Stars) -->
+        <div id="group-sky-canvas" class="relative w-full h-64 rounded-2xl overflow-hidden border border-slate-700 bg-gradient-to-br from-[#050814] via-[#111936] to-[#1e1b4b]">
+          <!-- SVG Lines + 12 Scattered Stars rendered via JS -->
+        </div>
 
-          <div class="w-full h-2.5 rounded-full bg-indigo-900 overflow-hidden border border-indigo-800">
-            <div id="group-constellation-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span id="group-constellation-sub" class="text-indigo-300">Complete habits or cheer friends to light shared stars!</span>
-            <button type="button" id="btn-group-claim-star" class="hidden btn-bouncy px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold">
-              Complete Galaxy (+2 Starlight & +1 Charm)
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="group-sky-status" class="text-xs theme-text-muted">Complete habits or log circle check-ins to light stars together!</span>
+          <button type="button" id="btn-claim-group-galaxy"
+            class="hidden btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-extrabold">
+            Celebrate Galaxy (+2 ✨ & +1 🌸)
+          </button>
         </div>
       </div>
 
-      <!-- Group Circle: Add Friends & Complete Habits Together -->
-      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border space-y-4">
+      <!-- Habit Circle & Friends -->
+      <div class="p-4 sm:p-5 rounded-3xl theme-card border theme-border shadow-sm space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-base font-extrabold">Habit Circle & Friends</h3>
-            <p class="text-xs theme-text-muted">Add friends to your circle so their daily habits contribute to your shared 12-star galaxy.</p>
+            <p class="text-xs theme-text-muted">Add friends to your group so their check-ins help light the 12-star galaxy.</p>
           </div>
-          <button type="button" id="btn-copy-invite" class="btn-bouncy px-3 py-1.5 rounded-xl theme-accent-soft text-xs font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-link"></i>
-            <span>Copy Invite Link</span>
+          <button type="button" id="btn-copy-invite" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle theme-hover text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-link"></i> Copy Invite
           </button>
         </div>
 
-        <form id="form-add-friend" class="flex flex-col sm:flex-row gap-2 text-xs">
-          <input id="input-friend-name" type="text" required placeholder="Friend's name (e.g., Maya)"
-            class="flex-1 px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
-          <input id="input-friend-habit" type="text" placeholder="Shared habit (e.g., Morning water)"
-            class="flex-1 px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
-          <button type="submit" class="btn-bouncy px-4 py-2.5 rounded-xl theme-accent-bg font-bold shrink-0">
+        <form id="form-add-friend" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="friend-name-input" type="text" required placeholder="Friend's name..."
+            class="px-3 py-2 rounded-xl theme-subtle border theme-border text-xs font-medium focus:outline-none" />
+          <input id="friend-habit-input" type="text" placeholder="Shared habit (e.g. Read 15m)"
+            class="px-3 py-2 rounded-xl theme-subtle border theme-border text-xs font-medium focus:outline-none" />
+          <button type="submit" class="btn-bouncy px-3.5 py-2 rounded-xl fun-gradient-bg text-xs font-bold">
             + Add to Group
           </button>
         </form>
 
-        <div id="group-members-list" class="space-y-2.5">
-          <!-- Group members rendered dynamically -->
-        </div>
+        <div id="friends-list" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- SETTINGS VIEW -->
-    <section id="view-settings" class="hidden space-y-4">
-      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-4">
+    <!-- ==================== TAB 4: HISTORY ==================== -->
+    <section id="view-history" class="hidden space-y-4">
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-base font-extrabold">Settings</h2>
-            <p class="text-xs theme-text-muted">Account details, theme, notifications, and backup options.</p>
+            <h2 class="text-base font-bold">Last 28 Days Rhythm</h2>
+            <p class="text-xs theme-text-muted">Each square reflects your daily habit completion ratio.</p>
           </div>
-          <span class="px-2.5 py-1 rounded-xl theme-accent-soft text-xs font-bold">Active</span>
+          <span id="history-total-completions" class="px-3 py-1 rounded-xl theme-accent-soft text-xs font-bold">0 Total Logs</span>
+        </div>
+        <div id="heatmap-grid" class="grid grid-cols-7 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CHECK-IN ==================== -->
+    <section id="view-checkin" class="hidden space-y-4">
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
+        <h2 class="text-base font-bold">Gentle Reflection Check-in</h2>
+        <p class="text-xs theme-text-muted">Celebrate small wins and adjust any habit that feels too heavy.</p>
+        <div id="checkin-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: SETTINGS & ACCOUNT ==================== -->
+    <section id="view-settings" class="hidden space-y-4">
+      <!-- Account & Profile Details -->
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold">Account & Profile Details</h2>
+            <p class="text-xs theme-text-muted">Update your display details or sign out of your profile.</p>
+          </div>
+          <span id="settings-auth-badge" class="px-2.5 py-1 rounded-xl theme-accent-soft text-xs font-bold">Signed In</span>
         </div>
 
-        <!-- Account & Profile Details Card -->
-        <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div id="settings-profile-avatar" class="w-9 h-9 rounded-xl theme-accent-bg flex items-center justify-center text-sm font-extrabold">
-                E
-              </div>
-              <div>
-                <div id="settings-profile-status" class="text-xs font-extrabold">Signed in as Evan</div>
-                <div id="settings-profile-sub" class="text-[11px] theme-text-muted">evan@gentlestride.app</div>
-              </div>
-            </div>
-            <button type="button" id="btn-auth-toggle" class="btn-bouncy px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold">
-              Log Out
-            </button>
-          </div>
-
-          <form id="settings-profile-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+        <form id="form-profile-details" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div>
               <label class="block font-bold mb-1">Display Name</label>
-              <input id="settings-user-name" type="text" placeholder="Your name"
-                class="w-full px-3 py-2 rounded-xl theme-card border theme-border focus:outline-none" />
+              <input id="profile-name-input" type="text" placeholder="Your name"
+                class="w-full px-3 py-2 rounded-xl theme-subtle border theme-border focus:outline-none" />
             </div>
             <div>
               <label class="block font-bold mb-1">Email</label>
-              <input id="settings-user-email" type="email" placeholder="you@example.com"
-                class="w-full px-3 py-2 rounded-xl theme-card border theme-border focus:outline-none" />
+              <input id="profile-email-input" type="email" placeholder="you@example.com"
+                class="w-full px-3 py-2 rounded-xl theme-subtle border theme-border focus:outline-none" />
             </div>
             <div>
               <label class="block font-bold mb-1">Avatar Badge</label>
-              <div class="flex items-center gap-2">
-                <select id="settings-user-avatar" class="flex-1 px-3 py-2 rounded-xl theme-card border theme-border focus:outline-none">
-                  <option value="">Initial</option>
-                  <option value="🌱">🌱 Sprout</option>
-                  <option value="🦊">🦊 Fox</option>
-                  <option value="🌸">🌸 Blossom</option>
-                  <option value="⭐">⭐ Star</option>
-                </select>
-                <button type="submit" class="btn-bouncy px-3.5 py-2 rounded-xl theme-accent-bg font-bold shrink-0">
-                  Save
-                </button>
-              </div>
+              <input id="profile-avatar-input" type="text" maxlength="2" placeholder="🌱"
+                class="w-full px-3 py-2 rounded-xl theme-subtle border theme-border focus:outline-none" />
             </div>
-          </form>
-        </div>
-
-        <div class="space-y-2">
-          <label class="block text-xs font-bold">Color Theme</label>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-theme-choice="default" class="theme-choice-btn px-3 py-1.5 rounded-xl theme-subtle text-xs font-bold">☀️ Mint Light</button>
-            <button type="button" data-theme-choice="sand" class="theme-choice-btn px-3 py-1.5 rounded-xl theme-subtle text-xs font-bold">☀️ Warm Sand Light</button>
-            <button type="button" data-theme-choice="midnight" class="theme-choice-btn px-3 py-1.5 rounded-xl theme-subtle text-xs font-bold">🌙 Midnight Dark</button>
-            <button type="button" data-theme-choice="forest-dark" class="theme-choice-btn px-3 py-1.5 rounded-xl theme-subtle text-xs font-bold">🌙 Forest Dark</button>
           </div>
-        </div>
 
-        <div class="p-3.5 rounded-2xl theme-subtle border theme-border flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold">Habit & Cue Notifications</div>
-            <div id="settings-notif-status" class="text-[11px] theme-text-muted">Alerts active when enabled</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="submit" class="btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-bold">
+              Save Profile Details
+            </button>
+            <button type="button" id="btn-auth-toggle" class="btn-bouncy px-4 py-2 rounded-xl bg-rose-500/15 text-rose-600 border border-rose-500/30 text-xs font-bold">
+              Log Out
+            </button>
           </div>
-          <button type="button" id="btn-enable-notifications" class="btn-bouncy px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-bold">
-            Enable Alerts
-          </button>
+        </form>
+      </div>
+
+      <!-- Theme Picker (2 Light & 2 Dark) -->
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border space-y-3">
+        <div>
+          <h3 class="text-base font-bold">Color Theme</h3>
+          <p class="text-xs theme-text-muted">Choose between 2 light themes and 2 distinct dark themes.</p>
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-2">
-          <button type="button" id="btn-export-backup" class="btn-bouncy px-3.5 py-2 rounded-xl theme-subtle border theme-border text-xs font-bold">
-            Export JSON
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <button type="button" onclick="applyTheme('mint')" data-theme-btn="mint"
+            class="theme-choice-btn p-3 rounded-2xl border-2 theme-border bg-[#f0f9f4] text-[#182b22] font-bold text-left">
+            <span class="block text-[10px] uppercase opacity-70">Light 1</span>
+            <span>Mint Meadow</span>
           </button>
-          <label class="btn-bouncy px-3.5 py-2 rounded-xl theme-subtle border theme-border text-xs font-bold cursor-pointer">
-            Import JSON
-            <input type="file" id="input-import-backup" accept="application/json" class="hidden" />
-          </label>
-          <button type="button" id="btn-reset-data" class="btn-bouncy px-3.5 py-2 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold">
-            Reset Sample Data
+          <button type="button" onclick="applyTheme('sand')" data-theme-btn="sand"
+            class="theme-choice-btn p-3 rounded-2xl border-2 theme-border bg-[#fff8ed] text-[#3b2314] font-bold text-left">
+            <span class="block text-[10px] uppercase opacity-70">Light 2</span>
+            <span>Warm Sand</span>
+          </button>
+          <button type="button" onclick="applyTheme('midnight')" data-theme-btn="midnight"
+            class="theme-choice-btn p-3 rounded-2xl border-2 theme-border bg-[#090d16] text-[#38bdf8] font-bold text-left">
+            <span class="block text-[10px] uppercase text-slate-400">Dark 1</span>
+            <span>Midnight Sky</span>
+          </button>
+          <button type="button" onclick="applyTheme('forest-dark')" data-theme-btn="forest-dark"
+            class="theme-choice-btn p-3 rounded-2xl border-2 theme-border bg-[#07130d] text-[#a3e635] font-bold text-left">
+            <span class="block text-[10px] uppercase text-emerald-300">Dark 2</span>
+            <span>Forest Night</span>
           </button>
         </div>
+      </div>
+
+      <!-- Notification Permissions -->
+      <div class="p-4 sm:p-5 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold">Habit Time Alerts & Popups</h3>
+          <p id="settings-notif-status" class="text-xs theme-text-muted">Trigger browser & in-app alerts when a habit's scheduled time arrives.</p>
+        </div>
+        <button type="button" id="btn-enable-notifications" class="btn-bouncy px-3.5 py-2 rounded-xl theme-accent-bg text-xs font-bold">
+          Enable Browser Alerts
+        </button>
       </div>
     </section>
-
-    <!-- Floating Bottom Navigation Dock -->
-    <footer class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.75rem)] max-w-xl">
-      <div class="px-2 py-1.5 rounded-2xl theme-card border theme-border shadow-lg flex items-center justify-between gap-1">
-        <button type="button" data-tab="today" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
-          <i class="fa-regular fa-circle-check text-xs"></i>
-          <span>Today</span>
-        </button>
-        <button type="button" data-tab="manage" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
-          <i class="fa-regular fa-pen-to-square text-xs"></i>
-          <span>Habits</span>
-        </button>
-        <button type="button" data-tab="together" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
-          <i class="fa-solid fa-gamepad text-xs"></i>
-          <span>Play & Club</span>
-        </button>
-        <button type="button" data-tab="history" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
-          <i class="fa-regular fa-calendar text-xs"></i>
-          <span>History</span>
-        </button>
-        <button type="button" data-tab="checkin" class="nav-tab flex-1 py-2 px-2 rounded-xl text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition">
-          <i class="fa-regular fa-heart text-xs"></i>
-          <span>Check-in</span>
-        </button>
-      </div>
-    </footer>
   </div>
 
+  <!-- Floating Bottom Navigation Dock -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-lg px-2 py-1.5 rounded-2xl theme-card border theme-border shadow-lg flex items-center justify-around gap-1">
+    <button type="button" data-tab="today" class="nav-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i class="fa-regular fa-circle-check"></i><span>Today</span>
+    </button>
+    <button type="button" data-tab="manage" class="nav-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i class="fa-regular fa-pen-to-square"></i><span>Habits</span>
+    </button>
+    <button type="button" data-tab="together" class="nav-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i class="fa-solid fa-gamepad"></i><span>Play & Club</span>
+    </button>
+    <button type="button" data-tab="history" class="nav-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i class="fa-regular fa-calendar"></i><span>History</span>
+    </button>
+    <button type="button" data-tab="checkin" class="nav-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+      <i class="fa-regular fa-heart"></i><span>Check-in</span>
+    </button>
+  </nav>
+
   <!-- Create / Edit Habit Modal -->
-  <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl theme-card border theme-border p-5 space-y-4 shadow-xl animate-pop">
+  <div id="habit-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl theme-card border theme-border p-5 shadow-2xl space-y-4 animate-pop">
       <div class="flex items-center justify-between">
         <h3 id="modal-title" class="text-base font-extrabold">Create a Gentle Habit</h3>
-        <button type="button" id="btn-close-modal" class="p-2 rounded-xl theme-hover theme-text-muted">
+        <button type="button" id="btn-close-modal" class="p-2 rounded-xl theme-subtle theme-hover text-xs">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form id="habit-form" class="space-y-3 text-xs sm:text-sm">
+      <form id="habit-form" class="space-y-3 text-xs">
         <input type="hidden" id="habit-edit-id" />
 
         <div>
           <label class="block font-bold mb-1">Habit Name</label>
-          <input id="habit-name" type="text" required placeholder="e.g., Drink a glass of water"
+          <input id="habit-name" type="text" required placeholder="e.g., Drink water or Read 15 mins"
             class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-bold mb-1">Group / Tag</label>
-            <div class="flex items-center gap-2">
-              <select id="habit-tag-select" aria-label="Choose existing group or tag"
-                class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none text-xs">
-                <option value="">Pick tag...</option>
-              </select>
-              <input id="habit-tag" type="text" list="tag-suggestions" placeholder="Type new group/tag..."
-                class="flex-1 w-full min-w-[150px] px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none text-xs sm:text-sm" />
-            </div>
-            <datalist id="tag-suggestions"></datalist>
+        <!-- Group / Tag Dropdown (Compact Left) + Wide Text Input (Right) -->
+        <div>
+          <label class="block font-bold mb-1">Group / Tag</label>
+          <div class="flex items-center gap-2">
+            <select id="habit-tag-select"
+              class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl theme-subtle border theme-border font-semibold focus:outline-none">
+              <option value="">Pick...</option>
+            </select>
+            <input id="habit-tag" type="text" placeholder="Type new group/tag..."
+              class="flex-1 w-full min-w-[160px] px-3.5 py-2.5 rounded-xl theme-subtle border theme-border font-medium focus:outline-none" />
           </div>
+        </div>
 
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-bold mb-1">Daily Cue (Optional)</label>
-            <input id="habit-cue" type="text" placeholder="e.g., After opening laptop"
+            <label class="block font-bold mb-1">Daily Target Count</label>
+            <input id="habit-target" type="number" min="1" max="50" value="1"
+              class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Unit (Optional)</label>
+            <input id="habit-unit" type="text" placeholder="times, mins, pages"
               class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-bold mb-1">Reminder Time (Optional)</label>
+            <label class="block font-bold mb-1">Alert Time (Optional)</label>
             <input id="habit-reminder-time" type="time"
-              class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
           </div>
-
           <div>
             <label class="block font-bold mb-1">Repeat Interval</label>
-            <select id="habit-repeat-interval" class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none">
-              <option value="once">Every day</option>
-              <option value="hourly">Every 1 hour</option>
-              <option value="every2h">Every 2 hours</option>
-              <option value="every3h">Every 3 hours</option>
+            <select id="habit-repeat-interval"
+              class="w-full px-3 py-2.5 rounded-xl theme-subtle border theme-border font-semibold focus:outline-none">
+              <option value="daily">Once / Daily</option>
+              <option value="hourly">Every Hour (:00)</option>
+              <option value="every2h">Every 2 Hours</option>
+              <option value="every3h">Every 3 Hours</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="block font-bold mb-1">Times Needed Today</label>
-          <input id="habit-target-count" type="number" min="1" max="24" value="1"
+          <label class="block font-bold mb-1">Cue / Trigger Note (Optional)</label>
+          <input id="habit-cue" type="text" placeholder="e.g., Right after morning coffee"
             class="w-full px-3.5 py-2.5 rounded-xl theme-subtle border theme-border focus:outline-none" />
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" id="btn-cancel-modal" class="px-4 py-2 rounded-xl theme-subtle font-bold">Cancel</button>
-          <button type="submit" class="btn-bouncy px-4 py-2 rounded-xl theme-accent-bg font-bold">Save Habit</button>
+          <button type="submit" class="btn-bouncy px-5 py-2 rounded-xl fun-gradient-bg font-extrabold shadow-sm">Save Habit</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Toast Banner -->
-  <div id="toast-banner" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl theme-card border theme-border shadow-lg text-xs font-bold flex items-center gap-3 animate-pop">
-    <span id="toast-message">Saved</span>
-    <button type="button" id="toast-undo-btn" class="hidden underline theme-accent-text">Undo</button>
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl theme-card border theme-border shadow-xl text-xs font-bold flex items-center gap-2 animate-pop">
+    <i class="fa-solid fa-sparkles theme-accent-text"></i>
+    <span id="toast-text">Saved!</span>
   </div>
 
   <script>
-    const STORAGE_KEY = 'gentlestride_state_v1';
-    let undoCallback = null;
+    const STORAGE_KEY = 'gentlestride_state_v2';
     let toastTimer = null;
     let notifiedSlots = new Set();
+    let activeCueHabitId = null;
     let activeTab = 'today';
+    let activeTagFilter = 'ALL';
     let expandedHabits = {};
+    let lastKnownTodayKey = formatDateKey();
 
     function formatDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -726,116 +659,135 @@
         .replace(/"/g, '&quot;');
     }
 
-    function createInitialState() {
+    const SOLO_STARS_LAYOUT = [
+      { id: 0, name: 'Dawn', x: 16, y: 66 },
+      { id: 1, name: 'Focus', x: 35, y: 28 },
+      { id: 2, name: 'Calm', x: 54, y: 58 },
+      { id: 3, name: 'Spark', x: 71, y: 22 },
+      { id: 4, name: 'North', x: 86, y: 52 }
+    ];
+
+    const GROUP_STARS_LAYOUT = [
+      { id: 0, name: 'Aurora', x: 10, y: 72 },
+      { id: 1, name: 'Vega', x: 18, y: 32 },
+      { id: 2, name: 'Lyra', x: 27, y: 56 },
+      { id: 3, name: 'Altair', x: 35, y: 20 },
+      { id: 4, name: 'Sirius', x: 43, y: 74 },
+      { id: 5, name: 'Rigel', x: 50, y: 42 },
+      { id: 6, name: 'Mira', x: 58, y: 18 },
+      { id: 7, name: 'Cygni', x: 66, y: 64 },
+      { id: 8, name: 'Spica', x: 74, y: 34 },
+      { id: 9, name: 'Polaris', x: 81, y: 76 },
+      { id: 10, name: 'Orion', x: 88, y: 26 },
+      { id: 11, name: 'Nova', x: 93, y: 54 }
+    ];
+
+    function createDefaultState() {
+      const todayKey = formatDateKey();
       return {
-        selectedDate: formatDateKey(),
-        selectedTag: 'ALL',
-        theme: 'default',
+        theme: 'mint',
         soundEnabled: true,
         notifications: true,
-        user: {
-          signedIn: true,
-          name: 'Evan',
-          email: 'evan@gentlestride.app',
-          avatar: '',
-        },
+        selectedDate: todayKey,
+        showPaused: false,
         customTags: ['Health', 'Focus', 'Study', 'Mindfulness', 'General'],
-        garden: {
-          drops: 0,
-          stars: [false, false, false, false, false],
-          constellationIndex: 1,
-          flowers: 1,
-        },
-        groupCircle: {
-          galaxyIndex: 1,
-          starsLit: 3,
-          members: [
-            {
-              id: 'm-maya',
-              name: 'Maya',
-              habit: '10 mins reading',
-              doneToday: true,
-              starsContributed: 2,
-            },
-            {
-              id: 'm-liam',
-              name: 'Liam',
-              habit: 'Drink water hourly',
-              doneToday: false,
-              starsContributed: 1,
-            },
-          ],
+        profile: {
+          signedIn: true,
+          name: 'Evanz',
+          email: 'evanz@gentlestride.app',
+          avatar: 'E'
         },
         habits: [
           {
-            id: 'h-app',
-            name: 'Habit tracker app',
+            id: 'h1',
+            name: 'Morning Stretch & Water',
+            tag: 'Health',
+            targetCount: 1,
+            unit: 'session',
+            cue: 'Right after waking up',
+            reminderTime: '',
+            repeatInterval: 'daily',
+            paused: false
+          },
+          {
+            id: 'h2',
+            name: 'Hydration Glasses',
+            tag: 'Health',
+            targetCount: 4,
+            unit: 'glasses',
+            cue: 'Keep bottle on desk',
+            reminderTime: '',
+            repeatInterval: 'every2h',
+            paused: false
+          },
+          {
+            id: 'h3',
+            name: 'Deep Reading',
             tag: 'Focus',
-            cue: 'Right now',
-            reminderTime: '',
-            repeatInterval: 'once',
             targetCount: 1,
-            paused: false,
-          },
-          {
-            id: 'h-read',
-            name: 'read',
-            tag: 'Study',
-            cue: 'Quiet corner',
+            unit: '15 mins',
+            cue: 'Before evening screen time',
             reminderTime: '',
-            repeatInterval: 'once',
-            targetCount: 1,
-            paused: false,
-          },
-          {
-            id: 'h-test',
-            name: 'test',
-            tag: 'General',
-            cue: 'Every day',
-            reminderTime: '',
-            repeatInterval: 'once',
-            targetCount: 1,
-            paused: false,
-          },
+            repeatInterval: 'daily',
+            paused: false
+          }
         ],
         logs: {},
+        skyGame: {
+          starlight: 2,
+          charms: 1,
+          litStars: [0],
+          completedConstellations: 0
+        },
+        groupGalaxy: {
+          litCount: 3,
+          completedGalaxies: 0
+        },
+        friends: [
+          { id: 'f1', name: 'Maya', habit: 'Evening Walk', doneToday: true, cheers: 2 },
+          { id: 'f2', name: 'Leo', habit: 'Read 15 mins', doneToday: false, cheers: 1 }
+        ]
       };
     }
 
-    function loadAppState() {
+    let appState = loadState();
+
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
+        if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
+        const def = createDefaultState();
         return {
-          ...createInitialState(),
+          ...def,
           ...parsed,
-          user: { ...createInitialState().user, ...(parsed.user || {}) },
-          garden: { ...createInitialState().garden, ...(parsed.garden || {}) },
-          groupCircle: {
-            ...createInitialState().groupCircle,
-            ...(parsed.groupCircle || {}),
-            members: Array.isArray(parsed.groupCircle?.members)
-              ? parsed.groupCircle.members
-              : createInitialState().groupCircle.members,
-          },
-          customTags: Array.isArray(parsed.customTags) ? parsed.customTags : createInitialState().customTags,
-          habits: Array.isArray(parsed.habits) ? parsed.habits : createInitialState().habits,
-          logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
+          profile: { ...def.profile, ...(parsed.profile || {}) },
+          skyGame: { ...def.skyGame, ...(parsed.skyGame || {}) },
+          groupGalaxy: { ...def.groupGalaxy, ...(parsed.groupGalaxy || {}) },
+          customTags: Array.isArray(parsed.customTags) ? parsed.customTags : def.customTags,
+          habits: Array.isArray(parsed.habits) ? parsed.habits : def.habits,
+          friends: Array.isArray(parsed.friends) ? parsed.friends : def.friends,
+          logs: parsed.logs || {}
         };
       } catch (e) {
-        return createInitialState();
+        return createDefaultState();
       }
     }
 
-    let appState = loadAppState();
-
-    function saveAppState() {
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        // Ignore storage errors
-      }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toast-text');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function normalizeTagValue(rawTag) {
@@ -848,9 +800,7 @@
       if (!Array.isArray(appState.customTags)) {
         appState.customTags = ['Health', 'Focus', 'Study', 'Mindfulness', 'General'];
       }
-      const existing = appState.customTags.find(
-        (t) => String(t).toLowerCase() === cleaned.toLowerCase()
-      );
+      const existing = appState.customTags.find(t => String(t).toLowerCase() === cleaned.toLowerCase());
       if (!existing) {
         appState.customTags.push(cleaned);
         return cleaned;
@@ -858,131 +808,122 @@
       return existing;
     }
 
-    function getAllTags() {
-      const set = new Set(['Health', 'Focus', 'Study', 'Mindfulness', 'General']);
-      (appState.customTags || []).forEach((t) => {
-        if (String(t || '').trim()) set.add(String(t).trim());
-      });
-      (appState.habits || []).forEach((h) => {
-        if (String(h.tag || '').trim()) set.add(String(h.tag).trim());
-      });
-      return Array.from(set).sort((a, b) => a.localeCompare(b));
-    }
+    function syncTagDropdowns(selectedVal = '') {
+      const tagSet = new Set(['Health', 'Focus', 'Study', 'Mindfulness', 'General']);
+      (appState.customTags || []).forEach(t => { if (t) tagSet.add(String(t).trim()); });
+      (appState.habits || []).forEach(h => { if (h && h.tag) tagSet.add(String(h.tag).trim()); });
+      const sorted = Array.from(tagSet).sort((a, b) => a.localeCompare(b));
 
-    function syncTagDropdowns(selectedValue = '') {
-      const allTags = getAllTags();
       const selectEl = document.getElementById('habit-tag-select');
-      const datalistEl = document.getElementById('tag-suggestions');
-      const currentVal = selectedValue || document.getElementById('habit-tag')?.value.trim() || '';
-
       if (selectEl) {
-        selectEl.innerHTML =
-          `<option value="">Select tag...</option>` +
-          allTags
-            .map((tag) => {
-              const selected = currentVal && tag.toLowerCase() === currentVal.toLowerCase() ? ' selected' : '';
-              return `<option value="${escapeHtml(tag)}"${selected}>${escapeHtml(tag)}</option>`;
-            })
-            .join('');
-      }
-
-      if (datalistEl) {
-        datalistEl.innerHTML = allTags.map((tag) => `<option value="${escapeHtml(tag)}"></option>`).join('');
+        const current = selectedVal || document.getElementById('habit-tag')?.value.trim() || '';
+        selectEl.innerHTML = `<option value="">Pick...</option>` + sorted.map(t => {
+          const match = current && t.toLowerCase() === current.toLowerCase();
+          return `<option value="${escapeHtml(t)}" ${match ? 'selected' : ''}>${escapeHtml(t)}</option>`;
+        }).join('');
       }
     }
 
-    function getLog(habitId, dateKey) {
-      const dayLogs = appState.logs[dateKey] || {};
-      return dayLogs[habitId] || { count: 0, mini: false, grace: false };
+    function applyTheme(themeName) {
+      appState.theme = themeName || 'mint';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === appState.theme;
+        btn.style.outline = active ? '3px solid var(--accent)' : 'none';
+      });
+      saveState();
     }
 
-    function isHabitSatisfied(habit, log) {
-      if (!log) return false;
-      if (log.grace) return true;
-      if (log.mini) return true;
-      return (log.count || 0) >= Math.max(1, Number(habit.targetCount || 1));
-    }
-
-    function playCompletionChime() {
-      if (!appState.soundEnabled) return;
+    function playChime(type = 'done') {
+      if (!appState || appState.soundEnabled === false) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.19);
-      } catch (e) {
-        // Ignore audio errors
-      }
+        const now = ctx.currentTime;
+        const freqs = type === 'alert' ? [587.33, 783.99, 1046.5] : [523.25, 659.25];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.08, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.36);
+        });
+      } catch (e) {}
     }
 
-    function showToast(message, onUndo = null) {
-      const banner = document.getElementById('toast-banner');
-      const msgEl = document.getElementById('toast-message');
-      const undoBtn = document.getElementById('toast-undo-btn');
-      if (!banner || !msgEl || !undoBtn) return;
-
-      msgEl.textContent = message;
-      undoCallback = onUndo;
-      undoBtn.classList.toggle('hidden', !onUndo);
-      banner.classList.remove('hidden');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        banner.classList.add('hidden');
-        undoCallback = null;
-      }, 3600);
-    }
-
-    function triggerCueReminder(message, options = {}) {
-      const { showBanner = true, systemNotify = true } = options;
-      if (showBanner) {
-        const cueBanner = document.getElementById('cue-banner');
-        const cueText = document.getElementById('cue-banner-text');
-        if (cueBanner && cueText) {
-          cueText.textContent = message;
-          cueBanner.classList.remove('hidden');
-        }
+    function sendHabitAlertNotification(habit, message) {
+      activeCueHabitId = habit ? habit.id : null;
+      const banner = document.getElementById('cue-banner');
+      const bannerText = document.getElementById('cue-banner-text');
+      if (banner && bannerText) {
+        bannerText.textContent = message;
+        banner.classList.remove('hidden');
       }
+
+      playChime('alert');
       showToast(message);
 
-      if (systemNotify && appState.notifications && 'Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('GentleStride Reminder', { body: message });
-        } catch (e) {
-          // Ignore notification constructor issues
+      if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+          try {
+            const notif = new Notification('GentleStride Habit Alert', {
+              body: message,
+              tag: habit ? `habit-alert-${habit.id}` : 'gentlestride-alert'
+            });
+            notif.onclick = () => {
+              window.focus();
+              notif.close();
+            };
+          } catch (e) {}
+        } else if (Notification.permission === 'default') {
+          Notification.requestPermission().then(perm => {
+            if (perm === 'granted') {
+              try {
+                new Notification('GentleStride Habit Alert', { body: message });
+              } catch (e) {}
+            }
+          }).catch(() => {});
         }
       }
+    }
+
+    function getLog(habitId, dateKey) {
+      if (!appState.logs[dateKey]) return null;
+      return appState.logs[dateKey][habitId] || null;
+    }
+
+    function isHabitCompletedOnDate(habit, dateKey) {
+      const log = getLog(habit.id, dateKey);
+      if (!log) return false;
+      const target = Math.max(1, Number(habit.targetCount) || 1);
+      return log.status === 'done' || (Number(log.count) || 0) >= target;
     }
 
     function checkScheduledReminders() {
-      if (!appState || !appState.notifications) return;
+      if (!appState || !Array.isArray(appState.habits) || appState.notifications === false) return;
+
       const now = new Date();
       const todayKey = formatDateKey(now);
       const hour = now.getHours();
       const minute = now.getMinutes();
       const hhmm = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 
-      for (const h of appState.habits || []) {
-        if (h.paused) continue;
-        const log = getLog(h.id, todayKey);
-        if (isHabitSatisfied(h, log)) continue;
+      for (const h of appState.habits) {
+        if (h.paused || isHabitCompletedOnDate(h, todayKey)) continue;
 
         if (h.reminderTime && h.reminderTime === hhmm) {
-          const slotKey = `${todayKey}-${h.id}-time-${hhmm}`;
-          if (!notifiedSlots.has(slotKey)) {
-            notifiedSlots.add(slotKey);
-            const msg = `Right now — ready for "${h.name}"${h.cue ? ` (${h.cue})` : ''}?`;
-            triggerCueReminder(msg, { showBanner: true, systemNotify: true });
+          const timeSlotKey = `${todayKey}-${h.id}-time-${hhmm}`;
+          if (!notifiedSlots.has(timeSlotKey)) {
+            notifiedSlots.add(timeSlotKey);
+            const cuePart = h.cue ? ` — ${h.cue}` : '';
+            sendHabitAlertNotification(h, `⏰ Time for "${h.name}" (${hhmm})${cuePart}!`);
+            return;
           }
         }
 
@@ -992,185 +933,118 @@
           (h.repeatInterval === 'every3h' && hour % 3 === 0);
 
         if (isIntervalDue && minute === 0) {
-          const intervalKey = `${todayKey}-${h.id}-interval-${hour}`;
-          if (!notifiedSlots.has(intervalKey)) {
-            notifiedSlots.add(intervalKey);
-            const msg = `Interval check-in for "${h.name}"${h.cue ? ` — ${h.cue}` : ''}.`;
-            triggerCueReminder(msg, { showBanner: true, systemNotify: true });
+          const intervalSlotKey = `${todayKey}-${h.id}-interval-${hour}`;
+          if (!notifiedSlots.has(intervalSlotKey)) {
+            notifiedSlots.add(intervalSlotKey);
+            const cuePart = h.cue ? ` (${h.cue})` : '';
+            sendHabitAlertNotification(h, `⏰ Interval Alert: "${h.name}"${cuePart}`);
+            return;
           }
         }
       }
     }
 
-    function toggleHabitRowExpand(habitId) {
-      expandedHabits[habitId] = !expandedHabits[habitId];
-      renderTodayView();
+    function syncDayRollover() {
+      const currentToday = formatDateKey(new Date());
+      if (currentToday !== lastKnownTodayKey) {
+        const wasOnYesterday = appState.selectedDate === lastKnownTodayKey;
+        lastKnownTodayKey = currentToday;
+        notifiedSlots.clear();
+        if (wasOnYesterday) {
+          appState.selectedDate = currentToday;
+        }
+        (appState.friends || []).forEach(f => { f.doneToday = false; });
+        saveState();
+        renderAll();
+        showToast('New day started! Today has been updated.');
+      }
     }
 
-    function logHabitStep(habitId, dateKey = appState.selectedDate) {
-      const habit = appState.habits.find((h) => h.id === habitId);
-      if (!habit) return;
-      const prevDay = JSON.parse(JSON.stringify(appState.logs[dateKey] || {}));
-      const prevDrops = appState.garden.drops;
+    function advanceGroupGalaxy(steps = 1) {
+      appState.groupGalaxy.litCount = Math.min(12, (appState.groupGalaxy.litCount || 0) + steps);
+    }
+
+    /* Clicking a habit increments count by +1 step for multi-count habits, or toggles 1-step habits */
+    function handleHabitPrimaryClick(habitId, dateKey = appState.selectedDate) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
 
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const current = getLog(habitId, dateKey);
-      const target = Math.max(1, Number(habit.targetCount || 1));
-      const currentCount = Math.max(0, Number(current.count || 0));
-      const nextCount = currentCount >= target ? 0 : currentCount + 1;
+      const target = Math.max(1, Number(h.targetCount) || 1);
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none' };
+      const currentCount = Number(existing.count) || 0;
+
+      if (target > 1) {
+        if (currentCount < target) {
+          const nextCount = currentCount + 1;
+          const justFinished = nextCount >= target;
+          appState.logs[dateKey][habitId] = {
+            count: nextCount,
+            status: justFinished ? 'done' : 'partial'
+          };
+          playChime('done');
+          if (justFinished) {
+            appState.skyGame.starlight += 1;
+            advanceGroupGalaxy(1);
+            showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
+          } else {
+            showToast(`${h.name}: ${nextCount}/${target} ${h.unit || ''}`);
+          }
+        } else {
+          appState.logs[dateKey][habitId] = { count: 0, status: 'none' };
+        }
+      } else {
+        if (currentCount >= 1 || existing.status === 'done') {
+          appState.logs[dateKey][habitId] = { count: 0, status: 'none' };
+        } else {
+          appState.logs[dateKey][habitId] = { count: 1, status: 'done' };
+          playChime('done');
+          appState.skyGame.starlight += 1;
+          advanceGroupGalaxy(1);
+          showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
+        }
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function adjustHabitCount(habitId, delta, dateKey = appState.selectedDate) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
+      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
+      const target = Math.max(1, Number(h.targetCount) || 1);
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none' };
+      const nextCount = Math.max(0, Math.min(target, (Number(existing.count) || 0) + delta));
+      const wasDone = (Number(existing.count) || 0) >= target;
+      const nowDone = nextCount >= target;
 
       appState.logs[dateKey][habitId] = {
         count: nextCount,
-        mini: false,
-        grace: false,
+        status: nowDone ? 'done' : (nextCount > 0 ? 'partial' : 'none')
       };
 
-      if (nextCount > currentCount) {
-        appState.garden.drops += 1;
-        if (!appState.groupCircle) {
-          appState.groupCircle = createInitialState().groupCircle;
-        }
-        appState.groupCircle.starsLit = Math.min(12, (appState.groupCircle.starsLit || 0) + 1);
-        playCompletionChime();
+      if (!wasDone && nowDone) {
+        playChime('done');
+        appState.skyGame.starlight += 1;
+        advanceGroupGalaxy(1);
+        showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
       }
 
-      saveAppState();
-      renderAll();
-
-      showToast(
-        nextCount > 0
-          ? target > 1
-            ? `Logged "${habit.name}" (${nextCount}/${target})`
-            : `Logged "${habit.name}"`
-          : `Reset "${habit.name}" (0/${target})`,
-        () => {
-          appState.logs[dateKey] = prevDay;
-          appState.garden.drops = prevDrops;
-          saveAppState();
-          renderAll();
-        }
-      );
-    }
-
-    function toggleHabitMini(habitId, dateKey = appState.selectedDate) {
-      const habit = appState.habits.find((h) => h.id === habitId);
-      if (!habit) return;
-      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const current = getLog(habitId, dateKey);
-      const nextMini = !current.mini;
-
-      appState.logs[dateKey][habitId] = {
-        count: nextMini ? Math.max(1, current.count) : current.count,
-        mini: nextMini,
-        grace: false,
-      };
-      if (nextMini) {
-        appState.garden.drops += 1;
-        playCompletionChime();
-      }
-      saveAppState();
+      saveState();
       renderAll();
     }
 
-    function toggleHabitGrace(habitId, dateKey = appState.selectedDate) {
-      const habit = appState.habits.find((h) => h.id === habitId);
-      if (!habit) return;
-      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const current = getLog(habitId, dateKey);
-
-      if (current.grace) {
-        appState.logs[dateKey][habitId] = { ...current, grace: false };
-        appState.garden.flowers += 1;
-        saveAppState();
-        renderAll();
-        showToast('Grace removed — flower returned to garden.');
-        return;
-      }
-
-      if ((appState.garden.flowers || 0) <= 0) {
-        showToast('Need a harvested flower from Bloom Garden to use Grace!');
-        return;
-      }
-
-      appState.garden.flowers -= 1;
-      appState.logs[dateKey][habitId] = { count: 0, mini: false, grace: true };
-      saveAppState();
-      renderAll();
-      showToast('Applied Grace using 1 harvested flower 🌸');
-    }
-
-    function openCreateModal() {
-      document.getElementById('modal-title').textContent = 'Create a Gentle Habit';
-      document.getElementById('habit-edit-id').value = '';
-      document.getElementById('habit-name').value = '';
-      document.getElementById('habit-tag').value = 'Health';
-      syncTagDropdowns('Health');
-      document.getElementById('habit-cue').value = '';
-      document.getElementById('habit-reminder-time').value = '';
-      document.getElementById('habit-repeat-interval').value = 'once';
-      document.getElementById('habit-target-count').value = '1';
-      document.getElementById('habit-modal').classList.remove('hidden');
-    }
-
-    function openEditModal(habitId) {
-      const h = appState.habits.find((item) => item.id === habitId);
-      if (!h) return;
-      document.getElementById('modal-title').textContent = 'Edit Habit';
-      document.getElementById('habit-edit-id').value = h.id;
-      document.getElementById('habit-name').value = h.name || '';
-      document.getElementById('habit-tag').value = h.tag || 'General';
-      syncTagDropdowns(h.tag || 'General');
-      document.getElementById('habit-cue').value = h.cue || '';
-      document.getElementById('habit-reminder-time').value = h.reminderTime || '';
-      document.getElementById('habit-repeat-interval').value = h.repeatInterval || 'once';
-      document.getElementById('habit-target-count').value = h.targetCount || 1;
-      document.getElementById('habit-modal').classList.remove('hidden');
-    }
-
-    function closeHabitModal() {
-      document.getElementById('habit-modal').classList.add('hidden');
-    }
-
-    function switchTab(tabName) {
-      activeTab = tabName;
-      const views = ['today', 'manage', 'history', 'checkin', 'together', 'settings'];
-      views.forEach((v) => {
-        const el = document.getElementById(`view-${v}`);
-        if (el) el.classList.toggle('hidden', v !== tabName);
-      });
-
-      const hideWidgetsOnSettings = tabName === 'settings';
-      document.getElementById('welcome-guide')?.classList.toggle('hidden', hideWidgetsOnSettings);
-      document.getElementById('home-widget')?.classList.toggle('hidden', hideWidgetsOnSettings);
-
-      document.querySelectorAll('.nav-tab').forEach((btn) => {
-        const isCurrent = btn.dataset.tab === tabName;
-        btn.classList.toggle('theme-accent-bg', isCurrent);
-        btn.classList.toggle('theme-text-muted', !isCurrent);
-      });
-
-      const settingsLabel = document.getElementById('label-top-settings');
-      const topSettingsBtn = document.getElementById('btn-top-settings');
-      if (settingsLabel && topSettingsBtn) {
-        const isSettings = tabName === 'settings';
-        settingsLabel.classList.toggle('hidden', !isSettings);
-        topSettingsBtn.classList.toggle('ring-2', isSettings);
-        topSettingsBtn.classList.toggle('ring-emerald-400', isSettings);
-      }
-
-      renderAll();
-    }
-
-    function computeStreak() {
+    function calculateStreak() {
       let streak = 0;
       const cursor = new Date();
       for (let i = 0; i < 60; i++) {
         const key = formatDateKey(cursor);
-        const activeHabits = appState.habits.filter((h) => !h.paused);
+        const activeHabits = appState.habits.filter(h => !h.paused);
         if (activeHabits.length === 0) break;
-        const doneAny = activeHabits.some((h) => isHabitSatisfied(h, getLog(h.id, key)));
-        if (doneAny) {
-          streak += 1;
+        const anyDone = activeHabits.some(h => isHabitCompletedOnDate(h, key));
+        if (anyDone) {
+          streak++;
         } else if (i > 0) {
           break;
         }
@@ -1179,875 +1053,753 @@
       return streak;
     }
 
-    function renderQuickFocusWidget(undoneHabits) {
-      const bodyEl = document.getElementById('widget-body');
-      if (!bodyEl) return;
-      if (undoneHabits.length === 0) {
-        bodyEl.innerHTML = `<div class="col-span-full text-xs theme-text-muted py-1">All due habits for this day are done!</div>`;
+    function renderProfileUI() {
+      const p = appState.profile || { signedIn: true, name: 'Evanz', email: '', avatar: 'E' };
+      const labelEl = document.getElementById('header-user-label');
+      const avatarEl = document.getElementById('header-user-avatar');
+      const badgeEl = document.getElementById('settings-auth-badge');
+      const authBtn = document.getElementById('btn-auth-toggle');
+
+      if (labelEl) labelEl.textContent = p.signedIn ? (p.name || 'Evanz') : 'Sign In';
+      if (avatarEl) avatarEl.textContent = p.signedIn ? (p.avatar || (p.name || 'E')[0].toUpperCase()) : '?';
+      if (badgeEl) badgeEl.textContent = p.signedIn ? `Signed in as ${p.name}` : 'Signed Out';
+      if (authBtn) {
+        authBtn.textContent = p.signedIn ? 'Log Out' : 'Sign In';
+        authBtn.className = p.signedIn
+          ? 'btn-bouncy px-4 py-2 rounded-xl bg-rose-500/15 text-rose-600 border border-rose-500/30 text-xs font-bold'
+          : 'btn-bouncy px-4 py-2 rounded-xl fun-gradient-bg text-xs font-bold';
+      }
+
+      const nameIn = document.getElementById('profile-name-input');
+      const emailIn = document.getElementById('profile-email-input');
+      const avatarIn = document.getElementById('profile-avatar-input');
+      if (nameIn && document.activeElement !== nameIn) nameIn.value = p.name || '';
+      if (emailIn && document.activeElement !== emailIn) emailIn.value = p.email || '';
+      if (avatarIn && document.activeElement !== avatarIn) avatarIn.value = p.avatar || '';
+    }
+
+    function renderQuickWidget() {
+      const container = document.getElementById('widget-body');
+      if (!container) return;
+      const dateKey = appState.selectedDate;
+      const undone = appState.habits.filter(h => !h.paused && !isHabitCompletedOnDate(h, dateKey)).slice(0, 3);
+
+      if (undone.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-3 rounded-xl theme-subtle text-xs font-semibold theme-accent-text flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>All scheduled habits for this day are complete!</span>
+          </div>`;
         return;
       }
 
-      bodyEl.innerHTML = undoneHabits
-        .slice(0, 3)
-        .map((h) => `
-          <div class="p-3 rounded-2xl theme-subtle border theme-border flex items-center justify-between gap-2">
+      container.innerHTML = undone.map(h => {
+        const log = getLog(h.id, dateKey) || { count: 0 };
+        const target = Math.max(1, Number(h.targetCount) || 1);
+        const sub = target > 1 ? `${log.count}/${target} ${h.unit || ''}` : (h.cue || 'Every day');
+        return `
+          <button type="button" onclick="handleHabitPrimaryClick('${h.id}')"
+            class="btn-bouncy p-3 rounded-xl theme-subtle theme-hover border theme-border flex items-center justify-between gap-2 text-left">
             <div class="min-w-0">
-              <div class="text-xs font-extrabold truncate">${escapeHtml(h.name)}</div>
-              <div class="text-[11px] theme-text-muted truncate">${escapeHtml(h.cue || 'Every day')}</div>
+              <div class="text-xs font-bold truncate">${escapeHtml(h.name)}</div>
+              <div class="text-[11px] theme-text-muted truncate">${escapeHtml(sub)}</div>
             </div>
-            <button type="button" onclick="logHabitStep('${h.id}')" title="Log habit"
-              class="btn-bouncy w-7 h-7 rounded-lg theme-card border theme-border flex items-center justify-center shrink-0 text-xs font-bold">
+            <span class="w-6 h-6 rounded-lg theme-card border theme-border flex items-center justify-center text-xs shrink-0">
               <i class="fa-solid fa-plus"></i>
-            </button>
-          </div>
-        `)
-        .join('');
+            </span>
+          </button>`;
+      }).join('');
     }
 
     function renderTodayView() {
+      const listEl = document.getElementById('habits-list');
+      const dateKey = appState.selectedDate;
       const todayKey = formatDateKey();
-      const selDate = new Date(`${appState.selectedDate}T12:00:00`);
-      document.getElementById('selected-date-label').textContent =
-        appState.selectedDate === todayKey ? 'Today' : selDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-      document.getElementById('selected-date-sub').textContent =
-        selDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-      document.getElementById('btn-today-reset').classList.toggle('hidden', appState.selectedDate === todayKey);
 
-      const streak = computeStreak();
-      document.getElementById('metric-streak-days').textContent = `${streak}d Streak`;
-      document.getElementById('metric-game-drops').textContent = `Sky (${appState.garden.drops || 0}✨)`;
-      document.getElementById('summary-flowers-count').textContent = `${appState.garden.flowers || 0} ✨`;
-      document.getElementById('summary-drops-count').textContent = `${appState.garden.drops || 0} ✨`;
+      // Update Date Labels
+      const parsedDate = new Date(dateKey + 'T00:00:00');
+      const dateLabel = document.getElementById('selected-date-label');
+      const dateSub = document.getElementById('selected-date-sub');
+      const todayResetBtn = document.getElementById('btn-today-reset');
 
-      const tags = ['ALL', ...getAllTags()];
-      const filterBar = document.getElementById('tag-filter-bar');
-      filterBar.innerHTML = tags
-        .map((t) => {
-          const active = appState.selectedTag === t;
-          return `<button type="button" data-filter-tag="${escapeHtml(t)}" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 ${
-            active ? 'theme-accent-bg' : 'theme-card border theme-border theme-text-muted'
-          }">${t === 'ALL' ? 'All Groups' : escapeHtml(t)}</button>`;
-        })
-        .join('');
+      if (dateLabel) dateLabel.textContent = dateKey === todayKey ? 'Today' : parsedDate.toLocaleDateString(undefined, { weekday: 'short' });
+      if (dateSub) dateSub.textContent = parsedDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      if (todayResetBtn) todayResetBtn.classList.toggle('hidden', dateKey === todayKey);
 
-      filterBar.querySelectorAll('[data-filter-tag]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          appState.selectedTag = btn.dataset.filterTag;
-          saveAppState();
-          renderTodayView();
-        });
-      });
-
-      const activeHabits = appState.habits.filter((h) => !h.paused);
-      const undoneHabits = activeHabits.filter((h) => !isHabitSatisfied(h, getLog(h.id, appState.selectedDate)));
-      renderQuickFocusWidget(undoneHabits);
-
-      const visibleHabits = activeHabits.filter((h) => {
-        if (appState.selectedTag !== 'ALL' && String(h.tag).toLowerCase() !== appState.selectedTag.toLowerCase()) {
-          return false;
-        }
+      const visibleHabits = appState.habits.filter(h => {
+        if (!appState.showPaused && h.paused) return false;
+        if (activeTagFilter !== 'ALL' && (h.tag || 'General') !== activeTagFilter) return false;
         return true;
       });
 
-      const completedCount = visibleHabits.filter((h) => isHabitSatisfied(h, getLog(h.id, appState.selectedDate))).length;
-      const pct = visibleHabits.length > 0 ? Math.round((completedCount / visibleHabits.length) * 100) : 0;
-      document.getElementById('daily-progress-text').textContent =
-        `${completedCount} of ${visibleHabits.length} due habits done (${pct}%)`;
+      if (listEl) {
+        if (visibleHabits.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-6 rounded-2xl theme-card border theme-border text-center space-y-2">
+              <p class="text-sm font-bold">No habits visible here yet</p>
+              <p class="text-xs theme-text-muted">Tap "+ New" in the top right to create a gentle habit.</p>
+            </div>`;
+        } else {
+          listEl.innerHTML = visibleHabits.map(h => {
+            const log = getLog(h.id, dateKey) || { count: 0 };
+            const target = Math.max(1, Number(h.targetCount) || 1);
+            const count = Number(log.count) || 0;
+            const isDone = count >= target;
+            const isExpanded = !!expandedHabits[h.id];
 
-      const listEl = document.getElementById('habits-list');
-      if (visibleHabits.length === 0) {
-        listEl.innerHTML = `<div class="p-6 rounded-2xl theme-card border theme-border text-center text-xs theme-text-muted">No habits in this group yet. Tap <strong>New</strong> to add one.</div>`;
-        return;
+            const pillClasses = isDone
+              ? 'fun-gradient-bg border-transparent shadow-xs'
+              : 'theme-card border theme-border theme-hover';
+
+            const statusBadge = isDone
+              ? (target > 1 ? `${count}/${target} ${escapeHtml(h.unit || '')}` : 'Done!')
+              : (target > 1 ? `${count}/${target} ${escapeHtml(h.unit || '')}` : (h.reminderTime ? `⏰ ${h.reminderTime}` : 'Every day'));
+
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-stretch gap-2">
+                  <button type="button" onclick="handleHabitPrimaryClick('${h.id}')"
+                    class="btn-bouncy flex-1 px-4 py-3 rounded-2xl border flex items-center justify-between gap-3 text-left ${pillClasses}">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${isDone ? 'bg-white/25' : 'theme-accent-soft'}">
+                        <i class="fa-solid ${isDone ? 'fa-check' : 'fa-play'}"></i>
+                      </span>
+                      <span class="text-xs sm:text-sm font-bold truncate">${escapeHtml(h.name)}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${isDone ? 'bg-black/15' : 'theme-subtle theme-text-muted'}">
+                      ${statusBadge}
+                    </span>
+                  </button>
+
+                  <button type="button" onclick="toggleHabitExpand('${h.id}')"
+                    class="btn-bouncy px-3.5 rounded-2xl theme-card border theme-border theme-hover text-xs font-bold shrink-0">
+                    ${isExpanded ? 'Hide' : 'Expand'}
+                  </button>
+                </div>
+
+                ${isExpanded ? `
+                  <div class="p-3.5 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3 text-xs animate-pop">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md theme-accent-soft font-bold">${escapeHtml(h.tag || 'General')}</span>
+                        ${h.reminderTime ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">⏰ Alert ${escapeHtml(h.reminderTime)}</span>` : ''}
+                      </div>
+                      <p class="theme-text-muted">${escapeHtml(h.cue || 'No cue note set')}</p>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="adjustHabitCount('${h.id}', -1)" class="px-2.5 py-1.5 rounded-xl theme-subtle font-bold">-1</button>
+                      <span class="px-2 font-extrabold">${count}/${target}</span>
+                      <button type="button" onclick="adjustHabitCount('${h.id}', 1)" class="px-2.5 py-1.5 rounded-xl theme-accent-bg font-bold">+1</button>
+                      <button type="button" onclick="openEditModal('${h.id}')" class="px-3 py-1.5 rounded-xl theme-subtle font-bold ml-1">Edit</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>`;
+          }).join('');
+        }
       }
 
-      listEl.innerHTML = visibleHabits
-        .map((h) => {
-          const log = getLog(h.id, appState.selectedDate);
-          const done = isHabitSatisfied(h, log);
-          const target = Math.max(1, Number(h.targetCount || 1));
-          const isExpanded = !!expandedHabits[h.id];
-          const statusLabel = log.grace
-            ? '🌸 Grace'
-            : log.mini
-              ? 'Mini'
-              : done
-                ? target > 1
-                  ? `${log.count}/${target}`
-                  : 'Done!'
-                : h.cue || 'Every day';
+      // Metrics & Progress Summary
+      const dueHabits = appState.habits.filter(h => !h.paused);
+      const doneCount = dueHabits.filter(h => isHabitCompletedOnDate(h, dateKey)).length;
+      const pct = dueHabits.length ? Math.round((doneCount / dueHabits.length) * 100) : 0;
 
-          return `
-            <div class="flex items-stretch gap-2">
-              <button type="button" onclick="logHabitStep('${h.id}')"
-                class="btn-bouncy flex-1 px-4 py-3 rounded-2xl border flex items-center justify-between gap-3 text-left transition ${
-                  done
-                    ? 'theme-accent-bg border-transparent shadow-xs'
-                    : 'theme-card theme-border theme-hover'
-                }">
-                <span class="flex items-center gap-3 min-w-0">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-xs ${
-                    done ? 'bg-white/20 text-white' : 'theme-subtle theme-text-muted'
-                  }">
-                    <i class="fa-solid ${done ? 'fa-check' : 'fa-play'} text-[10px]"></i>
-                  </span>
-                  <span class="text-sm font-bold truncate">${escapeHtml(h.name)}</span>
-                </span>
-                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold shrink-0 ${
-                  done ? 'bg-white/20 text-white' : 'theme-subtle theme-text-muted'
-                }">
-                  ${escapeHtml(statusLabel)}
-                </span>
-              </button>
+      const progText = document.getElementById('daily-progress-text');
+      const progBar = document.getElementById('daily-progress-bar');
+      const streakEl = document.getElementById('metric-streak-days');
+      const skyPillEl = document.getElementById('metric-starlight-pill');
+      const weeklyRateEl = document.getElementById('metric-weekly-rate');
 
-              <button type="button" onclick="toggleHabitRowExpand('${h.id}')"
-                class="btn-bouncy px-3.5 py-3 rounded-2xl theme-card border theme-border theme-hover text-xs font-bold shrink-0">
-                ${isExpanded ? 'Hide' : 'Expand'}
-              </button>
-            </div>
+      if (progText) progText.textContent = `${doneCount} of ${dueHabits.length} due habits done (${pct}%)`;
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (streakEl) streakEl.textContent = `${calculateStreak()}d Streak`;
+      if (skyPillEl) skyPillEl.textContent = `Sky (${appState.skyGame.starlight} ✨)`;
+      if (weeklyRateEl) weeklyRateEl.textContent = `${pct}%`;
 
-            ${
-              isExpanded
-                ? `<div class="p-3 rounded-2xl theme-subtle border theme-border flex flex-wrap items-center justify-between gap-2 text-xs animate-pop">
-                    <div class="theme-text-muted">
-                      Group: <strong>${escapeHtml(h.tag || 'General')}</strong> • Progress: <strong>${log.count || 0}/${target}</strong>
-                      ${h.reminderTime ? ` • ⏰ ${escapeHtml(h.reminderTime)}` : ''}
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <button type="button" onclick="toggleHabitMini('${h.id}')"
-                        class="btn-bouncy px-2.5 py-1 rounded-xl border text-[11px] font-bold ${log.mini ? 'badge-mini' : 'theme-card theme-border'}">
-                        Mini
-                      </button>
-                      <button type="button" onclick="toggleHabitGrace('${h.id}')"
-                        class="btn-bouncy px-2.5 py-1 rounded-xl border text-[11px] font-bold ${log.grace ? 'badge-pause' : 'theme-card theme-border'}">
-                        🌸 Grace
-                      </button>
-                    </div>
-                  </div>`
-                : ''
-            }
-          `;
-        })
-        .join('');
+      // Tag filter bar
+      const tagBar = document.getElementById('tag-filter-bar');
+      if (tagBar) {
+        const allTags = ['ALL', ...Array.from(new Set(appState.habits.map(h => h.tag || 'General')))];
+        tagBar.innerHTML = allTags.map(t => {
+          const active = activeTagFilter === t;
+          return `<button type="button" onclick="setTagFilter('${escapeHtml(t)}')"
+            class="px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${active ? 'fun-gradient-bg' : 'theme-subtle theme-text-muted'}">
+            ${t === 'ALL' ? 'All Tags' : escapeHtml(t)}
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function toggleHabitExpand(habitId) {
+      expandedHabits[habitId] = !expandedHabits[habitId];
+      renderTodayView();
+    }
+
+    function setTagFilter(tag) {
+      activeTagFilter = tag;
+      renderTodayView();
     }
 
     function renderManageView() {
       const container = document.getElementById('manage-habits-list');
       if (!container) return;
       if (appState.habits.length === 0) {
-        container.innerHTML = `<div class="p-6 rounded-2xl theme-card border theme-border text-center text-xs theme-text-muted">No habits created yet.</div>`;
+        container.innerHTML = `<div class="p-5 rounded-2xl theme-card border theme-border text-xs theme-text-muted text-center">No habits yet.</div>`;
         return;
       }
-
-      container.innerHTML = appState.habits
-        .map((h) => `
-          <div class="p-3.5 rounded-2xl theme-card border theme-border flex items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-bold">${escapeHtml(h.name)}</div>
-              <div class="text-[11px] theme-text-muted">
-                Group: <strong>${escapeHtml(h.tag || 'General')}</strong> • Target: ${h.targetCount || 1}/day
-                ${h.reminderTime ? ` • Reminder: ${escapeHtml(h.reminderTime)}` : ''}
-              </div>
+      container.innerHTML = appState.habits.map(h => `
+        <div class="p-4 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold">${escapeHtml(h.name)}</span>
+              <span class="px-2 py-0.5 rounded-lg theme-accent-soft text-[11px] font-bold">${escapeHtml(h.tag || 'General')}</span>
+              ${h.paused ? '<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-bold">Paused</span>' : ''}
             </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="openEditModal('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle text-xs font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="deleteHabit('${h.id}')" class="btn-bouncy px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
+            <p class="text-xs theme-text-muted mt-1">
+              Target: ${h.targetCount} ${escapeHtml(h.unit || 'times')}
+              ${h.reminderTime ? ` • Alert at ${escapeHtml(h.reminderTime)}` : ''}
+              ${h.cue ? ` • ${escapeHtml(h.cue)}` : ''}
+            </p>
           </div>
-        `)
-        .join('');
+          <div class="flex items-center gap-2 text-xs">
+            <button type="button" onclick="togglePauseHabit('${h.id}')" class="px-3 py-1.5 rounded-xl theme-subtle font-bold">
+              ${h.paused ? 'Resume' : 'Pause'}
+            </button>
+            <button type="button" onclick="openEditModal('${h.id}')" class="px-3 py-1.5 rounded-xl theme-accent-bg font-bold">
+              Edit
+            </button>
+            <button type="button" onclick="deleteHabit('${h.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 font-bold">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    function deleteHabit(habitId) {
-      appState.habits = appState.habits.filter((h) => h.id !== habitId);
-      saveAppState();
+    function togglePauseHabit(id) {
+      const h = appState.habits.find(item => item.id === id);
+      if (!h) return;
+      h.paused = !h.paused;
+      saveState();
+      renderAll();
+    }
+
+    function deleteHabit(id) {
+      appState.habits = appState.habits.filter(item => item.id !== id);
+      saveState();
       renderAll();
       showToast('Habit removed.');
     }
 
+    function buildConstellationSvg(stars, isLitFn, onClickName) {
+      let linesHtml = '';
+      for (let i = 0; i < stars.length - 1; i++) {
+        const a = stars[i];
+        const b = stars[i + 1];
+        const bothLit = isLitFn(a) && isLitFn(b);
+        linesHtml += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%"
+          stroke="${bothLit ? '#fde047' : 'rgba(148,163,184,0.28)'}"
+          stroke-width="${bothLit ? '2.2' : '1.2'}"
+          stroke-dasharray="${bothLit ? '' : '4 4'}" />`;
+      }
+
+      const bgDots = Array.from({ length: 24 }).map((_, idx) => {
+        const bx = (idx * 37 + 11) % 96 + 2;
+        const by = (idx * 53 + 7) % 92 + 4;
+        return `<circle cx="${bx}%" cy="${by}%" r="1.1" fill="rgba(255,255,255,0.45)" />`;
+      }).join('');
+
+      const nodesHtml = stars.map(star => {
+        const lit = isLitFn(star);
+        return `
+          <button type="button" ${onClickName ? `onclick="${onClickName}(${star.id})"` : ''}
+            style="left: ${star.x}%; top: ${star.y}%;"
+            class="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col items-center group focus:outline-none">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-transform group-hover:scale-125 ${
+              lit
+                ? 'bg-amber-300 text-slate-950 shadow-[0_0_16px_#fde047] star-twinkle'
+                : 'bg-slate-800/90 text-slate-400 border border-slate-600'
+            }">
+              <i class="fa-solid fa-star"></i>
+            </span>
+            <span class="mt-1 px-1.5 py-0.5 rounded bg-black/50 text-[10px] font-bold ${lit ? 'text-amber-200' : 'text-slate-400'}">
+              ${escapeHtml(star.name)}
+            </span>
+          </button>`;
+      }).join('');
+
+      return `
+        <svg class="absolute inset-0 w-full h-full pointer-events-none">${bgDots}${linesHtml}</svg>
+        ${nodesHtml}
+      `;
+    }
+
+    function igniteSoloStar(starId) {
+      const litSet = new Set(appState.skyGame.litStars || []);
+      if (litSet.has(starId)) {
+        showToast('This star is already shining!');
+        return;
+      }
+      if ((appState.skyGame.starlight || 0) < 1) {
+        showToast('Complete a habit first to earn +1 ✨ Starlight!');
+        return;
+      }
+      appState.skyGame.starlight -= 1;
+      litSet.add(starId);
+      appState.skyGame.litStars = Array.from(litSet);
+      playChime('done');
+      saveState();
+      renderTogetherView();
+      renderTodayView();
+    }
+
+    function renderTogetherView() {
+      const starlightBadge = document.getElementById('solo-starlight-badge');
+      const charmsBadge = document.getElementById('solo-charms-badge');
+      const soloCanvas = document.getElementById('solo-sky-canvas');
+      const soloStatus = document.getElementById('solo-sky-status');
+      const claimSoloBtn = document.getElementById('btn-claim-solo-constellation');
+
+      const litStars = appState.skyGame.litStars || [];
+      if (starlightBadge) starlightBadge.textContent = `${appState.skyGame.starlight || 0} ✨ Starlight`;
+      if (charmsBadge) charmsBadge.textContent = `${appState.skyGame.charms || 0} 🌸 Charms`;
+
+      if (soloCanvas) {
+        soloCanvas.innerHTML = buildConstellationSvg(
+          SOLO_STARS_LAYOUT,
+          s => litStars.includes(s.id),
+          'igniteSoloStar'
+        );
+      }
+
+      const allSoloLit = litStars.length >= SOLO_STARS_LAYOUT.length;
+      if (claimSoloBtn) claimSoloBtn.classList.toggle('hidden', !allSoloLit);
+      if (soloStatus) {
+        soloStatus.textContent = allSoloLit
+          ? 'Constellation complete! Claim your Sky Charm reward.'
+          : `${litStars.length} / 5 stars lit. Tap any dim star to ignite it (1 ✨).`;
+      }
+
+      // Group 12-star galaxy
+      const groupLitCount = Math.min(12, appState.groupGalaxy.litCount || 0);
+      const groupProgress = document.getElementById('group-galaxy-progress');
+      const groupCanvas = document.getElementById('group-sky-canvas');
+      const claimGroupBtn = document.getElementById('btn-claim-group-galaxy');
+
+      if (groupProgress) groupProgress.textContent = `${groupLitCount} / 12 Stars Lit`;
+      if (groupCanvas) {
+        groupCanvas.innerHTML = buildConstellationSvg(
+          GROUP_STARS_LAYOUT,
+          s => s.id < groupLitCount,
+          ''
+        );
+      }
+      if (claimGroupBtn) claimGroupBtn.classList.toggle('hidden', groupLitCount < 12);
+
+      // Friends list
+      const friendsList = document.getElementById('friends-list');
+      if (friendsList) {
+        friendsList.innerHTML = (appState.friends || []).map(f => `
+          <div class="p-3 rounded-2xl theme-subtle border theme-border flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold">${escapeHtml(f.name)} ${f.doneToday ? '<span class="text-emerald-600 ml-1">✓ Lit a star</span>' : ''}</div>
+              <div class="theme-text-muted text-[11px]">${escapeHtml(f.habit || 'Daily Habit')} • ${f.cheers || 0} cheers</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleFriendCheckin('${f.id}')" class="px-2.5 py-1.5 rounded-xl theme-card border theme-border font-bold">
+                ${f.doneToday ? 'Done' : '+ Log Star'}
+              </button>
+              <button type="button" onclick="cheerFriend('${f.id}')" class="px-2.5 py-1.5 rounded-xl fun-gradient-bg font-bold">
+                👏 Cheer
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleFriendCheckin(friendId) {
+      const f = appState.friends.find(item => item.id === friendId);
+      if (!f) return;
+      f.doneToday = !f.doneToday;
+      if (f.doneToday) {
+        advanceGroupGalaxy(1);
+        playChime('done');
+        showToast(`${f.name} helped light a star in the Group Galaxy!`);
+      }
+      saveState();
+      renderTogetherView();
+    }
+
+    function cheerFriend(friendId) {
+      const f = appState.friends.find(item => item.id === friendId);
+      if (!f) return;
+      f.cheers = (f.cheers || 0) + 1;
+      saveState();
+      renderTogetherView();
+      showToast(`Sent a cheer to ${f.name}!`);
+    }
+
     function renderHistoryView() {
       const grid = document.getElementById('heatmap-grid');
+      const totalBadge = document.getElementById('history-total-completions');
       if (!grid) return;
+
+      let totalLogs = 0;
+      Object.values(appState.logs || {}).forEach(dayMap => {
+        Object.values(dayMap || {}).forEach(entry => {
+          if (entry && (entry.status === 'done' || (entry.count || 0) > 0)) totalLogs++;
+        });
+      });
+      if (totalBadge) totalBadge.textContent = `${totalLogs} Total Logs`;
+
       const cells = [];
-      const base = new Date();
-      for (let i = 34; i >= 0; i--) {
-        const d = new Date(base);
-        d.setDate(base.getDate() - i);
+      const activeCount = Math.max(1, appState.habits.filter(h => !h.paused).length);
+      for (let offset = 27; offset >= 0; offset--) {
+        const d = new Date();
+        d.setDate(d.getDate() - offset);
         const key = formatDateKey(d);
-        const dayLogs = Object.values(appState.logs[key] || {});
-        const anyDone = dayLogs.some((l) => l.grace || l.mini || (l.count || 0) > 0);
+        const done = appState.habits.filter(h => !h.paused && isHabitCompletedOnDate(h, key)).length;
+        const ratio = done / activeCount;
+        const bgClass = ratio >= 0.8
+          ? 'fun-gradient-bg'
+          : ratio > 0
+            ? 'theme-accent-soft'
+            : 'theme-subtle theme-text-muted';
         cells.push(`
-          <div title="${key}" class="aspect-square rounded-lg border theme-border flex items-center justify-center text-[10px] font-bold ${
-            anyDone ? 'theme-accent-bg' : 'theme-subtle theme-text-muted'
-          }">${d.getDate()}</div>
-        `);
+          <div class="p-2 rounded-xl border theme-border text-center text-[11px] font-bold ${bgClass}">
+            ${d.getDate()}
+          </div>`);
       }
       grid.innerHTML = cells.join('');
     }
 
     function renderCheckinView() {
-      const el = document.getElementById('checkin-cards');
-      if (!el) return;
-      const activeCount = appState.habits.filter((h) => !h.paused).length;
-      el.innerHTML = `
-        <div class="p-4 rounded-2xl theme-card border theme-border">
-          <div class="text-xs font-bold theme-accent-text">Active Habits</div>
-          <div class="text-lg font-extrabold mt-1">${activeCount} habits in flow</div>
-          <p class="text-xs theme-text-muted mt-1">Small, repeatable steps beat all-or-nothing streaks.</p>
+      const container = document.getElementById('checkin-cards');
+      if (!container) return;
+      const todayKey = formatDateKey();
+      const doneToday = appState.habits.filter(h => !h.paused && isHabitCompletedOnDate(h, todayKey)).length;
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-1">
+          <div class="text-xs font-extrabold theme-accent-text">Today's Momentum</div>
+          <p class="text-xs">You have completed <strong>${doneToday}</strong> habits today. Every small step builds lasting rhythm.</p>
         </div>
-        <div class="p-4 rounded-2xl theme-card border theme-border">
-          <div class="text-xs font-bold text-amber-600">Current Streak</div>
-          <div class="text-lg font-extrabold mt-1">${computeStreak()} days</div>
-          <p class="text-xs theme-text-muted mt-1">Use Mini mode on low-energy days and Flowers for Grace.</p>
-        </div>
-      `;
+        <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-1">
+          <div class="text-xs font-extrabold text-amber-500">Kind Adjustment Tip</div>
+          <p class="text-xs">If a habit feels tough, edit its target down to 1 small step or set a gentle time alert.</p>
+        </div>`;
     }
 
-    function renderGardenView() {
-      const drops = Math.max(0, Number(appState.garden.drops || 0));
-      const flowers = Math.max(0, Number(appState.garden.flowers || 0));
-      if (!Array.isArray(appState.garden.stars) || appState.garden.stars.length !== 5) {
-        appState.garden.stars = [false, false, false, false, false];
-      }
-      const stars = appState.garden.stars;
-      const litCount = stars.filter(Boolean).length;
-      const isComplete = litCount === 5;
-      const pct = Math.round((litCount / 5) * 100);
-      const constellationNum = appState.garden.constellationIndex || 1;
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const views = ['today', 'manage', 'together', 'history', 'checkin', 'settings'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== tabName);
+      });
 
-      document.getElementById('game-water-drops').textContent = `${drops} Starlight`;
-      document.getElementById('game-flowers-count').textContent = `${flowers} Charms`;
-      document.getElementById('game-stage-badge').textContent = `Constellation ${constellationNum} • ${litCount} / 5 Stars Lit`;
-      document.getElementById('game-xp-label').textContent = isComplete
-        ? 'Constellation Complete!'
-        : 'Tap any unlit star (1 Starlight)';
-      document.getElementById('game-growth-bar').style.width = `${pct}%`;
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('fun-gradient-bg', isActive);
+        btn.classList.toggle('theme-text-muted', !isActive);
+      });
 
-      const starLayouts = [
-        [
-          { name: 'Dawn', x: 16, y: 68 },
-          { name: 'Focus', x: 34, y: 30 },
-          { name: 'Calm', x: 53, y: 54 },
-          { name: 'Spark', x: 71, y: 24 },
-          { name: 'North', x: 85, y: 62 },
-        ],
-        [
-          { name: 'Dawn', x: 20, y: 28 },
-          { name: 'Focus', x: 42, y: 22 },
-          { name: 'Calm', x: 48, y: 56 },
-          { name: 'Spark', x: 72, y: 72 },
-          { name: 'North', x: 82, y: 34 },
-        ],
-        [
-          { name: 'Dawn', x: 18, y: 52 },
-          { name: 'Focus', x: 36, y: 74 },
-          { name: 'Calm', x: 52, y: 36 },
-          { name: 'Spark', x: 68, y: 64 },
-          { name: 'North', x: 84, y: 26 },
-        ],
-      ];
-      const coords = starLayouts[(constellationNum - 1) % starLayouts.length];
-
-      const linesSvg = document.getElementById('constellation-lines');
-      if (linesSvg) {
-        const segments = [];
-        for (let i = 0; i < coords.length - 1; i++) {
-          const a = coords[i];
-          const b = coords[i + 1];
-          const bothLit = stars[i] && stars[i + 1];
-          segments.push(
-            `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${
-              bothLit ? '#fbbf24' : 'rgba(148, 163, 184, 0.28)'
-            }" stroke-width="${bothLit ? '0.8' : '0.45'}" stroke-dasharray="${bothLit ? '' : '1.5 1.5'}" />`
-          );
-        }
-        linesSvg.innerHTML = segments.join('');
-      }
-
-      const starsContainer = document.getElementById('constellation-stars');
-      if (starsContainer) {
-        starsContainer.innerHTML = stars
-          .map((lit, idx) => {
-            const pt = coords[idx];
-            return `
-              <button type="button" onclick="lightStarAt(${idx})" ${lit || drops <= 0 ? 'disabled' : ''}
-                style="left: ${pt.x}%; top: ${pt.y}%;"
-                class="btn-bouncy -translate-x-1/2 -translate-y-1/2 absolute px-2 py-1 rounded-full flex flex-col items-center justify-center transition ${
-                  lit
-                    ? 'text-amber-300 drop-shadow-[0_0_10px_rgba(251,191,36,0.85)]'
-                    : drops > 0
-                      ? 'text-slate-300 hover:text-amber-200 hover:scale-110'
-                      : 'text-slate-500 cursor-not-allowed'
-                }">
-                <span class="${lit ? 'text-2xl animate-bob' : 'text-lg'}">${lit ? '⭐' : '✦'}</span>
-                <span class="text-[9px] font-bold tracking-wide bg-slate-950/70 px-1.5 py-0.2 rounded-full mt-0.5">${pt.name}</span>
-              </button>
-            `;
-          })
-          .join('');
-      }
-
-      const waterBtn = document.getElementById('btn-game-water');
-      const harvestBtn = document.getElementById('btn-game-harvest');
-      waterBtn.disabled = isComplete || drops <= 0;
-      waterBtn.classList.toggle('hidden', isComplete);
-      harvestBtn.classList.toggle('hidden', !isComplete);
-
-      renderGroupCoopSection();
-    }
-
-    function renderGroupCoopSection() {
-      if (!appState.groupCircle) {
-        appState.groupCircle = createInitialState().groupCircle;
-      }
-      const circle = appState.groupCircle;
-      const litCount = Math.max(0, Math.min(12, Number(circle.starsLit || 0)));
-      const galaxyNum = circle.galaxyIndex || 1;
-      const pct = Math.round((litCount / 12) * 100);
-      const isGalaxyComplete = litCount >= 12;
-
-      const badgeEl = document.getElementById('group-constellation-badge');
-      const starsEl = document.getElementById('group-constellation-stars');
-      const linesEl = document.getElementById('group-constellation-lines');
-      const barEl = document.getElementById('group-constellation-bar');
-      const subEl = document.getElementById('group-constellation-sub');
-      const claimBtn = document.getElementById('btn-group-claim-star');
-      const membersEl = document.getElementById('group-members-list');
-
-      if (badgeEl) badgeEl.textContent = `Galaxy ${galaxyNum} • ${litCount} / 12 Group Stars`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (subEl) {
-        subEl.textContent = isGalaxyComplete
-          ? 'All 12 shared stars are glowing! Claim your group reward.'
-          : `${12 - litCount} more shared habit completions to finish Galaxy ${galaxyNum}.`;
-      }
-      if (claimBtn) claimBtn.classList.toggle('hidden', !isGalaxyComplete);
-
-      const groupStarPoints = [
-        { label: 'Aurora', x: 11, y: 72 },
-        { label: 'Harbor', x: 20, y: 38 },
-        { label: 'Breeze', x: 29, y: 62 },
-        { label: 'Ember', x: 37, y: 22 },
-        { label: 'Haven', x: 45, y: 48 },
-        { label: 'Pulse', x: 51, y: 78 },
-        { label: 'Ripple', x: 59, y: 30 },
-        { label: 'Beacon', x: 66, y: 58 },
-        { label: 'Summit', x: 74, y: 20 },
-        { label: 'Zenith', x: 80, y: 46 },
-        { label: 'Echo', x: 86, y: 74 },
-        { label: 'Nova', x: 91, y: 32 },
-      ];
-
-      if (linesEl) {
-        const segs = [];
-        for (let i = 0; i < groupStarPoints.length - 1; i++) {
-          const a = groupStarPoints[i];
-          const b = groupStarPoints[i + 1];
-          const bothLit = i < litCount && i + 1 < litCount;
-          segs.push(
-            `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${
-              bothLit ? '#38bdf8' : 'rgba(129, 140, 248, 0.25)'
-            }" stroke-width="${bothLit ? '0.75' : '0.4'}" stroke-dasharray="${bothLit ? '' : '1.4 1.4'}" />`
-          );
-        }
-        linesEl.innerHTML = segs.join('');
-      }
-
-      if (starsEl) {
-        starsEl.innerHTML = groupStarPoints
-          .map((pt, idx) => {
-            const lit = idx < litCount;
-            return `
-              <div style="left: ${pt.x}%; top: ${pt.y}%;"
-                class="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col items-center text-center transition ${
-                  lit
-                    ? 'text-sky-200 drop-shadow-[0_0_9px_rgba(56,189,248,0.85)]'
-                    : 'text-indigo-400/80'
-                }">
-                <div class="${lit ? 'text-xl animate-bob' : 'text-sm'}">${lit ? '🌟' : '✧'}</div>
-                <div class="text-[8px] font-bold bg-indigo-950/75 px-1 rounded mt-0.5 whitespace-nowrap">${pt.label}</div>
-              </div>
-            `;
-          })
-          .join('');
-      }
-
-      if (membersEl) {
-        const members = circle.members || [];
-        if (members.length === 0) {
-          membersEl.innerHTML = `<div class="p-4 rounded-2xl theme-subtle text-xs theme-text-muted text-center">No friends added yet. Invite someone above to light the 12-star galaxy together!</div>`;
-          return;
-        }
-        membersEl.innerHTML = members
-          .map((m) => `
-            <div class="p-3 rounded-2xl theme-subtle border theme-border flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-xl theme-accent-bg flex items-center justify-center text-xs font-extrabold shrink-0">
-                  ${escapeHtml((m.name || 'F')[0].toUpperCase())}
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold truncate">${escapeHtml(m.name)}</div>
-                  <div class="text-[11px] theme-text-muted truncate">
-                    ${escapeHtml(m.habit || 'Daily habit')} • ${m.starsContributed || 0} stars lit
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="toggleFriendHabitDone('${m.id}')"
-                  class="btn-bouncy px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${
-                    m.doneToday
-                      ? 'theme-accent-bg'
-                      : 'theme-card border theme-border theme-hover'
-                  }">
-                  ${m.doneToday ? '✓ Done (+1 Star)' : 'Log Friend Habit'}
-                </button>
-                <button type="button" onclick="cheerFriend('${m.id}')"
-                  class="btn-bouncy px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-bold">
-                  👏 Cheer
-                </button>
-                <button type="button" onclick="removeGroupMember('${m.id}')" aria-label="Remove friend"
-                  class="p-1.5 rounded-xl theme-text-muted hover:text-rose-600 text-xs">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            </div>
-          `)
-          .join('');
-      }
-    }
-
-    function toggleFriendHabitDone(memberId) {
-      if (!appState.groupCircle) return;
-      const member = (appState.groupCircle.members || []).find((m) => m.id === memberId);
-      if (!member) return;
-      member.doneToday = !member.doneToday;
-      if (member.doneToday) {
-        member.starsContributed = (member.starsContributed || 0) + 1;
-        appState.groupCircle.starsLit = Math.min(12, (appState.groupCircle.starsLit || 0) + 1);
-        playCompletionChime();
-        showToast(`${member.name} completed "${member.habit || 'habit'}" — +1 Group Star!`);
-      } else {
-        appState.groupCircle.starsLit = Math.max(0, (appState.groupCircle.starsLit || 0) - 1);
-      }
-      saveAppState();
-      renderGroupCoopSection();
-    }
-
-    function cheerFriend(memberId) {
-      const member = (appState.groupCircle?.members || []).find((m) => m.id === memberId);
-      if (!member) return;
-      appState.groupCircle.starsLit = Math.min(12, (appState.groupCircle.starsLit || 0) + 1);
-      playCompletionChime();
-      saveAppState();
-      renderGroupCoopSection();
-      showToast(`Sent a cheer to ${member.name}! +1 Group Star 🌟`);
-    }
-
-    function removeGroupMember(memberId) {
-      if (!appState.groupCircle) return;
-      appState.groupCircle.members = (appState.groupCircle.members || []).filter((m) => m.id !== memberId);
-      saveAppState();
-      renderGroupCoopSection();
-      showToast('Removed from group circle.');
-    }
-
-    function lightStarAt(index) {
-      if (!Array.isArray(appState.garden.stars) || appState.garden.stars.length !== 5) {
-        appState.garden.stars = [false, false, false, false, false];
-      }
-      if (appState.garden.drops <= 0 || appState.garden.stars[index]) return;
-      appState.garden.drops -= 1;
-      appState.garden.stars[index] = true;
-      playCompletionChime();
-      saveAppState();
       renderAll();
     }
 
-    function renderSettingsView() {
-      document.documentElement.setAttribute('data-theme', appState.theme || 'default');
-      document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
-        btn.classList.toggle('theme-accent-bg', btn.dataset.themeChoice === appState.theme);
-      });
+    function openCreateModal() {
+      document.getElementById('modal-title').textContent = 'Create a Gentle Habit';
+      document.getElementById('habit-edit-id').value = '';
+      document.getElementById('habit-name').value = '';
+      document.getElementById('habit-tag').value = 'Health';
+      syncTagDropdowns('Health');
+      document.getElementById('habit-target').value = 1;
+      document.getElementById('habit-unit').value = '';
+      document.getElementById('habit-reminder-time').value = '';
+      document.getElementById('habit-repeat-interval').value = 'daily';
+      document.getElementById('habit-cue').value = '';
+      document.getElementById('habit-modal').classList.remove('hidden');
+    }
 
-      const user = appState.user || { signedIn: true, name: 'Evan', email: '', avatar: '' };
-      const displayName = user.signedIn ? (user.name || 'Evan') : 'Guest';
-      const avatarText = user.signedIn
-        ? (user.avatar || (displayName[0] || 'E').toUpperCase())
-        : '?';
+    function openEditModal(habitId) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
+      document.getElementById('modal-title').textContent = 'Edit Habit';
+      document.getElementById('habit-edit-id').value = h.id;
+      document.getElementById('habit-name').value = h.name || '';
+      document.getElementById('habit-tag').value = h.tag || 'General';
+      syncTagDropdowns(h.tag || 'General');
+      document.getElementById('habit-target').value = h.targetCount || 1;
+      document.getElementById('habit-unit').value = h.unit || '';
+      document.getElementById('habit-reminder-time').value = h.reminderTime || '';
+      document.getElementById('habit-repeat-interval').value = h.repeatInterval || 'daily';
+      document.getElementById('habit-cue').value = h.cue || '';
+      document.getElementById('habit-modal').classList.remove('hidden');
+    }
 
-      const headerAvatar = document.getElementById('header-user-avatar');
-      const headerLabel = document.getElementById('header-user-label');
-      if (headerAvatar) headerAvatar.textContent = avatarText;
-      if (headerLabel) headerLabel.textContent = user.signedIn ? displayName : 'Sign In';
-
-      const settingsAvatar = document.getElementById('settings-profile-avatar');
-      const settingsStatus = document.getElementById('settings-profile-status');
-      const settingsSub = document.getElementById('settings-profile-sub');
-      const authBtn = document.getElementById('btn-auth-toggle');
-      const profileForm = document.getElementById('settings-profile-form');
-
-      if (settingsAvatar) settingsAvatar.textContent = avatarText;
-      if (settingsStatus) {
-        settingsStatus.textContent = user.signedIn ? `Signed in as ${displayName}` : 'Signed out (Guest Mode)';
-      }
-      if (settingsSub) {
-        settingsSub.textContent = user.signedIn
-          ? (user.email || 'Local profile active')
-          : 'Click Sign In to restore or customize your profile.';
-      }
-      if (authBtn) {
-        authBtn.textContent = user.signedIn ? 'Log Out' : 'Sign In';
-        authBtn.className = user.signedIn
-          ? 'btn-bouncy px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold'
-          : 'btn-bouncy px-3 py-1.5 rounded-xl theme-accent-bg text-xs font-bold';
-      }
-      if (profileForm) {
-        profileForm.classList.toggle('opacity-50', !user.signedIn);
-      }
-
-      const nameInput = document.getElementById('settings-user-name');
-      const emailInput = document.getElementById('settings-user-email');
-      const avatarSelect = document.getElementById('settings-user-avatar');
-      if (nameInput && document.activeElement !== nameInput) nameInput.value = user.name || '';
-      if (emailInput && document.activeElement !== emailInput) emailInput.value = user.email || '';
-      if (avatarSelect && document.activeElement !== avatarSelect) avatarSelect.value = user.avatar || '';
-
-      const soundIcon = document.getElementById('icon-sound');
-      if (soundIcon) {
-        soundIcon.className = appState.soundEnabled
-          ? 'fa-solid fa-volume-high text-sky-500'
-          : 'fa-solid fa-volume-xmark text-slate-400';
-      }
-      const statusEl = document.getElementById('settings-notif-status');
-      if (statusEl) {
-        const perm = 'Notification' in window ? Notification.permission : 'unsupported';
-        statusEl.textContent = appState.notifications
-          ? `Enabled (Browser permission: ${perm})`
-          : 'Muted in app';
-      }
+    function closeHabitModal() {
+      document.getElementById('habit-modal').classList.add('hidden');
     }
 
     function renderAll() {
-      syncTagDropdowns();
+      renderProfileUI();
+      renderQuickWidget();
       renderTodayView();
       renderManageView();
+      renderTogetherView();
       renderHistoryView();
       renderCheckinView();
-      renderGardenView();
-      renderSettingsView();
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.nav-tab').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
+      applyTheme(appState.theme);
+      syncTagDropdowns();
 
-      document.getElementById('btn-top-settings')?.addEventListener('click', () => {
-        switchTab(activeTab === 'settings' ? 'today' : 'settings');
-      });
-
-      document.getElementById('btn-open-login')?.addEventListener('click', () => {
-        switchTab('settings');
-      });
-
-      document.getElementById('btn-auth-toggle')?.addEventListener('click', () => {
-        if (!appState.user) appState.user = { signedIn: true, name: 'Evan', email: '', avatar: '' };
-        appState.user.signedIn = !appState.user.signedIn;
-        saveAppState();
-        renderSettingsView();
-        showToast(appState.user.signedIn ? `Welcome back, ${appState.user.name || 'Evan'}!` : 'Logged out of profile.');
-      });
-
-      document.getElementById('settings-profile-form')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('settings-user-name')?.value.trim() || 'Evan';
-        const email = document.getElementById('settings-user-email')?.value.trim() || '';
-        const avatar = document.getElementById('settings-user-avatar')?.value || '';
-        appState.user = {
-          signedIn: true,
-          name,
-          email,
-          avatar,
-        };
-        saveAppState();
-        renderSettingsView();
-        showToast('Account details updated!');
-      });
-
+      // Guide & Widget & Today Details toggles
       document.getElementById('btn-toggle-guide')?.addEventListener('click', (e) => {
         const body = document.getElementById('welcome-guide-body');
-        if (!body) return;
-        const willOpen = body.classList.contains('hidden');
-        body.classList.toggle('hidden', !willOpen);
-        e.currentTarget.textContent = willOpen ? 'Minimize' : 'Expand';
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
       });
 
       document.getElementById('btn-toggle-widget')?.addEventListener('click', (e) => {
         const body = document.getElementById('widget-body');
-        if (!body) return;
-        const willOpen = body.classList.contains('hidden');
-        body.classList.toggle('hidden', !willOpen);
-        body.classList.toggle('grid', willOpen);
-        e.currentTarget.textContent = willOpen ? 'Minimize' : 'Expand';
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
       });
 
       document.getElementById('btn-toggle-today-details')?.addEventListener('click', (e) => {
         const body = document.getElementById('today-details-body');
-        if (!body) return;
-        const willOpen = body.classList.contains('hidden');
-        body.classList.toggle('hidden', !willOpen);
-        e.currentTarget.textContent = willOpen ? 'Minimize' : 'Expand';
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
       });
 
+      // Header buttons
       document.getElementById('btn-open-modal')?.addEventListener('click', openCreateModal);
       document.getElementById('btn-close-modal')?.addEventListener('click', closeHabitModal);
       document.getElementById('btn-cancel-modal')?.addEventListener('click', closeHabitModal);
+      document.getElementById('btn-top-settings')?.addEventListener('click', () => switchTab('settings'));
+      document.getElementById('btn-header-profile')?.addEventListener('click', () => switchTab('settings'));
 
-      document.getElementById('habit-tag-select')?.addEventListener('change', (e) => {
-        const chosen = String(e.target.value || '').trim();
-        if (chosen) {
-          const inputEl = document.getElementById('habit-tag');
-          if (inputEl) inputEl.value = chosen;
+      document.getElementById('btn-sound-toggle')?.addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        const icon = document.getElementById('icon-sound');
+        if (icon) {
+          icon.className = appState.soundEnabled
+            ? 'fa-solid fa-volume-high text-sky-500'
+            : 'fa-solid fa-volume-xmark text-slate-400';
         }
-      });
-
-      document.getElementById('habit-tag')?.addEventListener('change', (e) => {
-        const raw = String(e.target.value || '').trim();
-        if (!raw) return;
-        const registered = ensureCustomTagRegistered(raw);
-        e.target.value = registered;
-        saveAppState();
-        syncTagDropdowns(registered);
-      });
-
-      document.getElementById('habit-form')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const editId = document.getElementById('habit-edit-id').value.trim();
-        const name = document.getElementById('habit-name').value.trim();
-        if (!name) return;
-
-        const rawTag = document.getElementById('habit-tag').value || document.getElementById('habit-tag-select').value;
-        const tag = ensureCustomTagRegistered(rawTag);
-        const cue = document.getElementById('habit-cue').value.trim();
-        const reminderTime = document.getElementById('habit-reminder-time').value.trim();
-        const repeatInterval = document.getElementById('habit-repeat-interval').value || 'once';
-        const targetCount = Math.max(1, Number(document.getElementById('habit-target-count').value || 1));
-
-        if (editId) {
-          const idx = appState.habits.findIndex((h) => h.id === editId);
-          if (idx !== -1) {
-            appState.habits[idx] = { ...appState.habits[idx], name, tag, cue, reminderTime, repeatInterval, targetCount };
-          }
-        } else {
-          appState.habits.push({
-            id: `h-${Date.now()}`,
-            name,
-            tag,
-            cue,
-            reminderTime,
-            repeatInterval,
-            targetCount,
-            paused: false,
-          });
-        }
-
-        saveAppState();
-        closeHabitModal();
-        renderAll();
-        showToast(`Saved "${name}"`);
-      });
-
-      document.getElementById('btn-prev-day')?.addEventListener('click', () => {
-        const d = new Date(`${appState.selectedDate}T12:00:00`);
-        d.setDate(d.getDate() - 1);
-        appState.selectedDate = formatDateKey(d);
-        saveAppState();
-        renderTodayView();
-      });
-
-      document.getElementById('btn-next-day')?.addEventListener('click', () => {
-        const d = new Date(`${appState.selectedDate}T12:00:00`);
-        d.setDate(d.getDate() + 1);
-        appState.selectedDate = formatDateKey(d);
-        saveAppState();
-        renderTodayView();
-      });
-
-      document.getElementById('btn-today-reset')?.addEventListener('click', () => {
-        appState.selectedDate = formatDateKey();
-        saveAppState();
-        renderTodayView();
+        saveState();
+        showToast(appState.soundEnabled ? 'Sound chimes enabled' : 'Sound muted');
       });
 
       document.getElementById('btn-test-reminder')?.addEventListener('click', () => {
-        const nextHabit = appState.habits.find((h) => !h.paused && !isHabitSatisfied(h, getLog(h.id, formatDateKey())));
-        const msg = nextHabit
-          ? `Right now — ready for "${nextHabit.name}"?`
-          : 'All due habits for today are already complete!';
-        triggerCueReminder(msg, { showBanner: true, systemNotify: true });
+        const sample = appState.habits.find(h => !h.paused) || { id: 'sample', name: 'Gentle Habit Check-in' };
+        sendHabitAlertNotification(sample, `⏰ Alert: Time for "${sample.name}"!`);
+      });
+
+      document.getElementById('cue-banner-done')?.addEventListener('click', () => {
+        if (activeCueHabitId) handleHabitPrimaryClick(activeCueHabitId, formatDateKey());
+        document.getElementById('cue-banner')?.classList.add('hidden');
       });
 
       document.getElementById('cue-banner-close')?.addEventListener('click', () => {
         document.getElementById('cue-banner')?.classList.add('hidden');
       });
 
-      document.getElementById('cue-banner-done')?.addEventListener('click', () => {
-        const nextHabit = appState.habits.find((h) => !h.paused && !isHabitSatisfied(h, getLog(h.id, formatDateKey())));
-        if (nextHabit) logHabitStep(nextHabit.id, formatDateKey());
-        document.getElementById('cue-banner')?.classList.add('hidden');
+      // Date navigation
+      document.getElementById('btn-prev-day')?.addEventListener('click', () => {
+        const d = new Date(appState.selectedDate + 'T00:00:00');
+        d.setDate(d.getDate() - 1);
+        appState.selectedDate = formatDateKey(d);
+        saveState();
+        renderAll();
       });
 
-      document.getElementById('btn-sound-toggle')?.addEventListener('click', () => {
-        appState.soundEnabled = !appState.soundEnabled;
-        saveAppState();
-        renderSettingsView();
-        showToast(appState.soundEnabled ? 'Completion chimes on' : 'Completion chimes muted');
+      document.getElementById('btn-next-day')?.addEventListener('click', () => {
+        const d = new Date(appState.selectedDate + 'T00:00:00');
+        d.setDate(d.getDate() + 1);
+        appState.selectedDate = formatDateKey(d);
+        saveState();
+        renderAll();
       });
 
-      document.getElementById('btn-game-water')?.addEventListener('click', () => {
-        if (!Array.isArray(appState.garden.stars) || appState.garden.stars.length !== 5) {
-          appState.garden.stars = [false, false, false, false, false];
+      document.getElementById('btn-today-reset')?.addEventListener('click', () => {
+        appState.selectedDate = formatDateKey();
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('toggle-show-all')?.addEventListener('change', (e) => {
+        appState.showPaused = e.target.checked;
+        saveState();
+        renderTodayView();
+      });
+
+      // Tag dropdown sync
+      document.getElementById('habit-tag-select')?.addEventListener('change', (e) => {
+        if (e.target.value) {
+          document.getElementById('habit-tag').value = e.target.value;
         }
-        const nextUnlit = appState.garden.stars.findIndex((s) => !s);
-        if (nextUnlit === -1 || appState.garden.drops <= 0) return;
-        lightStarAt(nextUnlit);
       });
 
-      document.getElementById('btn-game-harvest')?.addEventListener('click', () => {
-        if (!Array.isArray(appState.garden.stars) || appState.garden.stars.filter(Boolean).length < 5) return;
-        appState.garden.stars = [false, false, false, false, false];
-        appState.garden.constellationIndex = (appState.garden.constellationIndex || 1) + 1;
-        appState.garden.flowers = (appState.garden.flowers || 0) + 1;
-        appState.garden.drops += 1;
-        playCompletionChime();
-        saveAppState();
+      // Save Habit Form
+      document.getElementById('habit-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('habit-edit-id').value;
+        const name = document.getElementById('habit-name').value.trim();
+        if (!name) return;
+
+        const rawTag = document.getElementById('habit-tag').value;
+        const registeredTag = ensureCustomTagRegistered(rawTag);
+        const targetCount = Math.max(1, parseInt(document.getElementById('habit-target').value, 10) || 1);
+        const unit = document.getElementById('habit-unit').value.trim();
+        const reminderTime = document.getElementById('habit-reminder-time').value;
+        const repeatInterval = document.getElementById('habit-repeat-interval').value;
+        const cue = document.getElementById('habit-cue').value.trim();
+
+        if (editId) {
+          const idx = appState.habits.findIndex(item => item.id === editId);
+          if (idx !== -1) {
+            appState.habits[idx] = {
+              ...appState.habits[idx],
+              name,
+              tag: registeredTag,
+              targetCount,
+              unit,
+              reminderTime,
+              repeatInterval,
+              cue
+            };
+          }
+          showToast('Habit updated!');
+        } else {
+          appState.habits.push({
+            id: 'h_' + Date.now(),
+            name,
+            tag: registeredTag,
+            targetCount,
+            unit,
+            reminderTime,
+            repeatInterval,
+            cue,
+            paused: false
+          });
+          showToast(reminderTime ? `Habit added with ${reminderTime} alert!` : 'Habit added!');
+        }
+
+        syncTagDropdowns(registeredTag);
+        saveState();
+        closeHabitModal();
         renderAll();
-        showToast('Claimed a Sky Charm ✨ for Grace pauses!');
       });
 
-      document.getElementById('btn-group-claim-star')?.addEventListener('click', () => {
-        if (!appState.groupCircle || (appState.groupCircle.starsLit || 0) < 12) return;
-        appState.groupCircle.starsLit = 0;
-        appState.groupCircle.galaxyIndex = (appState.groupCircle.galaxyIndex || 1) + 1;
-        appState.garden.drops += 2;
-        appState.garden.flowers = (appState.garden.flowers || 0) + 1;
-        playCompletionChime();
-        saveAppState();
-        renderAll();
-        showToast('Group 12-Star Galaxy completed! +2 Starlight & +1 Sky Charm 🌟');
+      // Constellation Claims
+      document.getElementById('btn-claim-solo-constellation')?.addEventListener('click', () => {
+        appState.skyGame.charms = (appState.skyGame.charms || 0) + 1;
+        appState.skyGame.litStars = [];
+        appState.skyGame.completedConstellations = (appState.skyGame.completedConstellations || 0) + 1;
+        playChime('done');
+        saveState();
+        renderTogetherView();
+        showToast('Claimed +1 🌸 Sky Charm! A fresh constellation appeared.');
       });
 
+      document.getElementById('btn-claim-group-galaxy')?.addEventListener('click', () => {
+        appState.skyGame.starlight = (appState.skyGame.starlight || 0) + 2;
+        appState.skyGame.charms = (appState.skyGame.charms || 0) + 1;
+        appState.groupGalaxy.litCount = 0;
+        appState.groupGalaxy.completedGalaxies = (appState.groupGalaxy.completedGalaxies || 0) + 1;
+        playChime('done');
+        saveState();
+        renderTogetherView();
+        renderTodayView();
+        showToast('Group Galaxy celebrated! +2 ✨ Starlight & +1 🌸 Charm');
+      });
+
+      // Friends & Group
       document.getElementById('form-add-friend')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nameInput = document.getElementById('input-friend-name');
-        const habitInput = document.getElementById('input-friend-habit');
-        const name = nameInput?.value.trim();
+        const nameInput = document.getElementById('friend-name-input');
+        const habitInput = document.getElementById('friend-habit-input');
+        const name = nameInput.value.trim();
         if (!name) return;
-        const habit = habitInput?.value.trim() || 'Daily habit';
-        if (!appState.groupCircle) appState.groupCircle = createInitialState().groupCircle;
-        appState.groupCircle.members.push({
-          id: `m-${Date.now()}`,
+        appState.friends.push({
+          id: 'f_' + Date.now(),
           name,
-          habit,
+          habit: habitInput.value.trim() || 'Daily Habit',
           doneToday: false,
-          starsContributed: 0,
+          cheers: 0
         });
-        if (nameInput) nameInput.value = '';
-        if (habitInput) habitInput.value = '';
-        saveAppState();
-        renderGroupCoopSection();
-        showToast(`Added ${name} to your Habit Circle!`);
+        nameInput.value = '';
+        habitInput.value = '';
+        saveState();
+        renderTogetherView();
+        showToast(`${name} joined your Habit Circle!`);
       });
 
       document.getElementById('btn-copy-invite')?.addEventListener('click', () => {
-        const sender = appState.user?.name || 'Evan';
-        const inviteText = `Join ${sender}'s GentleStride Habit Circle so we can light our 12-star galaxy together!`;
-        const tempInput = document.createElement('textarea');
-        tempInput.value = inviteText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast('Group invite message copied to clipboard!');
-        } catch (err) {
-          showToast(inviteText);
+        const text = `Join my GentleStride Habit Circle so we can light our 12-star constellation together!`;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Invite message copied!');
+      });
+
+      // Profile & Auth in Settings
+      document.getElementById('form-profile-details')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('profile-name-input').value.trim() || 'Evanz';
+        const email = document.getElementById('profile-email-input').value.trim();
+        const avatar = document.getElementById('profile-avatar-input').value.trim() || name[0].toUpperCase();
+        appState.profile = { signedIn: true, name, email, avatar };
+        saveState();
+        renderProfileUI();
+        showToast('Profile details saved!');
+      });
+
+      document.getElementById('btn-auth-toggle')?.addEventListener('click', () => {
+        appState.profile.signedIn = !appState.profile.signedIn;
+        saveState();
+        renderProfileUI();
+        showToast(appState.profile.signedIn ? 'Signed back in!' : 'Logged out.');
+      });
+
+      // Browser Notification Permission Button
+      document.getElementById('btn-enable-notifications')?.addEventListener('click', () => {
+        if (!('Notification' in window)) {
+          showToast('In-app alerts are active (browser popups unsupported here).');
+          return;
         }
-        document.body.removeChild(tempInput);
+        Notification.requestPermission().then(perm => {
+          const statusEl = document.getElementById('settings-notif-status');
+          if (statusEl) statusEl.textContent = `Browser alert permission: ${perm}`;
+          showToast(perm === 'granted' ? 'Browser habit alerts enabled!' : 'Using in-app habit alerts.');
+        }).catch(() => {});
       });
 
-      document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          appState.theme = btn.dataset.themeChoice;
-          saveAppState();
-          renderSettingsView();
-        });
-      });
-
-      document.getElementById('btn-enable-notifications')?.addEventListener('click', async () => {
-        appState.notifications = true;
-        if ('Notification' in window && Notification.permission === 'default') {
-          try {
-            await Notification.requestPermission();
-          } catch (e) {
-            // Ignore permission prompt errors
-          }
-        }
-        saveAppState();
-        renderSettingsView();
-        showToast('Notifications enabled!');
-      });
-
-      document.getElementById('btn-export-backup')?.addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `gentlestride-${formatDateKey()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Exported JSON backup.');
-      });
-
-      document.getElementById('input-import-backup')?.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(String(ev.target.result || ''));
-            appState = { ...createInitialState(), ...parsed };
-            saveAppState();
-            renderAll();
-            showToast('Backup imported!');
-          } catch (err) {
-            showToast('Could not read JSON file.');
-          }
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('btn-reset-data')?.addEventListener('click', () => {
-        appState = createInitialState();
-        saveAppState();
-        renderAll();
-        showToast('Reset to sample data.');
-      });
-
-      document.getElementById('toast-undo-btn')?.addEventListener('click', () => {
-        if (typeof undoCallback === 'function') {
-          undoCallback();
-          undoCallback = null;
-          document.getElementById('toast-banner')?.classList.add('hidden');
-        }
+      // Bottom Nav Tabs
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
       switchTab('today');
       checkScheduledReminders();
-      setInterval(checkScheduledReminders, 15000);
+      setInterval(() => {
+        syncDayRollover();
+        checkScheduledReminders();
+      }, 5000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncDayRollover();
+          checkScheduledReminders();
+        }
+      });
     });
   </script>
 </body>
