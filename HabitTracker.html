@@ -550,6 +550,10 @@
   </div>
 
   <!-- Floating Bottom Navigation Dock -->
+  <div id="mobile-nav-popup" class="sm:hidden hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-40 px-3.5 py-1.5 rounded-full fun-gradient-bg shadow-lg text-xs font-extrabold tracking-wide pointer-events-none animate-pop">
+    Today
+  </div>
+
   <nav class="fixed bottom-3.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 w-auto max-w-[92%] sm:w-[94%] sm:max-w-lg px-2 py-1.5 rounded-2xl theme-card border theme-border shadow-lg flex items-center justify-around gap-1 sm:gap-1">
     <button type="button" data-tab="today" title="Today" aria-label="Today"
       class="nav-tab-btn p-2.5 sm:flex-1 sm:py-2 sm:px-2 rounded-xl text-sm sm:text-xs font-bold flex items-center justify-center gap-1.5 transition">
@@ -711,6 +715,7 @@
     let activeTagFilter = 'ALL';
     let activeCueHabitId = null;
     let toastTimer = null;
+    let mobileNavPopupTimer = null;
     let notifiedSlots = new Set();
     let lastKnownTodayKey = formatDateKey();
     let activeTimers = {};
@@ -755,11 +760,29 @@
       { id: 11, x: 93, y: 54 }
     ];
 
+    function shiftStarCoord(val, cycle, idx, minVal = 10, maxVal = 90) {
+      const wave = Math.sin((cycle + 1) * 2.3 + idx * 1.7) * 9 + Math.cos((cycle + 1) * 1.1 - idx * 2.1) * 5;
+      return Math.max(minVal, Math.min(maxVal, Math.round(val + wave)));
+    }
+
     function getSoloStarsLayout() {
       const cycle = appState?.skyGame?.completedConstellations || 0;
       const names = SOLO_STAR_NAME_SETS[cycle % SOLO_STAR_NAME_SETS.length];
       return SOLO_STARS_POSITIONS.map((pos, idx) => ({
         ...pos,
+        x: shiftStarCoord(pos.x, cycle, idx, 12, 88),
+        y: shiftStarCoord(pos.y, cycle, idx + 3, 18, 78),
+        name: names[idx] || `Star ${idx + 1}`
+      }));
+    }
+
+    function getGroupStarsLayout() {
+      const cycle = appState?.groupGalaxy?.completedGalaxies || 0;
+      const names = GROUP_STAR_NAME_SETS[cycle % GROUP_STAR_NAME_SETS.length];
+      return GROUP_STARS_POSITIONS.map((pos, idx) => ({
+        ...pos,
+        x: shiftStarCoord(pos.x, cycle, idx + 5, 9, 93),
+        y: shiftStarCoord(pos.y, cycle, idx + 9, 16, 80),
         name: names[idx] || `Star ${idx + 1}`
       }));
     }
@@ -1033,6 +1056,24 @@
       return appState.logs[dateKey][habitId] || null;
     }
 
+    function hasClaimedDailyStar(habitId, dateKey) {
+      const log = getLog(habitId, dateKey);
+      return !!(log && log.starClaimed);
+    }
+
+    function awardDailyStarOnce(habit, dateKey) {
+      if (!habit || !appState.logs[dateKey]) return false;
+      const current = appState.logs[dateKey][habit.id] || { count: 0, status: 'none', starClaimed: false };
+      if (current.starClaimed) {
+        return false;
+      }
+      current.starClaimed = true;
+      appState.logs[dateKey][habit.id] = current;
+      appState.skyGame.starlight = (appState.skyGame.starlight || 0) + 1;
+      advanceGroupGalaxy(1);
+      return true;
+    }
+
     function isHabitCompletedOnDate(habit, dateKey) {
       const log = getLog(habit.id, dateKey);
       if (!log) return false;
@@ -1080,20 +1121,28 @@
       const h = appState.habits.find(item => item.id === habitId);
       if (!h) return;
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none' };
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
 
       if (existing.status === 'mini') {
-        appState.logs[dateKey][habitId] = { count: 0, status: 'none' };
+        appState.logs[dateKey][habitId] = {
+          ...existing,
+          count: 0,
+          status: 'none'
+        };
         showToast(`Cleared Mini status for "${h.name}".`);
       } else {
-        const wasSatisfied = isHabitCompletedOnDate(h, dateKey);
-        appState.logs[dateKey][habitId] = { count: 1, status: 'mini' };
+        appState.logs[dateKey][habitId] = {
+          ...existing,
+          count: 1,
+          status: 'mini'
+        };
         playChime('done');
-        if (!wasSatisfied) {
-          appState.skyGame.starlight += 1;
-          advanceGroupGalaxy(1);
-        }
-        showToast(`🪶 Mini win logged for "${h.name}"! Streak protected.`);
+        const earnedStar = awardDailyStarOnce(h, dateKey);
+        showToast(
+          earnedStar
+            ? `🪶 Mini win logged for "${h.name}"! +1 ✨ Starlight`
+            : `🪶 Mini win logged for "${h.name}"! (Daily star already earned today)`
+        );
       }
 
       saveState();
@@ -1183,10 +1232,15 @@
       renderAll();
     }
 
-    function getGoalUnitLabel(habit) {
-      const unit = (habit.unit || '').trim();
-      if (unit) return unit;
-      return habit.goalType === 'duration' ? 'mins' : 'times';
+    function showMobileNavPopup(labelText) {
+      const popup = document.getElementById('mobile-nav-popup');
+      if (!popup || !labelText) return;
+      popup.textContent = labelText;
+      popup.classList.remove('hidden');
+      if (mobileNavPopupTimer) clearTimeout(mobileNavPopupTimer);
+      mobileNavPopupTimer = setTimeout(() => {
+        popup.classList.add('hidden');
+      }, 950);
     }
 
     function formatGoalProgressText(habit, count, target, isDone) {
@@ -1200,6 +1254,14 @@
       return isDone ? 'Done!' : 'Every day';
     }
 
+    function getGoalUnitLabel(habit) {
+      if (!habit) return 'times';
+      if (habit.goalType === 'duration') {
+        return (habit.unit || '').trim() || 'mins';
+      }
+      return (habit.unit || '').trim() || 'times';
+    }
+
     /* Clicking a habit increments count by +1 step for multi-count/duration habits, or toggles 1-step habits */
     function handleHabitPrimaryClick(habitId, dateKey = appState.selectedDate) {
       const h = appState.habits.find(item => item.id === habitId);
@@ -1207,7 +1269,7 @@
 
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
       const target = Math.max(1, Number(h.targetCount) || 1);
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none' };
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
       const currentCount = Number(existing.count) || 0;
       const isSteppedGoal = h.goalType === 'duration' || target > 1;
       const stepSize = h.goalType === 'duration' && target >= 15 ? 5 : 1;
@@ -1217,30 +1279,79 @@
           const nextCount = Math.min(target, currentCount + stepSize);
           const justFinished = nextCount >= target;
           appState.logs[dateKey][habitId] = {
+            ...existing,
             count: nextCount,
             status: justFinished ? 'done' : 'partial'
           };
           playChime('done');
           if (justFinished) {
-            appState.skyGame.starlight += 1;
-            advanceGroupGalaxy(1);
-            showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
+            const earnedStar = awardDailyStarOnce(h, dateKey);
+            showToast(
+              earnedStar
+                ? `Completed "${h.name}"! +1 ✨ Starlight`
+                : `Completed "${h.name}"! (Daily star already earned today)`
+            );
           } else {
             showToast(`${h.name}: ${nextCount}/${target} ${getGoalUnitLabel(h)}`);
           }
         } else {
-          appState.logs[dateKey][habitId] = { count: 0, status: 'none' };
+          appState.logs[dateKey][habitId] = {
+            ...existing,
+            count: 0,
+            status: 'none'
+          };
         }
       } else {
         if (currentCount >= 1 || existing.status === 'done') {
-          appState.logs[dateKey][habitId] = { count: 0, status: 'none' };
+          appState.logs[dateKey][habitId] = {
+            ...existing,
+            count: 0,
+            status: 'none'
+          };
         } else {
-          appState.logs[dateKey][habitId] = { count: 1, status: 'done' };
+          appState.logs[dateKey][habitId] = {
+            ...existing,
+            count: 1,
+            status: 'done'
+          };
           playChime('done');
-          appState.skyGame.starlight += 1;
-          advanceGroupGalaxy(1);
-          showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
+          const earnedStar = awardDailyStarOnce(h, dateKey);
+          showToast(
+            earnedStar
+              ? `Completed "${h.name}"! +1 ✨ Starlight`
+              : `Completed "${h.name}"! (Daily star already earned today)`
+          );
         }
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function adjustHabitCount(habitId, delta, dateKey = appState.selectedDate) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
+      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
+      const target = Math.max(1, Number(h.targetCount) || 1);
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
+      const nextCount = Math.max(0, Math.min(target, (Number(existing.count) || 0) + delta));
+      const wasDone = (Number(existing.count) || 0) >= target;
+      const nowDone = nextCount >= target;
+
+      appState.logs[dateKey][habitId] = {
+        ...existing,
+        count: nextCount,
+        status: nowDone ? 'done' : (nextCount > 0 ? 'partial' : 'none')
+      };
+
+      if (!wasDone && nowDone) {
+        playChime('done');
+        const earnedStar = awardDailyStarOnce(h, dateKey);
+        showToast(
+          earnedStar
+            ? `Completed "${h.name}"! +1 ✨ Starlight`
+            : `Completed "${h.name}"! (Daily star already earned today)`
+        );
       }
 
       saveState();
@@ -1609,8 +1720,8 @@
         if (!a || !b) return;
         const bothLit = isLitFn(a) && isLitFn(b);
         linesHtml += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%"
-          stroke="${bothLit ? '#fde047' : 'rgba(148,163,184,0.45)'}"
-          stroke-width="${bothLit ? '2.5' : '1.5'}" />`;
+          stroke="${bothLit ? '#fde047' : '#cbd5e1'}"
+          stroke-width="${bothLit ? '2.5' : '1.75'}" />`;
       });
 
       const bgDots = Array.from({ length: 28 }).map((_, idx) => {
@@ -1625,18 +1736,15 @@
         return `
           <button type="button" ${onClickName ? `onclick="${onClickName}(${star.id})"` : ''}
             style="left: ${star.x}%; top: ${star.y}%;"
-            class="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col items-center group focus:outline-none">
-            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition-transform group-hover:scale-125 ${
+            class="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center group focus:outline-none">
+            <span class="flex items-center justify-center text-base transition-transform group-hover:scale-125 ${
               isAnchor
-                ? 'bg-sky-300 text-slate-950 ring-4 ring-sky-400/50 scale-110'
+                ? 'text-amber-200 scale-125 drop-shadow-[0_0_16px_#fef08a]'
                 : lit
-                  ? 'bg-amber-300 text-slate-950 shadow-[0_0_16px_#fde047] star-twinkle'
-                  : 'bg-slate-900 text-slate-400 border border-slate-700'
+                  ? 'text-amber-300 drop-shadow-[0_0_14px_#fde047] star-twinkle'
+                  : 'text-slate-500'
             }">
               <i class="fa-solid fa-star"></i>
-            </span>
-            <span class="mt-1 px-1.5 py-0.5 rounded bg-black/70 text-[10px] font-bold ${isAnchor ? 'text-sky-200' : lit ? 'text-amber-200' : 'text-slate-400'}">
-              ${escapeHtml(star.name)}
             </span>
           </button>`;
       }).join('');
@@ -1650,6 +1758,7 @@
     function igniteSoloStar(starId) {
       const litSet = new Set(appState.skyGame.litStars || []);
       const existingLinks = Array.isArray(appState.skyGame.links) ? [...appState.skyGame.links] : [];
+      const prevAnchor = selectedStarToConnect;
 
       if (!litSet.has(starId)) {
         if ((appState.skyGame.starlight || 0) < 1) {
@@ -1660,8 +1769,22 @@
         litSet.add(starId);
         appState.skyGame.litStars = Array.from(litSet);
         playChime('done');
-        selectedStarToConnect = starId;
-        showToast('Star lit! Click another star to connect them.');
+
+        if (prevAnchor !== null && prevAnchor !== starId) {
+          const alreadyLinked = existingLinks.some(
+            pair => (pair[0] === prevAnchor && pair[1] === starId) || (pair[0] === starId && pair[1] === prevAnchor)
+          );
+          if (!alreadyLinked) {
+            existingLinks.push([prevAnchor, starId]);
+            appState.skyGame.links = existingLinks;
+          }
+          selectedStarToConnect = null;
+          showToast('Star lit and connected!');
+        } else {
+          selectedStarToConnect = starId;
+          showToast('Star lit! Click another star to connect them.');
+        }
+
         saveState();
         renderTogetherView();
         renderTodayView();
@@ -1935,9 +2058,12 @@
           if (justFinished) {
             t.running = false;
             playChime('done');
-            appState.skyGame.starlight = (appState.skyGame.starlight || 0) + 1;
-            advanceGroupGalaxy(1);
-            showToast(`Timer complete for "${h.name}"! +1 ✨ Starlight`);
+            const earnedStar = awardDailyStarOnce(h, todayKey);
+            showToast(
+              earnedStar
+                ? `Timer complete for "${h.name}"! +1 ✨ Starlight`
+                : `Timer complete for "${h.name}"! (Daily star already earned today)`
+            );
           }
           saveState();
         }
@@ -2318,7 +2444,12 @@
 
       // Bottom Nav Tabs
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          const label = btn.getAttribute('title') || btn.querySelector('span')?.textContent || tab;
+          showMobileNavPopup(label);
+          switchTab(tab);
+        });
       });
 
       switchTab('today');
