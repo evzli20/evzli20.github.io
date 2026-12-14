@@ -119,16 +119,29 @@ input::placeholder{color:#4f5a68}
   background-image:repeating-linear-gradient(to bottom,transparent 0 47px,var(--line) 47px 48px);
 }
 .day.today{background-color:rgba(79,140,255,.035)}
+.day.dragover{background-color:rgba(79,140,255,.09)}
 .blk{
   position:absolute;border-radius:6px;overflow:hidden;padding:3px 6px;
   background:#1e2732;border-left:3px solid var(--c);font-size:11px;line-height:1.25;
-  cursor:pointer;z-index:1;
+  cursor:grab;z-index:1;
+  touch-action:none;user-select:none;-webkit-user-select:none;
 }
 .blk:hover{background:#26313e;z-index:2}
+.blk:active{cursor:grabbing}
 .blk b{display:block;font-weight:600;color:#dfe7f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .blk i{font-style:normal;color:var(--dim);font-size:10px}
 .blk.pinned{border-left-style:dashed}
 .blk.dim{opacity:.28}
+.blk.dragging{opacity:.3}
+.drag-ghost{
+  position:fixed;pointer-events:none;z-index:999;
+  border-radius:6px;padding:3px 6px;font-size:11px;line-height:1.25;
+  background:#1e2732;color:#dfe7f0;overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.5), 0 0 0 1px rgba(79,140,255,.45);
+  opacity:.94;
+}
+.drag-ghost b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drag-ghost i{font-style:normal;color:var(--dim);font-size:10px}
 
 dialog{
   background:var(--panel);color:var(--txt);border:1px solid var(--line);
@@ -307,7 +320,8 @@ function esc(s){
 var KEY = 'autosched.v3';
 var PALETTE = ['#4f8cff','#3fb950','#d29922','#bc8cff','#f85149','#39c5cf','#ff9bce'];
 var DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-var PXPM = 48 / 60;   // 48 px per hour
+var PXPM = 48 / 60;
+var SNAP_MIN = 5;
 
 /* ---------- safe storage ---------- */
 var store = (function(){
@@ -388,8 +402,9 @@ function saveState(){
 
 var state = loadState();
 var SCHED = new Map();
+var lastDragEnd = 0;
 
-/* ---------- small helpers ---------- */
+/* ---------- helpers ---------- */
 function colorOf(id){
   var i = state.spaces.findIndex(function(s){ return s.id === id; });
   return PALETTE[(i < 0 ? 0 : i) % PALETTE.length];
@@ -406,6 +421,18 @@ function toLocalInput(iso){
   if(isNaN(d.getTime())) return '';
   return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) +
          'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function getWeekDays(){
+  var today = new Date(); today.setHours(0,0,0,0);
+  var ws = new Date(today);
+  ws.setDate(ws.getDate() + state.weekOffset * 7);
+  var arr = [];
+  for(var i=0; i<7; i++){
+    var d = new Date(ws);
+    d.setDate(d.getDate() + i);
+    arr.push(d);
+  }
+  return arr;
 }
 
 /* ---------- scheduling ---------- */
@@ -429,8 +456,7 @@ function freeGaps(busy, lo, hi, buffer){
 function scheduleAll(){
   var S = state.settings;
   var nowMin = Math.floor(Date.now() / 60000);
-  var today = new Date();
-  today.setHours(0,0,0,0);
+  var today = new Date(); today.setHours(0,0,0,0);
 
   var days = [];
   for(var i=0; i<S.horizon; i++){
@@ -442,7 +468,6 @@ function scheduleAll(){
   var busy = [];
   var res = new Map();
 
-  // 1. pinned items claim their time
   state.items.forEach(function(it){
     if(it.done){ res.set(it.id, {blocks:[], remaining:0}); return; }
     if(it.fixedStart){
@@ -453,7 +478,6 @@ function scheduleAll(){
     }
   });
 
-  // 2. flexible items by urgency
   var flex = state.items.filter(function(it){ return !it.done && !it.fixedStart; });
   flex.sort(function(a,b){
     var ad = a.deadline ? new Date(a.deadline).getTime() : Infinity;
@@ -471,7 +495,6 @@ function scheduleAll(){
     for(var di=0; di<days.length && rem>0; di++){
       var day = days[di];
       if(it.days.indexOf(day.getDay()) === -1) continue;
-
       var dayStartMin = Math.floor(day.getTime() / 60000);
       var lo = Math.max(dayStartMin + it.windowStart, nowMin);
       var hi = Math.min(dayStartMin + it.windowEnd, deadlineMin);
@@ -523,21 +546,12 @@ function renderCalendar(){
   var viewEnd = Math.max(S.dayStart + 60, S.dayEnd);
   var totalH = (viewEnd - viewStart) * PXPM;
 
-  var today = new Date();
-  today.setHours(0,0,0,0);
-  var weekStart = new Date(today);
-  weekStart.setDate(weekStart.getDate() + state.weekOffset * 7);
-
-  var days = [];
-  for(var i=0; i<7; i++){
-    var d = new Date(weekStart);
-    d.setDate(d.getDate() + i);
-    days.push(d);
-  }
+  var days = getWeekDays();
+  var today = new Date(); today.setHours(0,0,0,0);
   var todayKey = dayKeyOf(today);
 
   $('#weekLabel').textContent =
-    weekStart.toLocaleDateString(undefined, {month:'short', day:'numeric'}) + ' – ' +
+    days[0].toLocaleDateString(undefined, {month:'short', day:'numeric'}) + ' – ' +
     days[6].toLocaleDateString(undefined, {month:'short', day:'numeric'});
 
   var head = '<div></div>';
@@ -598,6 +612,8 @@ function renderCalendar(){
 
       html += '<div class="blk' + (dim ? ' dim' : '') + (it.fixedStart ? ' pinned' : '') + '"' +
         ' data-id="' + it.id + '"' +
+        ' data-start="' + b.s + '"' +
+        ' title="Drag to move"' +
         ' style="--c:' + colorOf(it.spaceId) + ';top:' + top + 'px;height:' + height + 'px;' +
         'left:calc(' + left + '% + 2px);width:calc(' + w + '% - 4px)">' +
         '<b>' + esc(it.title) + '</b>' +
@@ -673,7 +689,6 @@ function buildForm(){
   }
   $('#days').innerHTML = daysHtml;
 
-  // delegate day-chip clicks
   $('#days').addEventListener('click', function(e){
     var chip = e.target.closest('.dchip');
     if(!chip) return;
@@ -707,7 +722,7 @@ function toast(msg){
   }, 1800);
 }
 
-/* ---------- ADD ITEM (direct click) ---------- */
+/* ---------- ADD ITEM ---------- */
 function addItem(){
   var titleEl = $('#title');
   var title = titleEl.value.trim();
@@ -725,8 +740,7 @@ function addItem(){
   }
   if(!days.length) days = [0,1,2,3,4,5,6];
 
-  var spaceEl = $('#space');
-  var spaceId = spaceEl.value || (state.spaces[0] && state.spaces[0].id) || 'personal';
+  var spaceId = $('#space').value || (state.spaces[0] && state.spaces[0].id) || 'personal';
 
   var item = makeItem({
     title: title,
@@ -742,13 +756,11 @@ function addItem(){
 
   state.items.push(item);
 
-  // reset form fields manually (do NOT use form.reset)
   titleEl.value = '';
   $('#dur').value = '60';
   $('#split').checked = false;
   $('#deadline').value = '';
   $('#prio').value = '2';
-  for(var j=0; j<chips.length; j++) chips[j].classList.add('on');
 
   render();
   toast('Added: ' + item.title);
@@ -758,6 +770,133 @@ function addItem(){
 $('#addBtn').addEventListener('click', addItem);
 $('#title').addEventListener('keydown', function(e){
   if(e.key === 'Enter'){ e.preventDefault(); addItem(); }
+});
+
+/* ---------- DRAG & DROP ---------- */
+var drag = null;
+
+function makeGhost(item, width){
+  var g = document.createElement('div');
+  g.className = 'drag-ghost';
+  var c = colorOf(item.spaceId);
+  g.style.width = width + 'px';
+  g.style.height = (item.duration * PXPM) + 'px';
+  g.style.borderLeft = '3px solid ' + c;
+  g.innerHTML = '<b>' + esc(item.title) + '</b><i>' + item.duration + ' min</i>';
+  document.body.appendChild(g);
+  return g;
+}
+
+function computeTarget(clientX, clientY){
+  var dayEls = drag.dayEls;
+  if(!dayEls.length) return null;
+  var firstRect = dayEls[0].getBoundingClientRect();
+  var colW = firstRect.width || 1;
+  var idx = Math.floor((clientX - firstRect.left) / colW);
+  if(idx < 0) idx = 0;
+  if(idx > 6) idx = 6;
+
+  var dayEl = dayEls[idx];
+  var rect = dayEl.getBoundingClientRect();
+  var S = state.settings;
+  var dayMidnightMin = Math.floor(drag.days[idx].getTime() / 60000);
+  var yMin = (clientY - rect.top) / PXPM;
+
+  var rawStart = dayMidnightMin + S.dayStart + yMin - (drag.grabY / PXPM);
+  var snapped = Math.round(rawStart / SNAP_MIN) * SNAP_MIN;
+
+  var minStart = dayMidnightMin + S.dayStart;
+  var maxStart = dayMidnightMin + S.dayEnd - drag.item.duration;
+  if(maxStart < minStart) maxStart = minStart;
+  if(snapped < minStart) snapped = minStart;
+  if(snapped > maxStart) snapped = maxStart;
+
+  return {dayIndex: idx, startMin: snapped, day: drag.days[idx]};
+}
+
+function onDragMove(e){
+  if(!drag) return;
+  var dx = e.clientX - drag.startX;
+  var dy = e.clientY - drag.startY;
+  if(!drag.moved && Math.sqrt(dx*dx + dy*dy) < 4) return;
+  drag.moved = true;
+
+  if(!drag.ghost){
+    drag.ghost = makeGhost(drag.item, drag.rectWidth);
+    if(drag.originEl) drag.originEl.classList.add('dragging');
+  }
+  drag.ghost.style.left = (e.clientX - drag.grabX) + 'px';
+  drag.ghost.style.top  = (e.clientY - drag.grabY) + 'px';
+
+  var target = computeTarget(e.clientX, e.clientY);
+  drag.target = target;
+
+  drag.dayEls.forEach(function(el, i){
+    el.classList.toggle('dragover', !!target && i === target.dayIndex);
+  });
+}
+
+function endDrag(e){
+  if(!drag) return;
+  document.removeEventListener('pointermove', onDragMove);
+  document.removeEventListener('pointerup', endDrag);
+  document.removeEventListener('pointercancel', endDrag);
+  document.body.style.cursor = '';
+
+  var d = drag;
+  drag = null;
+
+  if(d.ghost) d.ghost.remove();
+  if(d.originEl) d.originEl.classList.remove('dragging');
+  d.dayEls.forEach(function(el){ el.classList.remove('dragover'); });
+
+  if(d.moved && d.target){
+    var item = d.item;
+    item.fixedStart = new Date(d.target.startMin * 60000).toISOString();
+    item.updatedAt = Date.now();
+    var wd = d.target.day.getDay();
+    if(item.days.indexOf(wd) === -1) item.days.push(wd);
+    lastDragEnd = Date.now();
+    render();
+    toast('Moved: ' + item.title + ' → ' +
+      d.target.day.toLocaleDateString(undefined,{weekday:'short'}) + ' ' +
+      fmtTime(d.target.startMin));
+  }
+}
+
+$('#calBody').addEventListener('pointerdown', function(e){
+  if(e.button !== undefined && e.button !== 0) return;
+  var blk = e.target.closest('.blk');
+  if(!blk) return;
+  var id = blk.getAttribute('data-id');
+  var item = state.items.find(function(x){ return x.id === id; });
+  if(!item) return;
+  var startMin = parseInt(blk.getAttribute('data-start'), 10);
+  if(isNaN(startMin)) return;
+
+  var rect = blk.getBoundingClientRect();
+  var dayEls = Array.prototype.slice.call(document.querySelectorAll('#calBody .day'));
+  if(!dayEls.length) return;
+
+  drag = {
+    item: item,
+    originEl: blk,
+    startMin: startMin,
+    grabX: e.clientX - rect.left,
+    grabY: e.clientY - rect.top,
+    rectWidth: rect.width,
+    startX: e.clientX,
+    startY: e.clientY,
+    moved: false,
+    ghost: null,
+    target: null,
+    days: getWeekDays(),
+    dayEls: dayEls
+  };
+
+  document.addEventListener('pointermove', onDragMove);
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
 });
 
 /* ---------- space chips ---------- */
@@ -770,6 +909,7 @@ $('#spaces').addEventListener('click', function(e){
 
 /* ---------- calendar / list clicks ---------- */
 $('#calBody').addEventListener('click', function(e){
+  if(Date.now() - lastDragEnd < 300) return;
   var blk = e.target.closest('.blk');
   if(blk) openItem(blk.getAttribute('data-id'));
 });
