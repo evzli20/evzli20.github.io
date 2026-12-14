@@ -243,6 +243,25 @@
       </div>
     </div>
 
+    <!-- Invite Banner (shown when opened via an invite link) -->
+    <div id="invite-banner" class="hidden mb-3.5 p-3.5 rounded-2xl theme-card border-2 border-sky-400 shadow-md flex items-center justify-between gap-3 animate-pop">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl fun-gradient-bg flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-user-group text-sm"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-sky-500">Habit Circle Invite</p>
+          <p id="invite-banner-text" class="text-xs sm:text-sm font-bold truncate">Someone invited you to their circle!</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="invite-accept" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl theme-accent-bg text-xs font-semibold">Join</button>
+        <button id="invite-decline" type="button" class="p-2 rounded-xl theme-text-muted theme-hover text-xs" aria-label="Dismiss invite">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
     <!-- Quick Focus Widget (Undone Habits) -->
     <section class="mb-3.5 p-3.5 rounded-2xl theme-card border theme-border shadow-xs">
       <div class="flex items-center justify-between">
@@ -710,132 +729,45 @@
       return `${y}-${m}-${d}`;
     }
 
-    let activeTab = 'today';
-    let expandedHabits = {};
-    let activeTagFilter = 'ALL';
-    let activeCueHabitId = null;
-    let toastTimer = null;
-    let mobileNavPopupTimer = null;
-    let notifiedSlots = new Set();
-    let lastKnownTodayKey = formatDateKey();
-    let activeTimers = {};
-    let timerTickInterval = null;
-    let selectedStarToConnect = null;
-    let connectedStarLinks = [];
-
-    const SOLO_STAR_NAME_SETS = [
-      ['Dawn', 'Focus', 'Calm', 'Spark', 'North'],
-      ['Breeze', 'River', 'Glow', 'Pulse', 'Zenith'],
-      ['Ember', 'Haven', 'Drift', 'Bloom', 'Horizon'],
-      ['Echo', 'Lumen', 'Crest', 'Glimmer', 'Apex'],
-      ['Mist', 'Solace', 'Ray', 'Prism', 'Crown']
-    ];
-
-    const SOLO_STARS_POSITIONS = [
-      { id: 0, x: 16, y: 66 },
-      { id: 1, x: 35, y: 28 },
-      { id: 2, x: 54, y: 58 },
-      { id: 3, x: 71, y: 22 },
-      { id: 4, x: 86, y: 52 }
-    ];
-
-    const GROUP_STAR_NAME_SETS = [
-      ['Aurora', 'Vega', 'Lyra', 'Altair', 'Sirius', 'Rigel', 'Mira', 'Cygni', 'Spica', 'Polaris', 'Orion', 'Nova'],
-      ['Astra', 'Deneb', 'Bellatrix', 'Castor', 'Pollux', 'Capella', 'Antares', 'Procyon', 'Canopus', 'Regulus', 'Solis', 'Celeste'],
-      ['Halcyon', 'Zephyr', 'Lyris', 'Aether', 'Cassiopeia', 'Andromeda', 'Perseus', 'Aquila', 'Pegasus', 'Draco', 'Phoenix', 'Elysium']
-    ];
-
-    const GROUP_STARS_POSITIONS = [
-      { id: 0, x: 10, y: 72 },
-      { id: 1, x: 18, y: 32 },
-      { id: 2, x: 27, y: 56 },
-      { id: 3, x: 35, y: 20 },
-      { id: 4, x: 43, y: 74 },
-      { id: 5, x: 50, y: 42 },
-      { id: 6, x: 58, y: 18 },
-      { id: 7, x: 66, y: 64 },
-      { id: 8, x: 74, y: 34 },
-      { id: 9, x: 81, y: 76 },
-      { id: 10, x: 88, y: 26 },
-      { id: 11, x: 93, y: 54 }
-    ];
-
-    function shiftStarCoord(val, cycle, idx, minVal = 10, maxVal = 90) {
-      const wave = Math.sin((cycle + 1) * 2.3 + idx * 1.7) * 9 + Math.cos((cycle + 1) * 1.1 - idx * 2.1) * 5;
-      return Math.max(minVal, Math.min(maxVal, Math.round(val + wave)));
+    function parseDateKey(dateKey) {
+      const [y, m, d] = (dateKey || formatDateKey()).split('-').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1);
     }
 
-    function getSoloStarsLayout() {
-      const cycle = appState?.skyGame?.completedConstellations || 0;
-      const names = SOLO_STAR_NAME_SETS[cycle % SOLO_STAR_NAME_SETS.length];
-      return SOLO_STARS_POSITIONS.map((pos, idx) => ({
-        ...pos,
-        x: shiftStarCoord(pos.x, cycle, idx, 12, 88),
-        y: shiftStarCoord(pos.y, cycle, idx + 3, 18, 78),
-        name: names[idx] || `Star ${idx + 1}`
-      }));
-    }
-
-    function getGroupStarsLayout() {
-      const cycle = appState?.groupGalaxy?.completedGalaxies || 0;
-      const names = GROUP_STAR_NAME_SETS[cycle % GROUP_STAR_NAME_SETS.length];
-      return GROUP_STARS_POSITIONS.map((pos, idx) => ({
-        ...pos,
-        x: shiftStarCoord(pos.x, cycle, idx + 5, 9, 93),
-        y: shiftStarCoord(pos.y, cycle, idx + 9, 16, 80),
-        name: names[idx] || `Star ${idx + 1}`
-      }));
-    }
-
-    function getGroupStarsLayout() {
-      const cycle = appState?.groupGalaxy?.completedGalaxies || 0;
-      const names = GROUP_STAR_NAME_SETS[cycle % GROUP_STAR_NAME_SETS.length];
-      return GROUP_STARS_POSITIONS.map((pos, idx) => ({
-        ...pos,
-        name: names[idx] || `Star ${idx + 1}`
-      }));
+    function addDaysToKey(dateKey, delta) {
+      const dt = parseDateKey(dateKey);
+      dt.setDate(dt.getDate() + delta);
+      return formatDateKey(dt);
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    const SOLO_STARS_LAYOUT = [
-      { id: 0, name: 'Dawn', x: 16, y: 66 },
-      { id: 1, name: 'Focus', x: 35, y: 28 },
-      { id: 2, name: 'Calm', x: 54, y: 58 },
-      { id: 3, name: 'Spark', x: 71, y: 22 },
-      { id: 4, name: 'North', x: 86, y: 52 }
-    ];
+    let activeTab = 'today';
+    let expandedHabits = {};
+    let openNoteHabits = {};
+    let activeTagFilter = 'ALL';
+    let showPausedHabits = false;
+    let activeTimers = {};
+    let selectedSoloStarIndex = null;
+    let selectedGroupStarIndex = null;
+    let toastTimeout = null;
+    let mobilePopupTimeout = null;
+    let pendingInvite = null;
 
-    const GROUP_STARS_LAYOUT = [
-      { id: 0, name: 'Aurora', x: 10, y: 72 },
-      { id: 1, name: 'Vega', x: 18, y: 32 },
-      { id: 2, name: 'Lyra', x: 27, y: 56 },
-      { id: 3, name: 'Altair', x: 35, y: 20 },
-      { id: 4, name: 'Sirius', x: 43, y: 74 },
-      { id: 5, name: 'Rigel', x: 50, y: 42 },
-      { id: 6, name: 'Mira', x: 58, y: 18 },
-      { id: 7, name: 'Cygni', x: 66, y: 64 },
-      { id: 8, name: 'Spica', x: 74, y: 34 },
-      { id: 9, name: 'Polaris', x: 81, y: 76 },
-      { id: 10, name: 'Orion', x: 88, y: 26 },
-      { id: 11, name: 'Nova', x: 93, y: 54 }
-    ];
-
-    function createDefaultState() {
-      const todayKey = formatDateKey();
+    function getDefaultState() {
+      const today = formatDateKey();
       return {
         theme: 'mint',
         soundEnabled: true,
-        notifications: true,
-        selectedDate: todayKey,
-        showPaused: false,
-        customTags: ['Health', 'Focus', 'Study', 'Mindfulness', 'General'],
+        selectedDate: today,
+        lastActiveDate: today,
         profile: {
           signedIn: false,
           name: '',
@@ -844,37 +776,37 @@
         },
         habits: [
           {
-            id: 'h1',
+            id: 'h-stretch',
             name: 'Morning Stretch & Water',
-            tag: 'Health',
+            tag: 'Morning',
             cadence: 'daily',
             weeklyTarget: 7,
             goalType: 'count',
             targetCount: 1,
-            unit: 'session',
-            cue: 'Right after waking up',
-            miniVersion: '2 deep breaths & 1 sip of water',
-            reminderTime: '',
+            unit: 'times',
+            reminderTime: '08:00',
             repeatInterval: 'daily',
+            cue: 'Right after getting out of bed',
+            miniVersion: 'Drink 1 glass of water & reach up',
             paused: false
           },
           {
-            id: 'h2',
+            id: 'h-water',
             name: 'Hydration Glasses',
-            tag: 'Health',
+            tag: 'Wellness',
             cadence: 'daily',
             weeklyTarget: 7,
             goalType: 'count',
             targetCount: 4,
             unit: 'glasses',
+            reminderTime: '11:00',
+            repeatInterval: 'every3h',
             cue: 'Keep bottle on desk',
-            miniVersion: '1 full glass of water',
-            reminderTime: '',
-            repeatInterval: 'every2h',
+            miniVersion: 'Drink 1 full glass of water',
             paused: false
           },
           {
-            id: 'h3',
+            id: 'h-read',
             name: 'Deep Reading',
             tag: 'Focus',
             cadence: 'weekly',
@@ -882,196 +814,142 @@
             goalType: 'duration',
             targetCount: 15,
             unit: 'mins',
-            cue: 'Before evening screen time',
-            miniVersion: 'Read just 1 page',
-            reminderTime: '',
+            reminderTime: '20:30',
             repeatInterval: 'daily',
+            cue: 'Before checking phone at night',
+            miniVersion: 'Read just 2 pages or 3 mins',
             paused: false
           }
         ],
         logs: {},
-        skyGame: {
-          starlight: 2,
-          charms: 1,
-          litStars: [0],
-          links: [],
-          completedConstellations: 0
-        },
-        groupGalaxy: {
-          litCount: 3,
-          completedGalaxies: 0
-        },
+        starlight: 0,
+        charms: 0,
+        soloSkySeed: 0,
+        soloLitStars: [],
+        soloLinks: [],
+        groupSkySeed: 0,
+        groupLitStars: [],
+        groupLinks: [],
         friends: [
-          { id: 'f1', name: 'Maya', habit: 'Evening Walk', doneToday: true, cheers: 2 },
-          { id: 'f2', name: 'Leo', habit: 'Read 15 mins', doneToday: false, cheers: 1 }
+          { id: 'f-1', name: 'Maya', habit: 'Evening Walk 10m', checkedInToday: true },
+          { id: 'f-2', name: 'Leo', habit: 'Read 15 mins', checkedInToday: false }
         ]
       };
     }
 
-    let appState = loadState();
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
+        if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
-        const def = createDefaultState();
+        const def = getDefaultState();
         return {
           ...def,
           ...parsed,
           profile: { ...def.profile, ...(parsed.profile || {}) },
-          skyGame: { ...def.skyGame, ...(parsed.skyGame || {}) },
-          groupGalaxy: { ...def.groupGalaxy, ...(parsed.groupGalaxy || {}) },
-          customTags: Array.isArray(parsed.customTags) ? parsed.customTags : def.customTags,
           habits: Array.isArray(parsed.habits) ? parsed.habits : def.habits,
-          friends: Array.isArray(parsed.friends) ? parsed.friends : def.friends,
-          logs: parsed.logs || {}
+          logs: parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {},
+          soloLitStars: Array.isArray(parsed.soloLitStars) ? parsed.soloLitStars : [],
+          soloLinks: Array.isArray(parsed.soloLinks) ? parsed.soloLinks : [],
+          groupLitStars: Array.isArray(parsed.groupLitStars) ? parsed.groupLitStars : [],
+          groupLinks: Array.isArray(parsed.groupLinks) ? parsed.groupLinks : [],
+          friends: Array.isArray(parsed.friends) ? parsed.friends : def.friends
         };
       } catch (e) {
-        return createDefaultState();
+        return getDefaultState();
       }
     }
+
+    let appState = loadState();
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function syncDayRollover() {
+      const today = formatDateKey();
+      if (appState.lastActiveDate !== today) {
+        appState.lastActiveDate = today;
+        appState.selectedDate = today;
+        appState.friends = appState.friends.map(f => ({ ...f, checkedInToday: false }));
+        saveState();
+      }
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      const txt = document.getElementById('toast-text');
-      if (!el || !txt) return;
-      txt.textContent = msg;
+      const textEl = document.getElementById('toast-text');
+      if (!el || !textEl) return;
+      textEl.textContent = msg;
       el.classList.remove('hidden');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
-    }
-
-    function normalizeTagValue(rawTag) {
-      const cleaned = String(rawTag || '').trim().replace(/\s+/g, ' ');
-      return cleaned || 'General';
-    }
-
-    function ensureCustomTagRegistered(rawTag) {
-      const cleaned = normalizeTagValue(rawTag);
-      if (!Array.isArray(appState.customTags)) {
-        appState.customTags = ['Health', 'Focus', 'Study', 'Mindfulness', 'General'];
-      }
-      const existing = appState.customTags.find(t => String(t).toLowerCase() === cleaned.toLowerCase());
-      if (!existing) {
-        appState.customTags.push(cleaned);
-        return cleaned;
-      }
-      return existing;
-    }
-
-    function syncTagDropdowns(selectedVal = '') {
-      const tagSet = new Set(['Health', 'Focus', 'Study', 'Mindfulness', 'General']);
-      (appState.customTags || []).forEach(t => { if (t) tagSet.add(String(t).trim()); });
-      (appState.habits || []).forEach(h => { if (h && h.tag) tagSet.add(String(h.tag).trim()); });
-      const sorted = Array.from(tagSet).sort((a, b) => a.localeCompare(b));
-
-      const selectEl = document.getElementById('habit-tag-select');
-      if (selectEl) {
-        const current = selectedVal || document.getElementById('habit-tag')?.value.trim() || '';
-        selectEl.innerHTML = `<option value="">Pick...</option>` + sorted.map(t => {
-          const match = current && t.toLowerCase() === current.toLowerCase();
-          return `<option value="${escapeHtml(t)}" ${match ? 'selected' : ''}>${escapeHtml(t)}</option>`;
-        }).join('');
-      }
-    }
-
-    function applyTheme(themeName) {
-      appState.theme = themeName || 'mint';
-      document.documentElement.setAttribute('data-theme', appState.theme);
-      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
-        const active = btn.getAttribute('data-theme-btn') === appState.theme;
-        btn.style.outline = active ? '3px solid var(--accent)' : 'none';
-      });
-      saveState();
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
     }
 
     function playChime(type = 'done') {
-      if (!appState || appState.soundEnabled === false) return;
+      if (!appState.soundEnabled) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
         const now = ctx.currentTime;
-        const freqs = type === 'alert' ? [587.33, 783.99, 1046.5] : [523.25, 659.25];
-        freqs.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, now + idx * 0.11);
-          gain.gain.setValueAtTime(0.08, now + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + idx * 0.11);
-          osc.stop(now + idx * 0.11 + 0.36);
-        });
-      } catch (e) {}
-    }
-
-    function sendHabitAlertNotification(habit, message) {
-      activeCueHabitId = habit ? habit.id : null;
-      const banner = document.getElementById('cue-banner');
-      const bannerText = document.getElementById('cue-banner-text');
-      if (banner && bannerText) {
-        bannerText.textContent = message;
-        banner.classList.remove('hidden');
-      }
-
-      playChime('alert');
-      showToast(message);
-
-      if ('Notification' in window) {
-        if (Notification.permission === 'granted') {
-          try {
-            const notif = new Notification('GentleStride Habit Alert', {
-              body: message,
-              tag: habit ? `habit-alert-${habit.id}` : 'gentlestride-alert'
-            });
-            notif.onclick = () => {
-              window.focus();
-              notif.close();
-            };
-          } catch (e) {}
-        } else if (Notification.permission === 'default') {
-          Notification.requestPermission().then(perm => {
-            if (perm === 'granted') {
-              try {
-                new Notification('GentleStride Habit Alert', { body: message });
-              } catch (e) {}
-            }
-          }).catch(() => {});
+        if (type === 'star') {
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+        } else {
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
         }
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.29);
+      } catch (e) {
+        // Ignore audio restrictions
       }
     }
 
-    function getLog(habitId, dateKey) {
-      if (!appState.logs[dateKey]) return null;
-      return appState.logs[dateKey][habitId] || null;
+    function applyTheme(themeName) {
+      const valid = ['mint', 'sand', 'midnight', 'forest-dark'];
+      const chosen = valid.includes(themeName) ? themeName : 'mint';
+      appState.theme = chosen;
+      document.documentElement.setAttribute('data-theme', chosen);
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-theme-btn') === chosen;
+        btn.style.borderColor = isCurrent ? 'var(--accent)' : '';
+        btn.style.boxShadow = isCurrent ? '0 0 0 2px var(--accent)' : '';
+      });
+      saveState();
     }
 
-    function hasClaimedDailyStar(habitId, dateKey) {
-      const log = getLog(habitId, dateKey);
-      return !!(log && log.starClaimed);
+    function getGoalUnitLabel(habit) {
+      if (!habit) return 'times';
+      if (habit.goalType === 'duration') return 'mins';
+      const u = (habit.unit || '').trim();
+      return u || 'times';
     }
 
-    function awardDailyStarOnce(habit, dateKey) {
-      if (!habit || !appState.logs[dateKey]) return false;
-      const current = appState.logs[dateKey][habit.id] || { count: 0, status: 'none', starClaimed: false };
-      if (current.starClaimed) {
-        return false;
+    function formatGoalProgressText(habit, count, target, isDone) {
+      const unit = getGoalUnitLabel(habit);
+      if (isDone) {
+        return `${target}/${target} ${unit}`;
       }
-      current.starClaimed = true;
-      appState.logs[dateKey][habit.id] = current;
-      appState.skyGame.starlight = (appState.skyGame.starlight || 0) + 1;
-      advanceGroupGalaxy(1);
-      return true;
+      return `${count}/${target} ${unit}`;
+    }
+
+    function getLog(habitId, dateKey = appState.selectedDate) {
+      return (appState.logs[dateKey] && appState.logs[dateKey][habitId]) || null;
     }
 
     function isHabitCompletedOnDate(habit, dateKey) {
@@ -1081,47 +959,78 @@
       return log.status === 'done' || log.status === 'mini' || (Number(log.count) || 0) >= target;
     }
 
-    function getWeekDateKeys(referenceDateKey = appState.selectedDate) {
-      const base = new Date((referenceDateKey || formatDateKey()) + 'T00:00:00');
-      const dayOfWeek = base.getDay(); // 0 (Sun) .. 6 (Sat)
-      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-      const monday = new Date(base);
-      monday.setDate(base.getDate() + mondayOffset);
-
-      const keys = [];
+    function getWeeklyCompletionsCount(habit, refDateKey) {
+      const dt = parseDateKey(refDateKey);
+      const dayOfWeek = dt.getDay(); // 0 Sun .. 6 Sat
+      const mondayOffset = (dayOfWeek + 6) % 7;
+      const monday = new Date(dt);
+      monday.setDate(dt.getDate() - mondayOffset);
+      let count = 0;
       for (let i = 0; i < 7; i++) {
-        const d = new Date(monday);
-        d.setDate(monday.getDate() + i);
-        keys.push(formatDateKey(d));
+        const cur = new Date(monday);
+        cur.setDate(monday.getDate() + i);
+        const key = formatDateKey(cur);
+        if (isHabitCompletedOnDate(habit, key)) count++;
       }
-      return keys;
+      return count;
     }
 
-    function getWeeklyCompletionsCount(habit, referenceDateKey = appState.selectedDate) {
-      const weekKeys = getWeekDateKeys(referenceDateKey);
-      return weekKeys.filter(k => isHabitCompletedOnDate(habit, k)).length;
-    }
-
-    function isWeeklyHabitMet(habit, referenceDateKey = appState.selectedDate) {
-      if (habit.cadence !== 'weekly') return false;
-      const weeklyGoal = Math.max(1, Math.min(7, Number(habit.weeklyTarget) || 3));
-      return getWeeklyCompletionsCount(habit, referenceDateKey) >= weeklyGoal;
-    }
-
-    function isHabitDueOnDate(habit, dateKey = appState.selectedDate) {
-      if (!habit || habit.paused) return false;
-      if (habit.cadence === 'weekly') {
-        if (isHabitCompletedOnDate(habit, dateKey)) return true;
-        return !isWeeklyHabitMet(habit, dateKey);
+    /* Advance group galaxy by filling the lowest available unlit star index.
+       This avoids duplicate indices when stars are tapped out-of-order. */
+    function advanceGroupGalaxy(steps = 1) {
+      for (let s = 0; s < steps; s++) {
+        if (appState.groupLitStars.length >= 12) break;
+        let nextIdx = -1;
+        for (let i = 0; i < 12; i++) {
+          if (!appState.groupLitStars.includes(i)) { nextIdx = i; break; }
+        }
+        if (nextIdx === -1) break;
+        appState.groupLitStars.push(nextIdx);
+        if (appState.groupLitStars.length > 1) {
+          const prev = appState.groupLitStars[appState.groupLitStars.length - 2];
+          appState.groupLinks.push([prev, nextIdx]);
+        }
       }
+    }
+
+    /* Remove the most recently added group star (used when a friend un-checks in). */
+    function retractGroupStar() {
+      if (appState.groupLitStars.length === 0) return false;
+      const removedIdx = appState.groupLitStars[appState.groupLitStars.length - 1];
+      appState.groupLitStars.pop();
+      appState.groupLinks = appState.groupLinks.filter(([a, b]) => a !== removedIdx && b !== removedIdx);
       return true;
+    }
+
+    /* Each habit can only award 1 Starlight / 1 Group star per day */
+    function awardDailyStarOnce(habit, dateKey) {
+      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
+      const existing = appState.logs[dateKey][habit.id] || { count: 0, status: 'none', starClaimed: false, note: '' };
+      if (existing.starClaimed) return false;
+      appState.logs[dateKey][habit.id] = {
+        ...existing,
+        starClaimed: true
+      };
+      appState.starlight = (Number(appState.starlight) || 0) + 1;
+      advanceGroupGalaxy(1);
+      return true;
+    }
+
+    function getMiniThresholdForHabit(habit) {
+      if (!habit) return 1;
+      const target = Math.max(1, Number(habit.targetCount) || 1);
+      if (target <= 1) return 1;
+      if (habit.goalType === 'duration') {
+        return Math.max(1, Math.min(target - 1, Math.min(5, Math.ceil(target * 0.25))));
+      }
+      return 1;
     }
 
     function toggleMiniHabit(habitId, dateKey = appState.selectedDate) {
       const h = appState.habits.find(item => item.id === habitId);
       if (!h) return;
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false, note: '' };
 
       if (existing.status === 'mini') {
         appState.logs[dateKey][habitId] = {
@@ -1133,7 +1042,7 @@
       } else {
         appState.logs[dateKey][habitId] = {
           ...existing,
-          count: 1,
+          count: Math.max(1, Number(existing.count) || 0),
           status: 'mini'
         };
         playChime('done');
@@ -1149,139 +1058,57 @@
       renderAll();
     }
 
-    function checkScheduledReminders() {
-      if (!appState || !Array.isArray(appState.habits) || appState.notifications === false) return;
-
-      const now = new Date();
-      const todayKey = formatDateKey(now);
-      const hour = now.getHours();
-      const minute = now.getMinutes();
-      const hhmm = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
-
-      for (const h of appState.habits) {
-        if (h.paused || isHabitCompletedOnDate(h, todayKey)) continue;
-
-        if (h.reminderTime && h.reminderTime === hhmm) {
-          const timeSlotKey = `${todayKey}-${h.id}-time-${hhmm}`;
-          if (!notifiedSlots.has(timeSlotKey)) {
-            notifiedSlots.add(timeSlotKey);
-            const cuePart = h.cue ? ` — ${h.cue}` : '';
-            sendHabitAlertNotification(h, `⏰ Time for "${h.name}" (${hhmm})${cuePart}!`);
-            return;
-          }
-        }
-
-        const isIntervalDue =
-          (h.repeatInterval === 'hourly') ||
-          (h.repeatInterval === 'every2h' && hour % 2 === 0) ||
-          (h.repeatInterval === 'every3h' && hour % 3 === 0);
-
-        if (isIntervalDue && minute === 0) {
-          const intervalSlotKey = `${todayKey}-${h.id}-interval-${hour}`;
-          if (!notifiedSlots.has(intervalSlotKey)) {
-            notifiedSlots.add(intervalSlotKey);
-            const cuePart = h.cue ? ` (${h.cue})` : '';
-            sendHabitAlertNotification(h, `⏰ Interval Alert: "${h.name}"${cuePart}`);
-            return;
-          }
-        }
-      }
+    function toggleHabitNoteEditor(habitId) {
+      expandedHabits[habitId] = true;
+      openNoteHabits[habitId] = !openNoteHabits[habitId];
+      renderTodayView();
     }
 
-    function syncDayRollover() {
-      const currentTodayKey = formatDateKey();
-      if (currentTodayKey !== lastKnownTodayKey) {
-        const previousTodayKey = lastKnownTodayKey;
-        lastKnownTodayKey = currentTodayKey;
-        if (appState.selectedDate === previousTodayKey) {
-          appState.selectedDate = currentTodayKey;
-        }
-        appState.friends = (appState.friends || []).map(f => ({ ...f, doneToday: false }));
-        notifiedSlots.clear();
-        saveState();
-        renderAll();
-        showToast(`New day started (${currentTodayKey})!`);
-      }
+    function saveHabitNote(habitId, dateKey = appState.selectedDate) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
+      const inputEl = document.getElementById(`habit-note-input-${habitId}`);
+      const noteText = inputEl ? inputEl.value.trim() : '';
+      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false, note: '' };
+      appState.logs[dateKey][habitId] = {
+        ...existing,
+        note: noteText
+      };
+      openNoteHabits[habitId] = false;
+      saveState();
+      renderTodayView();
+      showToast(noteText ? `Note saved for "${h.name}".` : `Note cleared for "${h.name}".`);
     }
 
-    function advanceGroupGalaxy(amount = 1) {
-      if (!appState.groupGalaxy) {
-        appState.groupGalaxy = { litCount: 0, completedGalaxies: 0 };
-      }
-      const nextLit = Math.min(12, (appState.groupGalaxy.litCount || 0) + amount);
-      appState.groupGalaxy.litCount = nextLit;
-      if (nextLit >= 12) {
-        showToast('🌟 All 12 stars in the Group Galaxy are lit! Claim your reward in Play & Club.');
-      }
+    function toggleHabitExpand(habitId) {
+      expandedHabits[habitId] = !expandedHabits[habitId];
+      renderTodayView();
     }
 
-    function switchTab(tabName) {
-      activeTab = tabName || 'today';
-      const tabs = ['today', 'manage', 'together', 'history', 'checkin', 'settings'];
-      tabs.forEach(t => {
-        const viewEl = document.getElementById(`view-${t}`);
-        if (viewEl) viewEl.classList.toggle('hidden', t !== activeTab);
-      });
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-tab') === activeTab;
-        btn.classList.toggle('fun-gradient-bg', isCurrent);
-        btn.classList.toggle('theme-text-muted', !isCurrent);
-      });
-
-      renderAll();
-    }
-
-    function showMobileNavPopup(labelText) {
-      const popup = document.getElementById('mobile-nav-popup');
-      if (!popup || !labelText) return;
-      popup.textContent = labelText;
-      popup.classList.remove('hidden');
-      if (mobileNavPopupTimer) clearTimeout(mobileNavPopupTimer);
-      mobileNavPopupTimer = setTimeout(() => {
-        popup.classList.add('hidden');
-      }, 950);
-    }
-
-    function formatGoalProgressText(habit, count, target, isDone) {
-      const unitLabel = getGoalUnitLabel(habit);
-      if (habit.goalType === 'duration') {
-        return isDone ? `${target}/${target} ${unitLabel}` : `${count}/${target} ${unitLabel}`;
-      }
-      if (target > 1) {
-        return `${count}/${target} ${unitLabel}`;
-      }
-      return isDone ? 'Done!' : 'Every day';
-    }
-
-    function getGoalUnitLabel(habit) {
-      if (!habit) return 'times';
-      if (habit.goalType === 'duration') {
-        return (habit.unit || '').trim() || 'mins';
-      }
-      return (habit.unit || '').trim() || 'times';
-    }
-
-    /* Clicking a habit increments count by +1 step for multi-count/duration habits, or toggles 1-step habits */
     function handleHabitPrimaryClick(habitId, dateKey = appState.selectedDate) {
       const h = appState.habits.find(item => item.id === habitId);
       if (!h) return;
 
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
       const target = Math.max(1, Number(h.targetCount) || 1);
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false, note: '' };
       const currentCount = Number(existing.count) || 0;
       const isSteppedGoal = h.goalType === 'duration' || target > 1;
       const stepSize = h.goalType === 'duration' && target >= 15 ? 5 : 1;
+      const miniThreshold = getMiniThresholdForHabit(h);
 
       if (isSteppedGoal) {
         if (currentCount < target) {
           const nextCount = Math.min(target, currentCount + stepSize);
           const justFinished = nextCount >= target;
+          const autoMini = !justFinished && nextCount >= miniThreshold;
+          const wasMiniOrDone = existing.status === 'mini' || existing.status === 'done';
+
           appState.logs[dateKey][habitId] = {
             ...existing,
             count: nextCount,
-            status: justFinished ? 'done' : 'partial'
+            status: justFinished ? 'done' : (autoMini ? 'mini' : 'partial')
           };
           playChime('done');
           if (justFinished) {
@@ -1290,6 +1117,13 @@
               earnedStar
                 ? `Completed "${h.name}"! +1 ✨ Starlight`
                 : `Completed "${h.name}"! (Daily star already earned today)`
+            );
+          } else if (autoMini && !wasMiniOrDone) {
+            const earnedStar = awardDailyStarOnce(h, dateKey);
+            showToast(
+              earnedStar
+                ? `🪶 Mini goal reached (${nextCount}/${target} ${getGoalUnitLabel(h)})! +1 ✨ Starlight`
+                : `🪶 Mini goal reached (${nextCount}/${target} ${getGoalUnitLabel(h)})!`
             );
           } else {
             showToast(`${h.name}: ${nextCount}/${target} ${getGoalUnitLabel(h)}`);
@@ -1302,7 +1136,7 @@
           };
         }
       } else {
-        if (currentCount >= 1 || existing.status === 'done') {
+        if (currentCount >= 1 || existing.status === 'done' || existing.status === 'mini') {
           appState.logs[dateKey][habitId] = {
             ...existing,
             count: 0,
@@ -1333,15 +1167,18 @@
       if (!h) return;
       if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
       const target = Math.max(1, Number(h.targetCount) || 1);
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false };
+      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none', starClaimed: false, note: '' };
       const nextCount = Math.max(0, Math.min(target, (Number(existing.count) || 0) + delta));
-      const wasDone = (Number(existing.count) || 0) >= target;
+      const wasDone = (Number(existing.count) || 0) >= target || existing.status === 'done';
+      const wasMini = existing.status === 'mini';
       const nowDone = nextCount >= target;
+      const miniThreshold = getMiniThresholdForHabit(h);
+      const nowMini = !nowDone && target > 1 && nextCount >= miniThreshold;
 
       appState.logs[dateKey][habitId] = {
         ...existing,
         count: nextCount,
-        status: nowDone ? 'done' : (nextCount > 0 ? 'partial' : 'none')
+        status: nowDone ? 'done' : (nowMini ? 'mini' : (nextCount > 0 ? 'partial' : 'none'))
       };
 
       if (!wasDone && nowDone) {
@@ -1352,154 +1189,176 @@
             ? `Completed "${h.name}"! +1 ✨ Starlight`
             : `Completed "${h.name}"! (Daily star already earned today)`
         );
-      }
-
-      saveState();
-      renderAll();
-    }
-
-    function adjustHabitCount(habitId, delta, dateKey = appState.selectedDate) {
-      const h = appState.habits.find(item => item.id === habitId);
-      if (!h) return;
-      if (!appState.logs[dateKey]) appState.logs[dateKey] = {};
-      const target = Math.max(1, Number(h.targetCount) || 1);
-      const existing = appState.logs[dateKey][habitId] || { count: 0, status: 'none' };
-      const nextCount = Math.max(0, Math.min(target, (Number(existing.count) || 0) + delta));
-      const wasDone = (Number(existing.count) || 0) >= target;
-      const nowDone = nextCount >= target;
-
-      appState.logs[dateKey][habitId] = {
-        count: nextCount,
-        status: nowDone ? 'done' : (nextCount > 0 ? 'partial' : 'none')
-      };
-
-      if (!wasDone && nowDone) {
+      } else if (!wasMini && !wasDone && nowMini) {
         playChime('done');
-        appState.skyGame.starlight += 1;
-        advanceGroupGalaxy(1);
-        showToast(`Completed "${h.name}"! +1 ✨ Starlight`);
+        const earnedStar = awardDailyStarOnce(h, dateKey);
+        showToast(
+          earnedStar
+            ? `🪶 Mini goal reached (${nextCount}/${target})! +1 ✨ Starlight`
+            : `🪶 Mini goal reached (${nextCount}/${target})!`
+        );
       }
 
       saveState();
       renderAll();
     }
 
-    function calculateStreak() {
+    /* Live Duration Timer */
+    function toggleHabitTimer(habitId) {
+      const cur = activeTimers[habitId] || { running: false, elapsedSec: 0 };
+      cur.running = !cur.running;
+      activeTimers[habitId] = cur;
+      renderTodayView();
+    }
+
+    function resetHabitTimer(habitId) {
+      activeTimers[habitId] = { running: false, elapsedSec: 0 };
+      renderTodayView();
+    }
+
+    setInterval(() => {
+      let anyRunning = false;
+      Object.keys(activeTimers).forEach(habitId => {
+        const timer = activeTimers[habitId];
+        if (!timer || !timer.running) return;
+        anyRunning = true;
+        timer.elapsedSec = (timer.elapsedSec || 0) + 1;
+
+        if (timer.elapsedSec % 60 === 0) {
+          const h = appState.habits.find(item => item.id === habitId);
+          if (h && h.goalType === 'duration') {
+            adjustHabitCount(habitId, 1, appState.selectedDate);
+          }
+        }
+      });
+      if (anyRunning && activeTab === 'today') {
+        renderTodayView();
+      }
+    }, 1000);
+
+    function setTagFilter(tag) {
+      activeTagFilter = tag;
+      renderTodayView();
+    }
+
+    function computeStreak() {
       let streak = 0;
-      const cursor = new Date();
-      for (let i = 0; i < 60; i++) {
-        const key = formatDateKey(cursor);
-        const activeHabits = appState.habits.filter(h => !h.paused);
-        if (activeHabits.length === 0) break;
-        const anyDone = activeHabits.some(h => isHabitCompletedOnDate(h, key));
+      let cursor = formatDateKey();
+      const activeHabits = appState.habits.filter(h => !h.paused);
+      if (activeHabits.length === 0) return 0;
+
+      for (let i = 0; i < 365; i++) {
+        const anyDone = activeHabits.some(h => isHabitCompletedOnDate(h, cursor));
         if (anyDone) {
           streak++;
-        } else if (i > 0) {
+          cursor = addDaysToKey(cursor, -1);
+        } else if (i === 0) {
+          cursor = addDaysToKey(cursor, -1);
+        } else {
           break;
         }
-        cursor.setDate(cursor.getDate() - 1);
       }
       return streak;
     }
 
-    function renderProfileUI() {
-      const p = appState.profile || { signedIn: false, name: '', email: '', avatar: '' };
-      const labelEl = document.getElementById('header-user-label');
-      const avatarEl = document.getElementById('header-user-avatar');
-      const badgeEl = document.getElementById('settings-auth-badge');
-      const authBtn = document.getElementById('btn-auth-toggle');
-
-      const displayName = (p.name || '').trim();
-      const hasAccount = !!p.signedIn && displayName.length > 0;
-
-      if (labelEl) labelEl.textContent = hasAccount ? displayName : 'No Account';
-      if (avatarEl) avatarEl.textContent = hasAccount ? ((p.avatar || '').trim() || displayName[0].toUpperCase()) : '?';
-      if (badgeEl) badgeEl.textContent = hasAccount ? `Signed in as ${displayName}` : 'No Account';
-      if (authBtn) {
-        authBtn.textContent = hasAccount ? 'Log Out & Clear' : 'Clear Info';
-        authBtn.className = 'btn-bouncy px-4 py-2 rounded-xl bg-rose-500/15 text-rose-600 border border-rose-500/30 text-xs font-bold';
+    function computeWeeklyRate() {
+      const activeHabits = appState.habits.filter(h => !h.paused);
+      if (activeHabits.length === 0) return 0;
+      let doneSlots = 0;
+      const totalSlots = activeHabits.length * 7;
+      const today = formatDateKey();
+      for (let i = 0; i < 7; i++) {
+        const key = addDaysToKey(today, -i);
+        activeHabits.forEach(h => {
+          if (isHabitCompletedOnDate(h, key)) doneSlots++;
+        });
       }
-
-      const nameIn = document.getElementById('profile-name-input');
-      const emailIn = document.getElementById('profile-email-input');
-      const avatarIn = document.getElementById('profile-avatar-input');
-      if (nameIn && document.activeElement !== nameIn) nameIn.value = hasAccount ? (p.name || '') : '';
-      if (emailIn && document.activeElement !== emailIn) emailIn.value = hasAccount ? (p.email || '') : '';
-      if (avatarIn && document.activeElement !== avatarIn) avatarIn.value = hasAccount ? (p.avatar || '') : '';
-    }
-
-    function renderQuickWidget() {
-      const container = document.getElementById('widget-body');
-      if (!container) return;
-      const dateKey = appState.selectedDate;
-      const undone = appState.habits.filter(h => isHabitDueOnDate(h, dateKey) && !isHabitCompletedOnDate(h, dateKey)).slice(0, 3);
-
-      if (undone.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full p-3 rounded-2xl theme-subtle text-xs font-semibold flex items-center justify-between">
-            <span>✨ All due habits for this day are complete!</span>
-            <span class="theme-accent-text font-bold">Nice flow</span>
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = undone.map(h => {
-        const target = Math.max(1, Number(h.targetCount) || 1);
-        const log = getLog(h.id, dateKey) || { count: 0, status: 'none' };
-        const count = Number(log.count) || 0;
-        const badgeText = h.cadence === 'weekly'
-          ? `${getWeeklyCompletionsCount(h, dateKey)}/${Math.max(1, Math.min(7, Number(h.weeklyTarget) || 3))}/wk`
-          : formatGoalProgressText(h, count, target, false);
-
-        return `
-          <button type="button" onclick="handleHabitPrimaryClick('${h.id}')"
-            class="btn-bouncy p-3 rounded-2xl theme-subtle theme-hover border theme-border text-left flex items-center justify-between gap-2">
-            <span class="text-xs font-bold truncate">${escapeHtml(h.name)}</span>
-            <span class="px-2 py-0.5 rounded-lg theme-card text-[10px] font-extrabold shrink-0">${escapeHtml(badgeText)}</span>
-          </button>`;
-      }).join('');
+      return Math.round((doneSlots / totalSlots) * 100);
     }
 
     function renderTodayView() {
-      const dateKey = appState.selectedDate;
+      const dateKey = appState.selectedDate || formatDateKey();
       const todayKey = formatDateKey();
-      const dateObj = new Date(dateKey + 'T00:00:00');
+      const dt = parseDateKey(dateKey);
+
       const labelEl = document.getElementById('selected-date-label');
       const subEl = document.getElementById('selected-date-sub');
       const resetBtn = document.getElementById('btn-today-reset');
-
       if (labelEl) {
-        labelEl.textContent = dateKey === todayKey ? 'Today' : (dateObj.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }));
+        if (dateKey === todayKey) labelEl.textContent = 'Today';
+        else if (dateKey === addDaysToKey(todayKey, -1)) labelEl.textContent = 'Yesterday';
+        else if (dateKey === addDaysToKey(todayKey, 1)) labelEl.textContent = 'Tomorrow';
+        else labelEl.textContent = dt.toLocaleDateString(undefined, { weekday: 'short' });
       }
       if (subEl) {
-        subEl.textContent = dateObj.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        subEl.textContent = dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
       }
       if (resetBtn) {
         resetBtn.classList.toggle('hidden', dateKey === todayKey);
       }
 
-      const listEl = document.getElementById('habits-list');
+      const streakEl = document.getElementById('metric-streak-days');
+      if (streakEl) streakEl.textContent = `${computeStreak()}d Streak`;
+
+      const starPillEl = document.getElementById('metric-starlight-pill');
+      if (starPillEl) starPillEl.textContent = `Sky (${appState.starlight || 0} ✨)`;
+
+      const dueHabits = appState.habits.filter(h => !h.paused);
+      const doneCount = dueHabits.filter(h => isHabitCompletedOnDate(h, dateKey)).length;
+      const pct = dueHabits.length ? Math.round((doneCount / dueHabits.length) * 100) : 0;
+
+      const progText = document.getElementById('daily-progress-text');
+      const progBar = document.getElementById('daily-progress-bar');
+      const encEl = document.getElementById('daily-encouragement');
+      const rateEl = document.getElementById('metric-weekly-rate');
+
+      if (progText) progText.textContent = `${doneCount} of ${dueHabits.length} due habits done (${pct}%)`;
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (rateEl) rateEl.textContent = `${computeWeeklyRate()}%`;
+      if (encEl) {
+        encEl.textContent = pct === 100 && dueHabits.length > 0
+          ? 'Every due habit complete — wonderful rhythm!'
+          : pct > 0
+            ? 'Gentle progress counts — keep flowing!'
+            : 'Ready when you are';
+      }
+
+      const tags = ['ALL', ...Array.from(new Set(appState.habits.map(h => h.tag).filter(Boolean)))];
+      const tagBar = document.getElementById('tag-filter-bar');
+      if (tagBar) {
+        tagBar.innerHTML = tags.map(t => {
+          const isActive = activeTagFilter === t;
+          return `<button type="button" onclick="setTagFilter('${escapeHtml(t)}')"
+            class="px-2.5 py-1 rounded-xl text-[11px] font-bold shrink-0 ${isActive ? 'fun-gradient-bg' : 'theme-subtle theme-text-muted'}">
+            ${escapeHtml(t)}
+          </button>`;
+        }).join('');
+      }
+
       const visibleHabits = appState.habits.filter(h => {
-        if (!appState.showPaused && h.paused) return false;
-        if (activeTagFilter !== 'ALL' && (h.tag || 'General') !== activeTagFilter) return false;
+        if (!showPausedHabits && h.paused) return false;
+        if (activeTagFilter !== 'ALL' && h.tag !== activeTagFilter) return false;
         return true;
       });
 
+      const listEl = document.getElementById('habits-list');
       if (listEl) {
         if (visibleHabits.length === 0) {
           listEl.innerHTML = `
             <div class="p-6 rounded-2xl theme-card border theme-border text-center space-y-2">
-              <p class="text-sm font-bold">No habits visible here yet</p>
-              <p class="text-xs theme-text-muted">Tap "+ New" in the top right to create a gentle habit.</p>
+              <p class="text-sm font-bold">No habits shown for this filter</p>
+              <p class="text-xs theme-text-muted">Tap + New at the top to add a gentle habit.</p>
             </div>`;
         } else {
           listEl.innerHTML = visibleHabits.map(h => {
-            const log = getLog(h.id, dateKey) || { count: 0, status: 'none' };
+            const log = getLog(h.id, dateKey) || { count: 0, status: 'none', note: '' };
             const target = Math.max(1, Number(h.targetCount) || 1);
             const count = Number(log.count) || 0;
             const isMini = log.status === 'mini';
             const isDone = !isMini && (log.status === 'done' || count >= target);
             const isExpanded = !!expandedHabits[h.id];
+            const isNoteOpen = !!openNoteHabits[h.id];
+            const savedNote = (log.note || '').trim();
             const isWeekly = h.cadence === 'weekly';
             const weeklyGoal = Math.max(1, Math.min(7, Number(h.weeklyTarget) || 3));
             const weeklyDone = getWeeklyCompletionsCount(h, dateKey);
@@ -1515,7 +1374,7 @@
                 : 'theme-card border theme-border theme-hover';
 
             const statusBadge = isMini
-              ? '🪶 Mini Win'
+              ? (target > 1 ? `🪶 Mini (${count}/${target})` : '🪶 Mini Win')
               : isDone
                 ? (h.goalType === 'duration' || target > 1 ? formatGoalProgressText(h, count, target, true) : 'Done!')
                 : isWeekly
@@ -1540,10 +1399,17 @@
                         <i class="fa-solid ${iconName}"></i>
                       </span>
                       <span class="text-xs sm:text-sm font-bold truncate">${escapeHtml(h.name)}</span>
+                      ${savedNote ? `<i class="fa-regular fa-note-sticky text-[11px] opacity-80 shrink-0" title="${escapeHtml(savedNote)}"></i>` : ''}
                     </div>
                     <span class="px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-bold shrink-0 ${isDone ? 'bg-black/15' : isMini ? 'bg-amber-500/20' : 'theme-subtle theme-text-muted'}">
                       ${statusBadge}
                     </span>
+                  </button>
+
+                  <button type="button" onclick="toggleHabitNoteEditor('${h.id}')" title="Add or view note"
+                    class="btn-bouncy px-2.5 py-2 rounded-2xl theme-card border theme-border theme-hover text-[11px] sm:text-xs font-bold shrink-0 flex items-center gap-1 ${savedNote ? 'theme-accent-text' : ''}">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <span class="hidden sm:inline">Note</span>
                   </button>
 
                   <button type="button" onclick="toggleHabitExpand('${h.id}')"
@@ -1553,89 +1419,122 @@
                 </div>
 
                 ${isExpanded ? `
-                  <div class="p-3.5 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3 text-xs animate-pop">
-                    <div class="space-y-1">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-md theme-accent-soft font-bold">${escapeHtml(h.tag || 'General')}</span>
-                        ${isWeekly ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-bold">📅 ${weeklyDone}/${weeklyGoal} this week</span>` : ''}
-                        ${h.reminderTime ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">⏰ Alert ${escapeHtml(h.reminderTime)}</span>` : ''}
-                        <span class="px-2 py-0.5 rounded-md badge-mini border font-semibold">🪶 Mini: ${escapeHtml(h.miniVersion || '2-minute gentle version')}</span>
-                      </div>
-                      <p class="theme-text-muted">${escapeHtml(h.cue || 'No cue note set')}</p>
-                      ${h.goalType === 'duration' ? `
-                        <div class="pt-1 flex flex-wrap items-center gap-2">
-                          <span class="px-2.5 py-1 rounded-xl theme-subtle font-mono font-bold text-xs">
-                            <i class="fa-regular fa-clock theme-accent-text mr-1"></i>${formattedClock}
-                          </span>
-                          <button type="button" onclick="toggleHabitTimer('${h.id}')"
-                            class="btn-bouncy px-3 py-1 rounded-xl ${timerState.running ? 'bg-amber-400 text-amber-950' : 'theme-accent-bg'} font-bold">
-                            <i class="fa-solid ${timerState.running ? 'fa-pause' : 'fa-play'} mr-1"></i>${timerState.running ? 'Pause Timer' : 'Start Timer'}
-                          </button>
-                          <button type="button" onclick="resetHabitTimer('${h.id}')"
-                            class="btn-bouncy px-2.5 py-1 rounded-xl theme-subtle font-bold">
-                            Reset
-                          </button>
+                  <div class="p-3.5 rounded-2xl theme-card border theme-border space-y-2.5 text-xs animate-pop">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="px-2 py-0.5 rounded-md theme-accent-soft font-bold">${escapeHtml(h.tag || 'General')}</span>
+                          ${isWeekly ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-bold">📅 ${weeklyDone}/${weeklyGoal} this week</span>` : ''}
+                          ${h.reminderTime ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">⏰ Alert ${escapeHtml(h.reminderTime)}</span>` : ''}
+                          <span class="px-2 py-0.5 rounded-md badge-mini border font-semibold">🪶 Mini: ${escapeHtml(h.miniVersion || '2-minute gentle version')}</span>
                         </div>
-                      ` : ''}
+                        <p class="theme-text-muted">${escapeHtml(h.cue || 'No cue note set')}</p>
+                        ${savedNote && !isNoteOpen ? `
+                          <p class="px-2.5 py-1.5 rounded-xl theme-subtle font-medium">
+                            <i class="fa-regular fa-note-sticky theme-accent-text mr-1"></i>${escapeHtml(savedNote)}
+                          </p>
+                        ` : ''}
+                        ${h.goalType === 'duration' ? `
+                          <div class="pt-1 flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-xl theme-subtle font-mono font-bold text-xs">
+                              <i class="fa-regular fa-clock theme-accent-text mr-1"></i>${formattedClock}
+                            </span>
+                            <button type="button" onclick="toggleHabitTimer('${h.id}')"
+                              class="btn-bouncy px-3 py-1 rounded-xl ${timerState.running ? 'bg-amber-400 text-amber-950' : 'theme-accent-bg'} font-bold">
+                              <i class="fa-solid ${timerState.running ? 'fa-pause' : 'fa-play'} mr-1"></i>${timerState.running ? 'Pause Timer' : 'Start Timer'}
+                            </button>
+                            <button type="button" onclick="resetHabitTimer('${h.id}')"
+                              class="btn-bouncy px-2.5 py-1 rounded-xl theme-subtle font-bold">
+                              Reset
+                            </button>
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="toggleHabitNoteEditor('${h.id}')"
+                          class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle theme-hover font-bold flex items-center gap-1">
+                          <i class="fa-regular fa-note-sticky"></i>
+                          <span>${savedNote ? 'Edit Note' : 'Note'}</span>
+                        </button>
+                        <button type="button" onclick="toggleMiniHabit('${h.id}')"
+                          class="btn-bouncy px-3 py-1.5 rounded-xl badge-mini border font-bold flex items-center gap-1">
+                          <i class="fa-solid fa-feather"></i>
+                          <span>${isMini ? 'Undo Mini' : 'Mini'}</span>
+                        </button>
+                        <button type="button" onclick="adjustHabitCount('${h.id}', -1)" class="px-2.5 py-1.5 rounded-xl theme-subtle font-bold">-1</button>
+                        <span class="px-2 font-extrabold">${count}/${target}</span>
+                        <button type="button" onclick="adjustHabitCount('${h.id}', 1)" class="px-2.5 py-1.5 rounded-xl theme-accent-bg font-bold">+1</button>
+                        <button type="button" onclick="openEditModal('${h.id}')" class="px-3 py-1.5 rounded-xl theme-subtle font-bold ml-1">Edit</button>
+                      </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <button type="button" onclick="toggleMiniHabit('${h.id}')"
-                        class="btn-bouncy px-3 py-1.5 rounded-xl badge-mini border font-bold flex items-center gap-1">
-                        <i class="fa-solid fa-feather"></i>
-                        <span>${isMini ? 'Undo Mini' : 'Mini'}</span>
-                      </button>
-                      <button type="button" onclick="adjustHabitCount('${h.id}', -1)" class="px-2.5 py-1.5 rounded-xl theme-subtle font-bold">-1</button>
-                      <span class="px-2 font-extrabold">${count}/${target}</span>
-                      <button type="button" onclick="adjustHabitCount('${h.id}', 1)" class="px-2.5 py-1.5 rounded-xl theme-accent-bg font-bold">+1</button>
-                      <button type="button" onclick="openEditModal('${h.id}')" class="px-3 py-1.5 rounded-xl theme-subtle font-bold ml-1">Edit</button>
-                    </div>
+                    ${isNoteOpen ? `
+                      <div class="pt-2 border-t theme-border flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input id="habit-note-input-${h.id}" type="text" value="${escapeHtml(savedNote)}"
+                          placeholder="Write a quick reflection or note for today..."
+                          class="flex-1 px-3 py-2 rounded-xl theme-subtle border theme-border text-xs font-medium focus:outline-none" />
+                        <div class="flex items-center gap-1.5 justify-end">
+                          <button type="button" onclick="saveHabitNote('${h.id}')"
+                            class="btn-bouncy px-3.5 py-2 rounded-xl fun-gradient-bg font-bold">
+                            Save Note
+                          </button>
+                          <button type="button" onclick="toggleHabitNoteEditor('${h.id}')"
+                            class="px-3 py-2 rounded-xl theme-subtle font-bold">
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    ` : ''}
                   </div>
                 ` : ''}
               </div>`;
           }).join('');
         }
       }
+      renderQuickWidget();
+    }
 
-      // Metrics & Progress Summary
-      const dueHabits = appState.habits.filter(h => isHabitDueOnDate(h, dateKey));
-      const doneCount = dueHabits.filter(h => isHabitCompletedOnDate(h, dateKey)).length;
-      const pct = dueHabits.length ? Math.round((doneCount / dueHabits.length) * 100) : 0;
+    function renderQuickWidget() {
+      const widgetEl = document.getElementById('widget-body');
+      if (!widgetEl) return;
+      const dateKey = appState.selectedDate || formatDateKey();
+      const dueHabits = appState.habits.filter(h => !h.paused);
+      const undoneHabits = dueHabits.filter(h => {
+        const log = getLog(h.id, dateKey);
+        if (!log) return true;
+        const target = Math.max(1, Number(h.targetCount) || 1);
+        return log.status !== 'done' && log.status !== 'mini' && (Number(log.count) || 0) < target;
+      });
 
-      const progText = document.getElementById('daily-progress-text');
-      const progBar = document.getElementById('daily-progress-bar');
-      const streakEl = document.getElementById('metric-streak-days');
-      const skyPillEl = document.getElementById('metric-starlight-pill');
-      const weeklyRateEl = document.getElementById('metric-weekly-rate');
-
-      if (progText) progText.textContent = `${doneCount} of ${dueHabits.length} due habits done (${pct}%)`;
-      if (progBar) progBar.style.width = `${pct}%`;
-      if (streakEl) streakEl.textContent = `${calculateStreak()}d Streak`;
-      if (skyPillEl) skyPillEl.textContent = `Sky (${appState.skyGame.starlight} ✨)`;
-      if (weeklyRateEl) weeklyRateEl.textContent = `${pct}%`;
-
-      // Tag filter bar
-      const tagBar = document.getElementById('tag-filter-bar');
-      if (tagBar) {
-        const allTags = ['ALL', ...Array.from(new Set(appState.habits.map(h => h.tag || 'General')))];
-        tagBar.innerHTML = allTags.map(t => {
-          const active = activeTagFilter === t;
-          return `<button type="button" onclick="setTagFilter('${escapeHtml(t)}')"
-            class="px-2.5 py-1 rounded-xl text-xs font-bold shrink-0 ${active ? 'fun-gradient-bg' : 'theme-subtle theme-text-muted'}">
-            ${t === 'ALL' ? 'All Tags' : escapeHtml(t)}
-          </button>`;
-        }).join('');
+      if (undoneHabits.length === 0) {
+        widgetEl.innerHTML = `
+          <div class="sm:col-span-3 p-3 rounded-xl theme-subtle flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold">✨ All due habits for this day are complete!</span>
+            <span class="theme-accent-text font-bold">Nice flow</span>
+          </div>`;
+        return;
       }
-    }
 
-    function toggleHabitExpand(habitId) {
-      expandedHabits[habitId] = !expandedHabits[habitId];
-      renderTodayView();
-    }
-
-    function setTagFilter(tagName) {
-      activeTagFilter = tagName || 'ALL';
-      renderTodayView();
+      widgetEl.innerHTML = undoneHabits.slice(0, 3).map(h => {
+        const log = getLog(h.id, dateKey) || { count: 0 };
+        const target = Math.max(1, Number(h.targetCount) || 1);
+        const count = Number(log.count) || 0;
+        const isWeekly = h.cadence === 'weekly';
+        const weeklyGoal = Math.max(1, Math.min(7, Number(h.weeklyTarget) || 3));
+        const weeklyDone = getWeeklyCompletionsCount(h, dateKey);
+        const badgeText = isWeekly
+          ? `${weeklyDone}/${weeklyGoal}/wk`
+          : (h.goalType === 'duration' || target > 1 ? formatGoalProgressText(h, count, target, false) : '+1');
+        return `
+          <button type="button" onclick="handleHabitPrimaryClick('${h.id}')"
+            class="btn-bouncy p-3 rounded-xl theme-subtle theme-hover border theme-border flex items-center justify-between gap-2 text-left text-xs">
+            <span class="font-bold truncate">${escapeHtml(h.name)}</span>
+            <span class="px-2 py-0.5 rounded-lg theme-accent-soft font-extrabold shrink-0">
+              ${badgeText}
+            </span>
+          </button>`;
+      }).join('');
     }
 
     function toggleHabitPause(habitId) {
@@ -1644,531 +1543,413 @@
       h.paused = !h.paused;
       saveState();
       renderAll();
-      showToast(h.paused ? `Paused "${h.name}".` : `Resumed "${h.name}".`);
+      showToast(h.paused ? `Paused "${h.name}"` : `Resumed "${h.name}"`);
     }
 
     function deleteHabit(habitId) {
-      const h = appState.habits.find(item => item.id === habitId);
-      if (!h) return;
-      appState.habits = appState.habits.filter(item => item.id !== habitId);
-      delete expandedHabits[habitId];
-      delete activeTimers[habitId];
+      const idx = appState.habits.findIndex(item => item.id === habitId);
+      if (idx === -1) return;
+      const removed = appState.habits.splice(idx, 1)[0];
       saveState();
       renderAll();
-      showToast(`Deleted "${h.name}".`);
+      showToast(`Removed "${removed.name}"`);
     }
 
     function renderManageView() {
       const listEl = document.getElementById('manage-habits-list');
       if (!listEl) return;
-
-      if (!appState.habits || appState.habits.length === 0) {
-        listEl.innerHTML = `
-          <div class="p-6 rounded-2xl theme-card border theme-border text-center space-y-2">
-            <p class="text-sm font-bold">No habits created yet</p>
-            <p class="text-xs theme-text-muted">Click "+ Add Habit" above to get started.</p>
-          </div>`;
+      if (appState.habits.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-2xl theme-card border theme-border text-center text-xs theme-text-muted">No habits yet. Tap Add Habit to create one.</div>`;
         return;
       }
 
       listEl.innerHTML = appState.habits.map(h => {
         const target = Math.max(1, Number(h.targetCount) || 1);
-        const goalSummary = h.goalType === 'duration'
-          ? `${target} mins timer`
-          : `${target} ${getGoalUnitLabel(h)}`;
-        const cadenceSummary = h.cadence === 'weekly'
-          ? `${Math.max(1, Math.min(7, Number(h.weeklyTarget) || 3))}x / week`
-          : 'Every day';
-
+        const unit = getGoalUnitLabel(h);
+        const cadenceLabel = h.cadence === 'weekly' ? `${h.weeklyTarget || 3}x/week` : 'Every day';
         return `
-          <div class="p-3.5 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3 text-xs ${h.paused ? 'opacity-65' : ''}">
+          <div class="p-4 rounded-2xl theme-card border theme-border flex flex-wrap items-center justify-between gap-3 ${h.paused ? 'opacity-65' : ''}">
             <div class="space-y-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-bold truncate">${escapeHtml(h.name)}</span>
-                <span class="px-2 py-0.5 rounded-md theme-accent-soft font-bold">${escapeHtml(h.tag || 'General')}</span>
-                <span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">${escapeHtml(cadenceSummary)}</span>
-                <span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">${escapeHtml(goalSummary)}</span>
-                ${h.reminderTime ? `<span class="px-2 py-0.5 rounded-md theme-subtle font-semibold">⏰ ${escapeHtml(h.reminderTime)}</span>` : ''}
-                ${h.paused ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-600 font-bold">Paused</span>` : ''}
+                <span class="text-sm font-bold">${escapeHtml(h.name)}</span>
+                <span class="px-2 py-0.5 rounded-md theme-accent-soft text-[11px] font-bold">${escapeHtml(h.tag || 'General')}</span>
+                <span class="px-2 py-0.5 rounded-md theme-subtle text-[11px] font-semibold">${cadenceLabel} · ${target} ${escapeHtml(unit)}</span>
+                ${h.paused ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-600 text-[11px] font-bold">Paused</span>` : ''}
               </div>
-              ${h.cue ? `<p class="theme-text-muted">Cue: ${escapeHtml(h.cue)}</p>` : ''}
-              ${h.miniVersion ? `<p class="theme-text-muted">🪶 Mini: ${escapeHtml(h.miniVersion)}</p>` : ''}
+              <p class="text-xs theme-text-muted">${escapeHtml(h.cue || 'No cue set')}</p>
             </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="openEditModal('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle theme-hover font-bold">
-                Edit
-              </button>
-              <button type="button" onclick="toggleHabitPause('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle theme-hover font-bold">
+            <div class="flex items-center gap-2 text-xs">
+              <button type="button" onclick="openEditModal('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle font-bold">Edit</button>
+              <button type="button" onclick="toggleHabitPause('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-subtle font-bold">
                 ${h.paused ? 'Resume' : 'Pause'}
               </button>
-              <button type="button" onclick="deleteHabit('${h.id}')" title="Delete habit"
-                class="btn-bouncy px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 font-bold">
-                <i class="fa-solid fa-trash-can"></i>
+              <button type="button" onclick="deleteHabit('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 font-bold">
+                Delete
               </button>
             </div>
           </div>`;
       }).join('');
     }
 
-    function buildConstellationSvg(stars, isLitFn, onClickName, links = [], activeAnchorId = null) {
-      let linesHtml = '';
-      (links || []).forEach(pair => {
-        if (!Array.isArray(pair) || pair.length < 2) return;
-        const a = stars.find(s => s.id === pair[0]);
-        const b = stars.find(s => s.id === pair[1]);
-        if (!a || !b) return;
-        const bothLit = isLitFn(a) && isLitFn(b);
-        linesHtml += `<line x1="${a.x}%" y1="${a.y}%" x2="${b.x}%" y2="${b.y}%"
-          stroke="${bothLit ? '#fde047' : '#cbd5e1'}"
-          stroke-width="${bothLit ? '2.5' : '1.75'}" />`;
+    /* Constellation Star Sky Helpers (Shifting positions each cycle, dark box, gold lit stars, line links) */
+    function getSoloStarsLayout() {
+      const seed = Number(appState.soloSkySeed) || 0;
+      const base = [
+        { x: 18, y: 65 },
+        { x: 35, y: 28 },
+        { x: 54, y: 58 },
+        { x: 72, y: 26 },
+        { x: 84, y: 68 }
+      ];
+      return base.map((pt, idx) => {
+        const angle = (seed * 1.35) + idx * 1.1;
+        const dx = Math.round(Math.cos(angle) * 7);
+        const dy = Math.round(Math.sin(angle) * 10);
+        return {
+          x: Math.max(12, Math.min(88, pt.x + dx)),
+          y: Math.max(18, Math.min(82, pt.y + dy))
+        };
       });
+    }
 
-      const bgDots = Array.from({ length: 28 }).map((_, idx) => {
-        const bx = (idx * 37 + 11) % 96 + 2;
-        const by = (idx * 53 + 7) % 92 + 4;
-        return `<circle cx="${bx}%" cy="${by}%" r="1.1" fill="rgba(255,255,255,0.45)" />`;
+    function getGroupStarsLayout() {
+      const seed = Number(appState.groupSkySeed) || 0;
+      const base = [
+        { x: 10, y: 30 }, { x: 22, y: 68 }, { x: 30, y: 24 }, { x: 40, y: 52 },
+        { x: 48, y: 78 }, { x: 54, y: 22 }, { x: 63, y: 46 }, { x: 70, y: 74 },
+        { x: 77, y: 26 }, { x: 85, y: 54 }, { x: 91, y: 32 }, { x: 90, y: 76 }
+      ];
+      return base.map((pt, idx) => {
+        const angle = (seed * 1.15) + idx * 0.9;
+        const dx = Math.round(Math.cos(angle) * 5);
+        const dy = Math.round(Math.sin(angle) * 7);
+        return {
+          x: Math.max(8, Math.min(92, pt.x + dx)),
+          y: Math.max(14, Math.min(86, pt.y + dy))
+        };
+      });
+    }
+
+    function buildConstellationSvg(stars, litSet, links, clickFnName) {
+      const linesHtml = (links || []).map(([a, b]) => {
+        if (!stars[a] || !stars[b]) return '';
+        return `<line x1="${stars[a].x}%" y1="${stars[a].y}%" x2="${stars[b].x}%" y2="${stars[b].y}%"
+          stroke="#fbbf24" stroke-width="2" stroke-opacity="0.8" stroke-linecap="round" />`;
       }).join('');
 
-      const nodesHtml = stars.map(star => {
-        const lit = isLitFn(star);
-        const isAnchor = activeAnchorId === star.id;
+      const starsHtml = stars.map((st, idx) => {
+        const isLit = litSet.includes(idx);
         return `
-          <button type="button" ${onClickName ? `onclick="${onClickName}(${star.id})"` : ''}
-            style="left: ${star.x}%; top: ${star.y}%;"
-            class="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center group focus:outline-none">
-            <span class="flex items-center justify-center text-base transition-transform group-hover:scale-125 ${
-              isAnchor
-                ? 'text-amber-200 scale-125 drop-shadow-[0_0_16px_#fef08a]'
-                : lit
-                  ? 'text-amber-300 drop-shadow-[0_0_14px_#fde047] star-twinkle'
-                  : 'text-slate-500'
-            }">
-              <i class="fa-solid fa-star"></i>
-            </span>
+          <button type="button" onclick="${clickFnName}(${idx})"
+            style="left: ${st.x}%; top: ${st.y}%;"
+            aria-label="Star ${idx + 1}"
+            class="absolute -translate-x-1/2 -translate-y-1/2 p-2 cursor-pointer focus:outline-none transition-transform hover:scale-125">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="${isLit ? 'drop-shadow-[0_0_8px_rgba(251,191,36,0.95)]' : 'opacity-45 hover:opacity-80'}">
+              <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"
+                fill="${isLit ? '#fbbf24' : '#64748b'}" />
+            </svg>
           </button>`;
       }).join('');
 
       return `
-        <svg class="absolute inset-0 w-full h-full pointer-events-none">${bgDots}${linesHtml}</svg>
-        ${nodesHtml}
-      `;
+        <svg class="absolute inset-0 w-full h-full pointer-events-none">
+          ${linesHtml}
+        </svg>
+        ${starsHtml}`;
     }
 
-    function igniteSoloStar(starId) {
-      const litSet = new Set(appState.skyGame.litStars || []);
-      const existingLinks = Array.isArray(appState.skyGame.links) ? [...appState.skyGame.links] : [];
-      const prevAnchor = selectedStarToConnect;
-
-      if (!litSet.has(starId)) {
-        if ((appState.skyGame.starlight || 0) < 1) {
-          showToast('Complete a habit first to earn +1 ✨ Starlight to light this star!');
+    function igniteSoloStar(idx) {
+      const alreadyLit = appState.soloLitStars.includes(idx);
+      if (!alreadyLit) {
+        if ((appState.starlight || 0) < 1) {
+          showToast('Complete a habit first to earn 1 ✨ Starlight!');
           return;
         }
-        appState.skyGame.starlight -= 1;
-        litSet.add(starId);
-        appState.skyGame.litStars = Array.from(litSet);
-        playChime('done');
-
-        if (prevAnchor !== null && prevAnchor !== starId) {
-          const alreadyLinked = existingLinks.some(
-            pair => (pair[0] === prevAnchor && pair[1] === starId) || (pair[0] === starId && pair[1] === prevAnchor)
-          );
-          if (!alreadyLinked) {
-            existingLinks.push([prevAnchor, starId]);
-            appState.skyGame.links = existingLinks;
-          }
-          selectedStarToConnect = null;
-          showToast('Star lit and connected!');
-        } else {
-          selectedStarToConnect = starId;
-          showToast('Star lit! Click another star to connect them.');
+        appState.starlight -= 1;
+        appState.soloLitStars.push(idx);
+        if (selectedSoloStarIndex !== null && selectedSoloStarIndex !== idx) {
+          appState.soloLinks.push([selectedSoloStarIndex, idx]);
+        } else if (appState.soloLitStars.length > 1) {
+          const prevIdx = appState.soloLitStars[appState.soloLitStars.length - 2];
+          appState.soloLinks.push([prevIdx, idx]);
         }
-
-        saveState();
-        renderTogetherView();
-        renderTodayView();
-        return;
-      }
-
-      // Star is already lit: connect to previously selected star or select as anchor
-      if (selectedStarToConnect === null) {
-        selectedStarToConnect = starId;
-        showToast('Selected star! Click another star to draw a line.');
-      } else if (selectedStarToConnect === starId) {
-        selectedStarToConnect = null;
-        showToast('Selection cleared.');
+        selectedSoloStarIndex = idx;
+        playChime('star');
+        showToast('✨ Star lit and connected!');
       } else {
-        const a = selectedStarToConnect;
-        const b = starId;
-        const alreadyLinked = existingLinks.some(
-          pair => (pair[0] === a && pair[1] === b) || (pair[0] === b && pair[1] === a)
-        );
-        if (!alreadyLinked) {
-          existingLinks.push([a, b]);
-          appState.skyGame.links = existingLinks;
-          playChime('done');
-          showToast('Connected stars!');
+        if (selectedSoloStarIndex !== null && selectedSoloStarIndex !== idx) {
+          const exists = appState.soloLinks.some(
+            ([a, b]) => (a === selectedSoloStarIndex && b === idx) || (a === idx && b === selectedSoloStarIndex)
+          );
+          if (!exists) {
+            appState.soloLinks.push([selectedSoloStarIndex, idx]);
+            playChime('star');
+            showToast('Connected stars with a constellation line!');
+          }
+          selectedSoloStarIndex = idx;
         } else {
-          showToast('These stars are already connected.');
+          selectedSoloStarIndex = idx;
+          showToast('Star selected — tap another star to draw a line.');
         }
-        selectedStarToConnect = null;
       }
-
       saveState();
       renderTogetherView();
       renderTodayView();
     }
 
-    function renderTogetherView() {
-      const starlightBadge = document.getElementById('solo-starlight-badge');
-      const charmsBadge = document.getElementById('solo-charms-badge');
-      const soloCanvas = document.getElementById('solo-sky-canvas');
-      const soloStatus = document.getElementById('solo-sky-status');
-      const claimSoloBtn = document.getElementById('btn-claim-solo-constellation');
-
-      const litStars = appState.skyGame.litStars || [];
-      const links = appState.skyGame.links || [];
-      const soloLayout = getSoloStarsLayout();
-      const unlitCount = Math.max(0, soloLayout.length - litStars.length);
-
-      if (starlightBadge) starlightBadge.textContent = `${appState.skyGame.starlight || 0} ✨ Starlight`;
-      if (charmsBadge) charmsBadge.textContent = `${appState.skyGame.charms || 0} ⭐ Charms`;
-
-      if (soloCanvas) {
-        soloCanvas.className = 'relative w-full h-56 rounded-2xl overflow-hidden border border-slate-800 bg-[#050811]';
-        soloCanvas.innerHTML = `
-          <div class="absolute top-2.5 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 border border-slate-700 text-[11px] font-bold text-slate-300">
-            ${unlitCount} star${unlitCount === 1 ? '' : 's'} not lit up • ${links.length} link${links.length === 1 ? '' : 's'}
-          </div>
-          ${buildConstellationSvg(
-            soloLayout,
-            s => litStars.includes(s.id),
-            'igniteSoloStar',
-            links,
-            selectedStarToConnect
-          )}
-        `;
-      }
-
-      const allSoloLit = litStars.length >= soloLayout.length;
-      if (claimSoloBtn) claimSoloBtn.classList.toggle('hidden', !allSoloLit);
-      if (soloStatus) {
-        if (selectedStarToConnect !== null) {
-          soloStatus.textContent = 'Tap another star to connect them with a constellation line.';
-        } else if (allSoloLit) {
-          soloStatus.textContent = 'All 5 stars lit! Claim your Sky Charm reward.';
+    function connectGroupStar(idx) {
+      const alreadyLit = appState.groupLitStars.includes(idx);
+      if (!alreadyLit) {
+        if ((appState.starlight || 0) >= 1) {
+          appState.starlight -= 1;
+        }
+        appState.groupLitStars.push(idx);
+        if (selectedGroupStarIndex !== null && selectedGroupStarIndex !== idx) {
+          appState.groupLinks.push([selectedGroupStarIndex, idx]);
+        } else if (appState.groupLitStars.length > 1) {
+          const prevIdx = appState.groupLitStars[appState.groupLitStars.length - 2];
+          appState.groupLinks.push([prevIdx, idx]);
+        }
+        selectedGroupStarIndex = idx;
+        playChime('star');
+        showToast('✨ Group star lit and connected!');
+      } else {
+        if (selectedGroupStarIndex !== null && selectedGroupStarIndex !== idx) {
+          const exists = appState.groupLinks.some(
+            ([a, b]) => (a === selectedGroupStarIndex && b === idx) || (a === idx && b === selectedGroupStarIndex)
+          );
+          if (!exists) {
+            appState.groupLinks.push([selectedGroupStarIndex, idx]);
+            playChime('star');
+            showToast('Connected group stars!');
+          }
+          selectedGroupStarIndex = idx;
         } else {
-          soloStatus.textContent = `${unlitCount} star${unlitCount === 1 ? '' : 's'} not lit up. Click a star to light it (1 ✨), then click another to connect.`;
+          selectedGroupStarIndex = idx;
+          showToast('Group star selected — tap another star to draw a line.');
         }
       }
-
-      // Group 12-star galaxy
-      const groupLitCount = Math.min(12, appState.groupGalaxy.litCount || 0);
-      const groupUnlitCount = Math.max(0, 12 - groupLitCount);
-      const groupLayout = getGroupStarsLayout();
-      const groupProgress = document.getElementById('group-galaxy-progress');
-      const groupCanvas = document.getElementById('group-sky-canvas');
-      const claimGroupBtn = document.getElementById('btn-claim-group-galaxy');
-
-      if (groupProgress) groupProgress.textContent = `${groupUnlitCount} Not Lit (${groupLitCount}/12 Lit)`;
-      if (groupCanvas) {
-        groupCanvas.className = 'relative w-full h-64 rounded-2xl overflow-hidden border border-slate-800 bg-[#050811]';
-        groupCanvas.innerHTML = `
-          <div class="absolute top-2.5 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 border border-slate-700 text-[11px] font-bold text-slate-300">
-            ${groupUnlitCount} star${groupUnlitCount === 1 ? '' : 's'} not lit up
-          </div>
-          ${buildConstellationSvg(
-            groupLayout,
-            s => s.id < groupLitCount,
-            ''
-          )}
-        `;
-      }
-      if (claimGroupBtn) claimGroupBtn.classList.toggle('hidden', groupLitCount < 12);
-
-      // Friends list
-      const friendsList = document.getElementById('friends-list');
-      if (friendsList) {
-        friendsList.innerHTML = (appState.friends || []).map(f => `
-          <div class="p-3 rounded-2xl theme-subtle border theme-border flex items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-bold">${escapeHtml(f.name)} ${f.doneToday ? '<span class="text-emerald-600 ml-1">✓ Done today</span>' : ''}</div>
-              <div class="theme-text-muted text-[11px]">${escapeHtml(f.habit || 'Daily Habit')} • ${f.cheers || 0} cheers</div>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="cheerFriend('${f.id}')" class="px-2.5 py-1.5 rounded-xl fun-gradient-bg font-bold">
-                👏 Cheer
-              </button>
-              <button type="button" onclick="removeFriend('${f.id}')" title="Remove from circle"
-                class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 font-bold">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function cheerFriend(friendId) {
-      const f = appState.friends.find(item => item.id === friendId);
-      if (!f) return;
-      f.cheers = (f.cheers || 0) + 1;
       saveState();
       renderTogetherView();
-      showToast(`Sent a cheer to ${f.name}!`);
+      renderTodayView();
+    }
+
+    function toggleFriendCheckin(friendId) {
+      const f = appState.friends.find(item => item.id === friendId);
+      if (!f) return;
+      f.checkedInToday = !f.checkedInToday;
+      if (f.checkedInToday) {
+        advanceGroupGalaxy(1);
+        playChime('star');
+        showToast(`${f.name} checked in! +1 Group Galaxy star`);
+      } else {
+        retractGroupStar();
+        showToast(`${f.name}'s check-in removed.`);
+      }
+      saveState();
+      renderTogetherView();
     }
 
     function removeFriend(friendId) {
-      const f = appState.friends.find(item => item.id === friendId);
-      if (!f) return;
-      appState.friends = appState.friends.filter(item => item.id !== friendId);
+      const idx = appState.friends.findIndex(item => item.id === friendId);
+      if (idx === -1) return;
+      const [removed] = appState.friends.splice(idx, 1);
+      if (removed.checkedInToday) retractGroupStar();
       saveState();
       renderTogetherView();
-      showToast(`Removed ${f.name} from your Habit Circle.`);
+      showToast(`Removed ${removed.name} from your Habit Circle.`);
+    }
+
+    function renderTogetherView() {
+      const starBadge = document.getElementById('solo-starlight-badge');
+      const charmBadge = document.getElementById('solo-charms-badge');
+      if (starBadge) starBadge.textContent = `${appState.starlight || 0} ✨ Starlight`;
+      if (charmBadge) charmBadge.textContent = `${appState.charms || 0} ⭐ Charms`;
+
+      const soloStars = getSoloStarsLayout();
+      const unlitSolo = soloStars.length - appState.soloLitStars.length;
+      const soloCanvas = document.getElementById('solo-sky-canvas');
+      if (soloCanvas) {
+        soloCanvas.innerHTML = `
+          <div class="absolute top-2.5 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[11px] font-bold text-slate-200 pointer-events-none">
+            Unlit stars: <span class="text-amber-300">${unlitSolo}</span> / ${soloStars.length}
+          </div>
+          ${buildConstellationSvg(soloStars, appState.soloLitStars, appState.soloLinks, 'igniteSoloStar')}`;
+      }
+
+      const soloStatus = document.getElementById('solo-sky-status');
+      const soloClaimBtn = document.getElementById('btn-claim-solo-constellation');
+      const allSoloLit = appState.soloLitStars.length >= soloStars.length;
+      if (soloStatus) {
+        soloStatus.textContent = allSoloLit
+          ? 'All 5 stars lit! Claim your Sky Charm to shift to a new constellation.'
+          : `${unlitSolo} star${unlitSolo === 1 ? '' : 's'} not lit up — tap a star to light & connect it.`;
+      }
+      if (soloClaimBtn) {
+        soloClaimBtn.classList.toggle('hidden', !allSoloLit);
+      }
+
+      const groupStars = getGroupStarsLayout();
+      const unlitGroup = groupStars.length - appState.groupLitStars.length;
+      const groupProg = document.getElementById('group-galaxy-progress');
+      if (groupProg) groupProg.textContent = `${appState.groupLitStars.length} / 12 Stars Lit`;
+
+      const groupCanvas = document.getElementById('group-sky-canvas');
+      if (groupCanvas) {
+        groupCanvas.innerHTML = `
+          <div class="absolute top-2.5 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-[11px] font-bold text-slate-200 pointer-events-none">
+            Unlit stars: <span class="text-amber-300">${unlitGroup}</span> / 12
+          </div>
+          ${buildConstellationSvg(groupStars, appState.groupLitStars, appState.groupLinks, 'connectGroupStar')}`;
+      }
+
+      const allGroupLit = appState.groupLitStars.length >= 12;
+      const groupClaimBtn = document.getElementById('btn-claim-group-galaxy');
+      if (groupClaimBtn) {
+        groupClaimBtn.classList.toggle('hidden', !allGroupLit);
+      }
+
+      const friendsEl = document.getElementById('friends-list');
+      if (friendsEl) {
+        friendsEl.innerHTML = appState.friends.length === 0
+          ? `<p class="text-xs theme-text-muted px-1 py-2">No friends yet — add someone above or share your invite link.</p>`
+          : appState.friends.map(f => `
+            <div class="p-3 rounded-2xl theme-subtle border theme-border flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold truncate">${escapeHtml(f.name)}</div>
+                <div class="text-[11px] theme-text-muted truncate">${escapeHtml(f.habit || 'Daily Habit')}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleFriendCheckin('${f.id}')"
+                  class="btn-bouncy px-3 py-1.5 rounded-xl font-bold ${f.checkedInToday ? 'fun-gradient-bg' : 'theme-card border theme-border'}">
+                  ${f.checkedInToday ? '✨ Checked In' : 'Log Check-in'}
+                </button>
+                <button type="button" onclick="removeFriend('${f.id}')" title="Remove friend"
+                  class="btn-bouncy p-2 rounded-xl theme-card border theme-border theme-hover text-rose-500"
+                  aria-label="Remove ${escapeHtml(f.name)}">
+                  <i class="fa-solid fa-user-minus text-[11px]"></i>
+                </button>
+              </div>
+            </div>`).join('');
+      }
     }
 
     function renderHistoryView() {
-      const grid = document.getElementById('heatmap-grid');
-      const totalBadge = document.getElementById('history-total-completions');
-      if (!grid) return;
+      const gridEl = document.getElementById('heatmap-grid');
+      const totalEl = document.getElementById('history-total-completions');
+      if (!gridEl) return;
 
-      let totalLogs = 0;
-      Object.values(appState.logs || {}).forEach(dayMap => {
-        Object.values(dayMap || {}).forEach(entry => {
-          if (entry && (entry.status === 'done' || entry.status === 'mini' || (entry.count || 0) > 0)) totalLogs++;
-        });
-      });
-      if (totalBadge) totalBadge.textContent = `${totalLogs} Total Logs`;
-
+      const today = formatDateKey();
+      const activeHabits = appState.habits.filter(h => !h.paused);
+      let totalCompletions = 0;
       const cells = [];
-      const activeCount = Math.max(1, appState.habits.filter(h => !h.paused).length);
-      for (let offset = 27; offset >= 0; offset--) {
-        const d = new Date();
-        d.setDate(d.getDate() - offset);
-        const key = formatDateKey(d);
-        const done = appState.habits.filter(h => !h.paused && isHabitCompletedOnDate(h, key)).length;
-        const hasMini = appState.habits.some(h => !h.paused && getLog(h.id, key)?.status === 'mini');
-        const ratio = done / activeCount;
-        const bgClass = ratio >= 0.8
-          ? 'fun-gradient-bg'
-          : hasMini
-            ? 'badge-mini'
-            : ratio > 0
-              ? 'theme-accent-soft'
-              : 'theme-subtle theme-text-muted';
+
+      for (let i = 27; i >= 0; i--) {
+        const key = addDaysToKey(today, -i);
+        const dt = parseDateKey(key);
+        const done = activeHabits.filter(h => isHabitCompletedOnDate(h, key)).length;
+        totalCompletions += done;
+        const ratio = activeHabits.length ? done / activeHabits.length : 0;
+        const opacityClass = ratio === 0
+          ? 'theme-subtle opacity-60'
+          : ratio < 0.5
+            ? 'theme-accent-soft'
+            : ratio < 1
+              ? 'fun-gradient-bg opacity-75'
+              : 'fun-gradient-bg';
         cells.push(`
-          <div class="p-2 rounded-xl border theme-border text-center text-[11px] font-bold ${bgClass}">
-            ${d.getDate()}
+          <div class="p-2 rounded-xl border theme-border text-center ${opacityClass}">
+            <div class="text-[10px] font-bold">${dt.getDate()}</div>
+            <div class="text-[10px] opacity-80">${done}/${activeHabits.length}</div>
           </div>`);
       }
-      grid.innerHTML = cells.join('');
+
+      gridEl.innerHTML = cells.join('');
+      if (totalEl) totalEl.textContent = `${totalCompletions} Total Logs`;
     }
 
     function renderCheckinView() {
       const container = document.getElementById('checkin-cards');
       if (!container) return;
-      const todayKey = formatDateKey();
+      const today = formatDateKey();
       const activeHabits = appState.habits.filter(h => !h.paused);
-      const doneToday = activeHabits.filter(h => isHabitCompletedOnDate(h, todayKey)).length;
-      const miniToday = activeHabits.filter(h => getLog(h.id, todayKey)?.status === 'mini').length;
-
-      container.innerHTML = `
-        <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-1">
-          <div class="text-xs font-extrabold theme-accent-text">Today's Momentum</div>
-          <div class="text-lg font-extrabold">${doneToday} / ${activeHabits.length} Completed</div>
-          <p class="text-xs theme-text-muted">${miniToday > 0 ? `${miniToday} logged as a gentle Mini win.` : 'Every small step counts—no guilt if today is slow.'}</p>
-        </div>
-        <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-1">
-          <div class="text-xs font-extrabold text-amber-500">Starlight & Charms</div>
-          <div class="text-lg font-extrabold">${appState.skyGame.starlight || 0} ✨ • ${appState.skyGame.charms || 0} ⭐</div>
-          <p class="text-xs theme-text-muted">Spend Starlight in Play & Club to light stars in your constellation.</p>
-        </div>`;
-    }
-
-    function syncGoalTypeInputs(goalType = 'count') {
-      const typeSelect = document.getElementById('habit-goal-type');
-      const countBox = document.getElementById('habit-count-field-group');
-      const durationBox = document.getElementById('habit-duration-field-group');
-      const unitBox = document.getElementById('habit-unit-field-group');
-      const countInput = document.getElementById('habit-target');
-      const durationInput = document.getElementById('habit-duration-mins');
-      const normalized = goalType === 'duration' ? 'duration' : 'count';
-
-      if (typeSelect) typeSelect.value = normalized;
-      if (countBox) countBox.classList.toggle('hidden', normalized === 'duration');
-      if (durationBox) durationBox.classList.toggle('hidden', normalized !== 'duration');
-      if (unitBox) unitBox.classList.toggle('hidden', normalized === 'duration');
-
-      if (normalized === 'duration') {
-        if (durationInput && (!durationInput.value || Number(durationInput.value) <= 0)) {
-          const fallback = Number(countInput?.value) || 15;
-          durationInput.value = fallback > 1 ? fallback : 15;
-        }
-      } else {
-        if (countInput && (!countInput.value || Number(countInput.value) <= 0)) {
-          countInput.value = 1;
-        }
+      if (activeHabits.length === 0) {
+        container.innerHTML = `<p class="text-xs theme-text-muted">Add habits to reflect on your weekly rhythm.</p>`;
+        return;
       }
+
+      container.innerHTML = activeHabits.map(h => {
+        let weekDone = 0;
+        for (let i = 0; i < 7; i++) {
+          if (isHabitCompletedOnDate(h, addDaysToKey(today, -i))) weekDone++;
+        }
+        const suggestion = weekDone >= 5
+          ? 'Steady groove! Keep your cue consistent.'
+          : weekDone >= 2
+            ? 'Gentle momentum — use Mini mode on busy days.'
+            : 'Feeling heavy? Try shrinking the target or using Mini mode.';
+
+        return `
+          <div class="p-4 rounded-2xl theme-subtle border theme-border space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold">${escapeHtml(h.name)}</span>
+              <span class="px-2 py-0.5 rounded-lg theme-card font-bold">${weekDone}/7 days</span>
+            </div>
+            <p class="theme-text-muted">${suggestion}</p>
+            <button type="button" onclick="openEditModal('${h.id}')" class="btn-bouncy px-3 py-1.5 rounded-xl theme-card border theme-border font-bold">
+              Adjust Habit
+            </button>
+          </div>`;
+      }).join('');
     }
 
-    function syncCadenceInputs(cadence = 'daily') {
-      const cadenceSelect = document.getElementById('habit-cadence');
-      const weeklyBox = document.getElementById('habit-weekly-field-group');
-      const weeklyInput = document.getElementById('habit-weekly-target');
-      const normalized = cadence === 'weekly' ? 'weekly' : 'daily';
+    function renderProfileUI() {
+      const p = appState.profile || { signedIn: false, name: '', email: '', avatar: '' };
+      const avatarEl = document.getElementById('header-user-avatar');
+      const labelEl = document.getElementById('header-user-label');
+      const badgeEl = document.getElementById('settings-auth-badge');
+      const nameIn = document.getElementById('profile-name-input');
+      const emailIn = document.getElementById('profile-email-input');
+      const avatarIn = document.getElementById('profile-avatar-input');
 
-      if (cadenceSelect) cadenceSelect.value = normalized;
-      if (weeklyBox) weeklyBox.classList.toggle('hidden', normalized !== 'weekly');
-      if (weeklyInput && (!weeklyInput.value || Number(weeklyInput.value) <= 0)) {
-        weeklyInput.value = 3;
+      if (avatarEl) {
+        avatarEl.textContent = p.signedIn ? (p.avatar || (p.name ? p.name[0].toUpperCase() : '🌱')) : '?';
       }
+      if (labelEl) {
+        labelEl.textContent = p.signedIn && p.name ? p.name : 'No Account';
+      }
+      if (badgeEl) {
+        badgeEl.textContent = p.signedIn ? (p.name || 'Signed In') : 'No Account';
+      }
+      if (nameIn) nameIn.value = p.name || '';
+      if (emailIn) emailIn.value = p.email || '';
+      if (avatarIn) avatarIn.value = p.avatar || '';
     }
 
-    function tickActiveTimers() {
-      const todayKey = formatDateKey();
-      let changed = false;
-
-      Object.keys(activeTimers).forEach(habitId => {
-        const t = activeTimers[habitId];
-        if (!t || !t.running) return;
-        const h = appState.habits.find(item => item.id === habitId);
-        if (!h) {
-          delete activeTimers[habitId];
-          return;
-        }
-
-        t.elapsedSec = (t.elapsedSec || 0) + 1;
-        changed = true;
-
-        // Every 60 seconds, add +1 minute toward duration target
-        if (t.elapsedSec % 60 === 0) {
-          const target = Math.max(1, Number(h.targetCount) || 1);
-          if (!appState.logs[todayKey]) appState.logs[todayKey] = {};
-          const existing = appState.logs[todayKey][habitId] || { count: 0, status: 'none' };
-          const prevCount = Number(existing.count) || 0;
-          const nextCount = Math.min(target, prevCount + 1);
-          const justFinished = prevCount < target && nextCount >= target;
-
-          appState.logs[todayKey][habitId] = {
-            count: nextCount,
-            status: nextCount >= target ? 'done' : 'partial'
-          };
-
-          if (justFinished) {
-            t.running = false;
-            playChime('done');
-            const earnedStar = awardDailyStarOnce(h, todayKey);
-            showToast(
-              earnedStar
-                ? `Timer complete for "${h.name}"! +1 ✨ Starlight`
-                : `Timer complete for "${h.name}"! (Daily star already earned today)`
-            );
-          }
-          saveState();
-        }
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const views = ['today', 'manage', 'together', 'history', 'checkin', 'settings'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== tabName);
       });
 
-      if (changed && activeTab === 'today') {
-        renderTodayView();
-      }
-    }
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('fun-gradient-bg', isCurrent);
+        btn.classList.toggle('theme-text-muted', !isCurrent);
+      });
 
-    function toggleHabitTimer(habitId) {
-      const h = appState.habits.find(item => item.id === habitId);
-      if (!h) return;
-      expandedHabits[habitId] = true;
-      if (!activeTimers[habitId]) {
-        activeTimers[habitId] = { running: false, elapsedSec: 0 };
-      }
-      activeTimers[habitId].running = !activeTimers[habitId].running;
-      showToast(activeTimers[habitId].running ? `Timer started for "${h.name}"` : `Timer paused for "${h.name}"`);
-      renderTodayView();
-    }
-
-    function resetHabitTimer(habitId) {
-      activeTimers[habitId] = { running: false, elapsedSec: 0 };
-      showToast('Timer reset.');
-      renderTodayView();
-    }
-
-    function openCreateModal() {
-      const modalTitle = document.getElementById('modal-title');
-      const editIdEl = document.getElementById('habit-edit-id');
-      const nameEl = document.getElementById('habit-name');
-      const tagEl = document.getElementById('habit-tag');
-      const targetEl = document.getElementById('habit-target');
-      const durationEl = document.getElementById('habit-duration-mins');
-      const unitEl = document.getElementById('habit-unit');
-      const reminderEl = document.getElementById('habit-reminder-time');
-      const repeatEl = document.getElementById('habit-repeat-interval');
-      const cueEl = document.getElementById('habit-cue');
-      const miniEl = document.getElementById('habit-mini');
-      const modalEl = document.getElementById('habit-modal');
-
-      if (modalTitle) modalTitle.textContent = 'Create a Gentle Habit';
-      if (editIdEl) editIdEl.value = '';
-      if (nameEl) nameEl.value = '';
-      if (tagEl) tagEl.value = 'Health';
-      syncTagDropdowns('Health');
-      syncCadenceInputs('daily');
-      if (targetEl) targetEl.value = 1;
-      if (durationEl) durationEl.value = 15;
-      if (unitEl) unitEl.value = '';
-      syncGoalTypeInputs('count');
-      if (reminderEl) reminderEl.value = '';
-      if (repeatEl) repeatEl.value = 'daily';
-      if (cueEl) cueEl.value = '';
-      if (miniEl) miniEl.value = '';
-      if (modalEl) modalEl.classList.remove('hidden');
-    }
-
-    function openEditModal(habitId) {
-      const h = appState.habits.find(item => item.id === habitId);
-      if (!h) return;
-
-      const modalTitle = document.getElementById('modal-title');
-      const editIdEl = document.getElementById('habit-edit-id');
-      const nameEl = document.getElementById('habit-name');
-      const tagEl = document.getElementById('habit-tag');
-      const targetEl = document.getElementById('habit-target');
-      const durationEl = document.getElementById('habit-duration-mins');
-      const unitEl = document.getElementById('habit-unit');
-      const reminderEl = document.getElementById('habit-reminder-time');
-      const repeatEl = document.getElementById('habit-repeat-interval');
-      const cueEl = document.getElementById('habit-cue');
-      const miniEl = document.getElementById('habit-mini');
-      const modalEl = document.getElementById('habit-modal');
-
-      const isDuration = h.goalType === 'duration';
-
-      if (modalTitle) modalTitle.textContent = 'Edit Habit';
-      if (editIdEl) editIdEl.value = h.id;
-      if (nameEl) nameEl.value = h.name || '';
-      if (tagEl) tagEl.value = h.tag || 'General';
-      syncTagDropdowns(h.tag || 'General');
-      syncCadenceInputs(h.cadence || 'daily');
-      const weeklyInput = document.getElementById('habit-weekly-target');
-      if (weeklyInput) weeklyInput.value = h.weeklyTarget || 3;
-      if (targetEl) targetEl.value = isDuration ? 1 : (h.targetCount || 1);
-      if (durationEl) durationEl.value = isDuration ? (h.targetCount || 15) : 15;
-      if (unitEl) unitEl.value = isDuration ? 'mins' : (h.unit || '');
-      syncGoalTypeInputs(h.goalType || 'count');
-      if (reminderEl) reminderEl.value = h.reminderTime || '';
-      if (repeatEl) repeatEl.value = h.repeatInterval || 'daily';
-      if (cueEl) cueEl.value = h.cue || '';
-      if (miniEl) miniEl.value = h.miniVersion || '';
-      if (modalEl) modalEl.classList.remove('hidden');
-    }
-
-    function closeHabitModal() {
-      const modalEl = document.getElementById('habit-modal');
-      if (modalEl) modalEl.classList.add('hidden');
+      if (tabName === 'today') renderTodayView();
+      if (tabName === 'manage') renderManageView();
+      if (tabName === 'together') renderTogetherView();
+      if (tabName === 'history') renderHistoryView();
+      if (tabName === 'checkin') renderCheckinView();
+      if (tabName === 'settings') renderProfileUI();
     }
 
     function renderAll() {
       renderProfileUI();
-      renderQuickWidget();
       renderTodayView();
       renderManageView();
       renderTogetherView();
@@ -2176,35 +1957,232 @@
       renderCheckinView();
     }
 
+    /* ==================== Invite helpers ==================== */
+    function parseInviteFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const name = (params.get('invite') || '').trim(); // URLSearchParams already decodes
+        if (!name) return null;
+        return { name, habit: (params.get('habit') || '').trim() || 'Shared Habit' };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function showInviteBanner(invite) {
+      pendingInvite = invite;
+      const txt = document.getElementById('invite-banner-text');
+      if (txt) txt.textContent = `${invite.name} invited you to their Habit Circle!`;
+      document.getElementById('invite-banner')?.classList.remove('hidden');
+    }
+
+    function clearInviteUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('invite');
+        url.searchParams.delete('circle');
+        url.searchParams.delete('habit');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (e) { /* file:// or restricted context — ignore */ }
+    }
+
+    function acceptInvite() {
+      if (!pendingInvite) return;
+      const name = pendingInvite.name;
+      const exists = appState.friends.some(f => f.name.toLowerCase() === name.toLowerCase());
+      if (!exists) {
+        appState.friends.push({
+          id: 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name,
+          habit: pendingInvite.habit,
+          checkedInToday: false
+        });
+        saveState();
+        renderTogetherView();
+        showToast(`Joined ${name}'s Habit Circle! 🎉`);
+      } else {
+        showToast(`${name} is already in your Habit Circle.`);
+      }
+      document.getElementById('invite-banner')?.classList.add('hidden');
+      pendingInvite = null;
+      clearInviteUrl();
+    }
+
+    function declineInvite() {
+      document.getElementById('invite-banner')?.classList.add('hidden');
+      pendingInvite = null;
+      clearInviteUrl();
+      showToast('Invite dismissed.');
+    }
+
+    async function copyInviteLink() {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const inviter = (appState.profile?.name || 'Friend').trim();
+      const sharedHabit = appState.habits.find(h => !h.paused)?.name || 'Daily Gentle Habit';
+      const params = new URLSearchParams({ invite: inviter, habit: sharedHabit, circle: 'gentlestride' });
+      const inviteUrl = `${baseUrl}?${params.toString()}`;
+      const inviteText = `Join my GentleStride Habit Circle to light up our 12-star constellation together! ${inviteUrl}`;
+
+      // 1) Modern async clipboard (secure contexts)
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(inviteText);
+          showToast('Invite link copied to clipboard!');
+          return;
+        }
+      } catch (e) { /* fall through */ }
+
+      // 2) Legacy textarea fallback
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = inviteText;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          showToast('Invite link copied to clipboard!');
+          return;
+        }
+      } catch (e) { /* fall through */ }
+
+      // 3) Manual copy so the link is never lost
+      window.prompt('Copy your invite link:', inviteText);
+    }
+
+    /* Modal Helpers */
+    function syncHabitModalFields() {
+      const cadence = document.getElementById('habit-cadence')?.value || 'daily';
+      const goalType = document.getElementById('habit-goal-type')?.value || 'count';
+      const weeklyGroup = document.getElementById('habit-weekly-field-group');
+      const countGroup = document.getElementById('habit-count-field-group');
+      const durationGroup = document.getElementById('habit-duration-field-group');
+      const unitGroup = document.getElementById('habit-unit-field-group');
+
+      if (weeklyGroup) weeklyGroup.classList.toggle('hidden', cadence !== 'weekly');
+      if (countGroup) countGroup.classList.toggle('hidden', goalType === 'duration');
+      if (durationGroup) durationGroup.classList.toggle('hidden', goalType !== 'duration');
+      if (unitGroup) unitGroup.classList.toggle('hidden', goalType === 'duration');
+    }
+
+    function populateTagDropdown() {
+      const sel = document.getElementById('habit-tag-select');
+      if (!sel) return;
+      const tags = Array.from(new Set(['Morning', 'Wellness', 'Focus', 'Evening', ...appState.habits.map(h => h.tag).filter(Boolean)]));
+      sel.innerHTML = `<option value="">Pick...</option>` + tags.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function openCreateModal() {
+      populateTagDropdown();
+      const titleEl = document.getElementById('modal-title');
+      if (titleEl) titleEl.textContent = 'Create a Gentle Habit';
+      const editIdEl = document.getElementById('habit-edit-id');
+      if (editIdEl) editIdEl.value = '';
+      const nameEl = document.getElementById('habit-name');
+      if (nameEl) nameEl.value = '';
+      const tagEl = document.getElementById('habit-tag');
+      if (tagEl) tagEl.value = 'Wellness';
+      const cadenceEl = document.getElementById('habit-cadence');
+      if (cadenceEl) cadenceEl.value = 'daily';
+      const weeklyEl = document.getElementById('habit-weekly-target');
+      if (weeklyEl) weeklyEl.value = '3';
+      const goalTypeEl = document.getElementById('habit-goal-type');
+      if (goalTypeEl) goalTypeEl.value = 'count';
+      const targetEl = document.getElementById('habit-target');
+      if (targetEl) targetEl.value = '1';
+      const durEl = document.getElementById('habit-duration-mins');
+      if (durEl) durEl.value = '15';
+      const unitEl = document.getElementById('habit-unit');
+      if (unitEl) unitEl.value = '';
+      const remEl = document.getElementById('habit-reminder-time');
+      if (remEl) remEl.value = '';
+      const repEl = document.getElementById('habit-repeat-interval');
+      if (repEl) repEl.value = 'daily';
+      const cueEl = document.getElementById('habit-cue');
+      if (cueEl) cueEl.value = '';
+      const miniEl = document.getElementById('habit-mini');
+      if (miniEl) miniEl.value = '';
+
+      syncHabitModalFields();
+      document.getElementById('habit-modal')?.classList.remove('hidden');
+    }
+
+    function openEditModal(habitId) {
+      const h = appState.habits.find(item => item.id === habitId);
+      if (!h) return;
+      populateTagDropdown();
+      const titleEl = document.getElementById('modal-title');
+      if (titleEl) titleEl.textContent = 'Edit Habit';
+      const editIdEl = document.getElementById('habit-edit-id');
+      if (editIdEl) editIdEl.value = h.id;
+      const nameEl = document.getElementById('habit-name');
+      if (nameEl) nameEl.value = h.name || '';
+      const tagEl = document.getElementById('habit-tag');
+      if (tagEl) tagEl.value = h.tag || '';
+      const cadenceEl = document.getElementById('habit-cadence');
+      if (cadenceEl) cadenceEl.value = h.cadence || 'daily';
+      const weeklyEl = document.getElementById('habit-weekly-target');
+      if (weeklyEl) weeklyEl.value = String(h.weeklyTarget || 3);
+      const goalTypeEl = document.getElementById('habit-goal-type');
+      if (goalTypeEl) goalTypeEl.value = h.goalType || 'count';
+      const targetEl = document.getElementById('habit-target');
+      if (targetEl) targetEl.value = String(h.targetCount || 1);
+      const durEl = document.getElementById('habit-duration-mins');
+      if (durEl) durEl.value = String(h.goalType === 'duration' ? (h.targetCount || 15) : 15);
+      const unitEl = document.getElementById('habit-unit');
+      if (unitEl) unitEl.value = h.goalType === 'duration' ? '' : (h.unit || '');
+      const remEl = document.getElementById('habit-reminder-time');
+      if (remEl) remEl.value = h.reminderTime || '';
+      const repEl = document.getElementById('habit-repeat-interval');
+      if (repEl) repEl.value = h.repeatInterval || 'daily';
+      const cueEl = document.getElementById('habit-cue');
+      if (cueEl) cueEl.value = h.cue || '';
+      const miniEl = document.getElementById('habit-mini');
+      if (miniEl) miniEl.value = h.miniVersion || '';
+
+      syncHabitModalFields();
+      document.getElementById('habit-modal')?.classList.remove('hidden');
+    }
+
+    function closeHabitModal() {
+      document.getElementById('habit-modal')?.classList.add('hidden');
+    }
+
+    /* Wire Event Listeners */
     document.addEventListener('DOMContentLoaded', () => {
+      syncDayRollover();
       applyTheme(appState.theme);
-      syncTagDropdowns();
 
-      // Guide & Widget & Today Details toggles
-      document.getElementById('btn-toggle-guide')?.addEventListener('click', (e) => {
-        const body = document.getElementById('welcome-guide-body');
-        const hidden = body.classList.toggle('hidden');
-        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
+      const soundIcon = document.getElementById('icon-sound');
+      if (soundIcon) {
+        soundIcon.className = appState.soundEnabled
+          ? 'fa-solid fa-volume-high text-sky-500'
+          : 'fa-solid fa-volume-xmark theme-text-muted';
+      }
+
+      document.getElementById('btn-test-reminder')?.addEventListener('click', () => {
+        const banner = document.getElementById('cue-banner');
+        const txt = document.getElementById('cue-banner-text');
+        const nextHabit = appState.habits.find(h => !h.paused);
+        if (txt && nextHabit) {
+          txt.textContent = `Time for "${nextHabit.name}" — ready for a gentle step?`;
+        }
+        banner?.classList.remove('hidden');
+        playChime('done');
       });
 
-      document.getElementById('btn-toggle-widget')?.addEventListener('click', (e) => {
-        const body = document.getElementById('widget-body');
-        const hidden = body.classList.toggle('hidden');
-        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
+      document.getElementById('cue-banner-done')?.addEventListener('click', () => {
+        document.getElementById('cue-banner')?.classList.add('hidden');
+        const nextHabit = appState.habits.find(h => !h.paused && !isHabitCompletedOnDate(h, appState.selectedDate));
+        if (nextHabit) handleHabitPrimaryClick(nextHabit.id);
       });
 
-      document.getElementById('btn-toggle-today-details')?.addEventListener('click', (e) => {
-        const body = document.getElementById('today-details-body');
-        const hidden = body.classList.toggle('hidden');
-        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
+      document.getElementById('cue-banner-close')?.addEventListener('click', () => {
+        document.getElementById('cue-banner')?.classList.add('hidden');
       });
-
-      // Header buttons
-      document.getElementById('btn-open-modal')?.addEventListener('click', openCreateModal);
-      document.getElementById('btn-close-modal')?.addEventListener('click', closeHabitModal);
-      document.getElementById('btn-cancel-modal')?.addEventListener('click', closeHabitModal);
-      document.getElementById('btn-top-settings')?.addEventListener('click', () => switchTab('settings'));
-      document.getElementById('btn-header-profile')?.addEventListener('click', () => switchTab('settings'));
 
       document.getElementById('btn-sound-toggle')?.addEventListener('click', () => {
         appState.soundEnabled = !appState.soundEnabled;
@@ -2212,120 +2190,106 @@
         if (icon) {
           icon.className = appState.soundEnabled
             ? 'fa-solid fa-volume-high text-sky-500'
-            : 'fa-solid fa-volume-xmark text-slate-400';
+            : 'fa-solid fa-volume-xmark theme-text-muted';
         }
         saveState();
-        showToast(appState.soundEnabled ? 'Sound chimes enabled' : 'Sound muted');
+        showToast(appState.soundEnabled ? 'Sound chimes enabled' : 'Sound chimes muted');
       });
 
-      document.getElementById('btn-test-reminder')?.addEventListener('click', () => {
-        const sample = appState.habits.find(h => !h.paused) || { id: 'sample', name: 'Gentle Habit Check-in' };
-        sendHabitAlertNotification(sample, `⏰ Alert: Time for "${sample.name}"!`);
+      document.getElementById('btn-header-profile')?.addEventListener('click', () => switchTab('settings'));
+      document.getElementById('btn-top-settings')?.addEventListener('click', () => switchTab('settings'));
+      document.getElementById('btn-open-modal')?.addEventListener('click', openCreateModal);
+      document.getElementById('btn-close-modal')?.addEventListener('click', closeHabitModal);
+      document.getElementById('btn-cancel-modal')?.addEventListener('click', closeHabitModal);
+
+      document.getElementById('btn-toggle-guide')?.addEventListener('click', (e) => {
+        const body = document.getElementById('welcome-guide-body');
+        if (!body) return;
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Hide';
       });
 
-      document.getElementById('cue-banner-done')?.addEventListener('click', () => {
-        if (activeCueHabitId) handleHabitPrimaryClick(activeCueHabitId, formatDateKey());
-        document.getElementById('cue-banner')?.classList.add('hidden');
+      document.getElementById('btn-toggle-widget')?.addEventListener('click', (e) => {
+        const body = document.getElementById('widget-body');
+        if (!body) return;
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Minimize';
       });
 
-      document.getElementById('cue-banner-close')?.addEventListener('click', () => {
-        document.getElementById('cue-banner')?.classList.add('hidden');
+      document.getElementById('btn-toggle-today-details')?.addEventListener('click', (e) => {
+        const body = document.getElementById('today-details-body');
+        if (!body) return;
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.textContent = hidden ? 'Expand' : 'Hide';
       });
 
-      // Date navigation
       document.getElementById('btn-prev-day')?.addEventListener('click', () => {
-        const d = new Date(appState.selectedDate + 'T00:00:00');
-        d.setDate(d.getDate() - 1);
-        appState.selectedDate = formatDateKey(d);
+        appState.selectedDate = addDaysToKey(appState.selectedDate, -1);
         saveState();
-        renderAll();
+        renderTodayView();
       });
 
       document.getElementById('btn-next-day')?.addEventListener('click', () => {
-        const d = new Date(appState.selectedDate + 'T00:00:00');
-        d.setDate(d.getDate() + 1);
-        appState.selectedDate = formatDateKey(d);
+        appState.selectedDate = addDaysToKey(appState.selectedDate, 1);
         saveState();
-        renderAll();
+        renderTodayView();
       });
 
       document.getElementById('btn-today-reset')?.addEventListener('click', () => {
         appState.selectedDate = formatDateKey();
         saveState();
-        renderAll();
-      });
-
-      document.getElementById('toggle-show-all')?.addEventListener('change', (e) => {
-        appState.showPaused = e.target.checked;
-        saveState();
         renderTodayView();
       });
 
-      // Tag dropdown sync
+      document.getElementById('toggle-show-all')?.addEventListener('change', (e) => {
+        showPausedHabits = !!e.target.checked;
+        renderTodayView();
+      });
+
       document.getElementById('habit-tag-select')?.addEventListener('change', (e) => {
         if (e.target.value) {
-          document.getElementById('habit-tag').value = e.target.value;
+          const tagInput = document.getElementById('habit-tag');
+          if (tagInput) tagInput.value = e.target.value;
         }
       });
 
-      // Goal type switcher (Amount of Times vs Duration)
-      document.getElementById('habit-goal-type')?.addEventListener('change', (e) => {
-        syncGoalTypeInputs(e.target.value);
-      });
+      document.getElementById('habit-cadence')?.addEventListener('change', syncHabitModalFields);
+      document.getElementById('habit-goal-type')?.addEventListener('change', syncHabitModalFields);
 
-      // Cadence switcher (Every Day vs X Times a Week)
-      document.getElementById('habit-cadence')?.addEventListener('change', (e) => {
-        syncCadenceInputs(e.target.value);
-      });
-
-      // Save Habit Form
       document.getElementById('habit-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('habit-edit-id')?.value || '';
         const name = (document.getElementById('habit-name')?.value || '').trim();
         if (!name) return;
 
-        const rawTag = document.getElementById('habit-tag')?.value || 'General';
-        const registeredTag = ensureCustomTagRegistered(rawTag);
-        const cadence = document.getElementById('habit-cadence')?.value === 'weekly' ? 'weekly' : 'daily';
-        const weeklyTarget = Math.max(1, Math.min(7, parseInt(document.getElementById('habit-weekly-target')?.value || '3', 10) || 3));
-        const goalType = document.getElementById('habit-goal-type')?.value === 'duration' ? 'duration' : 'count';
-        const rawDurationVal = parseInt(document.getElementById('habit-duration-mins')?.value || '15', 10);
-        const rawCountVal = parseInt(document.getElementById('habit-target')?.value || '1', 10);
+        const tag = (document.getElementById('habit-tag')?.value || '').trim() || 'General';
+        const cadence = document.getElementById('habit-cadence')?.value || 'daily';
+        const weeklyTarget = Math.max(1, Math.min(7, Number(document.getElementById('habit-weekly-target')?.value) || 3));
+        const goalType = document.getElementById('habit-goal-type')?.value || 'count';
         const targetCount = goalType === 'duration'
-          ? Math.max(1, rawDurationVal || 15)
-          : Math.max(1, rawCountVal || 1);
-        const rawUnit = (document.getElementById('habit-unit')?.value || '').trim();
-        const unit = goalType === 'duration' ? 'mins' : rawUnit;
+          ? Math.max(1, Number(document.getElementById('habit-duration-mins')?.value) || 15)
+          : Math.max(1, Number(document.getElementById('habit-target')?.value) || 1);
+        const unit = goalType === 'duration'
+          ? 'mins'
+          : ((document.getElementById('habit-unit')?.value || '').trim() || 'times');
         const reminderTime = document.getElementById('habit-reminder-time')?.value || '';
         const repeatInterval = document.getElementById('habit-repeat-interval')?.value || 'daily';
         const cue = (document.getElementById('habit-cue')?.value || '').trim();
         const miniVersion = (document.getElementById('habit-mini')?.value || '').trim();
 
         if (editId) {
-          const idx = appState.habits.findIndex(item => item.id === editId);
-          if (idx !== -1) {
-            appState.habits[idx] = {
-              ...appState.habits[idx],
-              name,
-              tag: registeredTag,
-              cadence,
-              weeklyTarget,
-              goalType,
-              targetCount,
-              unit,
-              reminderTime,
-              repeatInterval,
-              cue,
-              miniVersion
-            };
+          const existing = appState.habits.find(item => item.id === editId);
+          if (existing) {
+            Object.assign(existing, {
+              name, tag, cadence, weeklyTarget, goalType, targetCount, unit, reminderTime, repeatInterval, cue, miniVersion
+            });
           }
-          showToast('Habit updated!');
+          showToast(`Updated "${name}"`);
         } else {
           appState.habits.push({
-            id: 'h_' + Date.now(),
+            id: 'h-' + Date.now(),
             name,
-            tag: registeredTag,
+            tag,
             cadence,
             weeklyTarget,
             goalType,
@@ -2337,142 +2301,129 @@
             miniVersion,
             paused: false
           });
-          showToast(reminderTime ? `Habit added with ${reminderTime} alert!` : 'Habit added!');
+          showToast(`Added "${name}"`);
         }
 
-        syncTagDropdowns(registeredTag);
         saveState();
         closeHabitModal();
         renderAll();
       });
 
-      // Constellation Claims
       document.getElementById('btn-claim-solo-constellation')?.addEventListener('click', () => {
-        appState.skyGame.charms = (appState.skyGame.charms || 0) + 1;
-        appState.skyGame.litStars = [];
-        appState.skyGame.links = [];
-        selectedStarToConnect = null;
-        appState.skyGame.completedConstellations = (appState.skyGame.completedConstellations || 0) + 1;
-        playChime('done');
+        appState.charms = (Number(appState.charms) || 0) + 1;
+        appState.soloSkySeed = (Number(appState.soloSkySeed) || 0) + 1;
+        appState.soloLitStars = [];
+        appState.soloLinks = [];
+        selectedSoloStarIndex = null;
+        playChime('star');
         saveState();
         renderTogetherView();
-        showToast('Claimed +1 ⭐ Sky Charm! New star names appeared.');
+        showToast('⭐ Sky Charm claimed! New star positions unlocked.');
       });
 
       document.getElementById('btn-claim-group-galaxy')?.addEventListener('click', () => {
-        appState.skyGame.starlight = (appState.skyGame.starlight || 0) + 2;
-        appState.skyGame.charms = (appState.skyGame.charms || 0) + 1;
-        appState.groupGalaxy.litCount = 0;
-        appState.groupGalaxy.completedGalaxies = (appState.groupGalaxy.completedGalaxies || 0) + 1;
-        playChime('done');
+        appState.starlight = (Number(appState.starlight) || 0) + 2;
+        appState.charms = (Number(appState.charms) || 0) + 1;
+        appState.groupSkySeed = (Number(appState.groupSkySeed) || 0) + 1;
+        appState.groupLitStars = [];
+        appState.groupLinks = [];
+        selectedGroupStarIndex = null;
+        playChime('star');
         saveState();
         renderTogetherView();
         renderTodayView();
-        showToast('Group Galaxy celebrated! +2 ✨ Starlight & +1 ⭐ Charm');
+        showToast('Galaxy celebrated! +2 ✨ Starlight & +1 ⭐ Charm');
       });
 
-      // Friends & Group
       document.getElementById('form-add-friend')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nameInput = document.getElementById('friend-name-input');
-        const habitInput = document.getElementById('friend-habit-input');
-        const name = nameInput.value.trim();
+        const nameIn = document.getElementById('friend-name-input');
+        const habitIn = document.getElementById('friend-habit-input');
+        const name = (nameIn?.value || '').trim();
         if (!name) return;
+        const habit = (habitIn?.value || '').trim() || 'Daily Gentle Habit';
         appState.friends.push({
-          id: 'f_' + Date.now(),
+          id: 'f-' + Date.now(),
           name,
-          habit: habitInput.value.trim() || 'Daily Habit',
-          doneToday: false,
-          cheers: 0
+          habit,
+          checkedInToday: false
         });
-        nameInput.value = '';
-        habitInput.value = '';
+        if (nameIn) nameIn.value = '';
+        if (habitIn) habitIn.value = '';
         saveState();
         renderTogetherView();
-        showToast(`${name} joined your Habit Circle!`);
+        showToast(`Added ${name} to your Habit Circle!`);
       });
 
-      document.getElementById('btn-copy-invite')?.addEventListener('click', () => {
-        const baseUrl = (window.location && window.location.href && window.location.href.startsWith('http'))
-          ? window.location.href.split('#')[0]
-          : 'https://gentlestride.app/circle';
-        const inviteCode = 'GS-' + String((appState.friends?.length || 0) + 12).padStart(3, '0');
-        const joinUrl = `${baseUrl}?invite=${encodeURIComponent(inviteCode)}`;
-        const text = `Join my GentleStride Habit Circle (${joinUrl}) so we can light our 12-star constellation together!`;
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Invite link copied!');
-      });
+      document.getElementById('btn-copy-invite')?.addEventListener('click', copyInviteLink);
+      document.getElementById('invite-accept')?.addEventListener('click', acceptInvite);
+      document.getElementById('invite-decline')?.addEventListener('click', declineInvite);
 
-      // Profile & Auth in Settings
       document.getElementById('form-profile-details')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('profile-name-input').value.trim();
-        const email = document.getElementById('profile-email-input').value.trim();
-        const avatar = document.getElementById('profile-avatar-input').value.trim() || (name ? name[0].toUpperCase() : '');
-        if (!name) {
-          appState.profile = { signedIn: false, name: '', email: '', avatar: '' };
-          saveState();
-          renderProfileUI();
-          showToast('Enter a display name to set up an account.');
-          return;
-        }
-        appState.profile = { signedIn: true, name, email, avatar };
+        const name = (document.getElementById('profile-name-input')?.value || '').trim();
+        const email = (document.getElementById('profile-email-input')?.value || '').trim();
+        const avatar = (document.getElementById('profile-avatar-input')?.value || '').trim();
+        appState.profile = {
+          signedIn: !!(name || email || avatar),
+          name,
+          email,
+          avatar
+        };
         saveState();
         renderProfileUI();
         showToast('Profile details saved!');
       });
 
       document.getElementById('btn-auth-toggle')?.addEventListener('click', () => {
-        appState.profile = { signedIn: false, name: '', email: '', avatar: '' };
+        appState.profile = {
+          signedIn: false,
+          name: '',
+          email: '',
+          avatar: ''
+        };
         saveState();
         renderProfileUI();
-        showToast('Logged out and cleared profile details.');
+        showToast('Logged out and cleared profile information.');
       });
 
-      // Browser Notification Permission Button
       document.getElementById('btn-enable-notifications')?.addEventListener('click', () => {
-        if (!('Notification' in window)) {
-          showToast('In-app alerts are active (browser popups unsupported here).');
-          return;
+        if ('Notification' in window) {
+          Notification.requestPermission().then(perm => {
+            showToast(perm === 'granted' ? 'Browser alerts enabled!' : 'Using in-app habit alert banners.');
+          });
+        } else {
+          showToast('In-app habit alert banners are active!');
         }
-        Notification.requestPermission().then(perm => {
-          const statusEl = document.getElementById('settings-notif-status');
-          if (statusEl) statusEl.textContent = `Browser alert permission: ${perm}`;
-          showToast(perm === 'granted' ? 'Browser habit alerts enabled!' : 'Using in-app habit alerts.');
-        }).catch(() => {});
       });
 
-      // Bottom Nav Tabs
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const tab = btn.getAttribute('data-tab');
-          const label = btn.getAttribute('title') || btn.querySelector('span')?.textContent || tab;
-          showMobileNavPopup(label);
+          const label = btn.getAttribute('aria-label') || tab;
           switchTab(tab);
+
+          const popup = document.getElementById('mobile-nav-popup');
+          if (popup && window.innerWidth < 640) {
+            popup.textContent = label;
+            popup.classList.remove('hidden');
+            clearTimeout(mobilePopupTimeout);
+            mobilePopupTimeout = setTimeout(() => {
+              popup.classList.add('hidden');
+            }, 1100);
+          }
         });
       });
 
-      switchTab('today');
-      checkScheduledReminders();
-      if (!timerTickInterval) {
-        timerTickInterval = setInterval(tickActiveTimers, 1000);
+      // Detect incoming invite link and show banner
+      const incomingInvite = parseInviteFromUrl();
+      if (incomingInvite && incomingInvite.name) {
+        showInviteBanner(incomingInvite);
+        switchTab('together');
       }
-      setInterval(() => {
-        syncDayRollover();
-        checkScheduledReminders();
-      }, 5000);
 
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) {
-          syncDayRollover();
-          checkScheduledReminders();
-        }
-      });
+      switchTab('today');
+      renderAll();
     });
   </script>
 </body>
