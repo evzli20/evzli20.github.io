@@ -961,7 +961,7 @@
 
     function getWeeklyCompletionsCount(habit, refDateKey) {
       const dt = parseDateKey(refDateKey);
-      const dayOfWeek = dt.getDay(); // 0 Sun .. 6 Sat
+      const dayOfWeek = dt.getDay();
       const mondayOffset = (dayOfWeek + 6) % 7;
       const monday = new Date(dt);
       monday.setDate(dt.getDate() - mondayOffset);
@@ -1961,7 +1961,7 @@
     function parseInviteFromUrl() {
       try {
         const params = new URLSearchParams(window.location.search);
-        const name = (params.get('invite') || '').trim(); // URLSearchParams already decodes
+        const name = (params.get('invite') || '').trim();
         if (!name) return null;
         return { name, habit: (params.get('habit') || '').trim() || 'Shared Habit' };
       } catch (e) {
@@ -1983,7 +1983,7 @@
         url.searchParams.delete('circle');
         url.searchParams.delete('habit');
         window.history.replaceState({}, '', url.pathname + url.search + url.hash);
-      } catch (e) { /* file:// or restricted context — ignore */ }
+      } catch (e) { /* ignore restricted context */ }
     }
 
     function acceptInvite() {
@@ -2023,7 +2023,6 @@
       const inviteUrl = `${baseUrl}?${params.toString()}`;
       const inviteText = `Join my GentleStride Habit Circle to light up our 12-star constellation together! ${inviteUrl}`;
 
-      // 1) Modern async clipboard (secure contexts)
       try {
         if (navigator.clipboard && window.isSecureContext) {
           await navigator.clipboard.writeText(inviteText);
@@ -2032,7 +2031,6 @@
         }
       } catch (e) { /* fall through */ }
 
-      // 2) Legacy textarea fallback
       try {
         const temp = document.createElement('textarea');
         temp.value = inviteText;
@@ -2049,8 +2047,7 @@
         }
       } catch (e) { /* fall through */ }
 
-      // 3) Manual copy so the link is never lost
-      window.prompt('Copy your invite link:', inviteText);
+      showToast('Invite link: ' + inviteUrl);
     }
 
     /* Modal Helpers */
