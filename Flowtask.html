@@ -1,0 +1,1939 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowTask — Smart Tasks, Habits & 2027 Goals</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'Noto Serif SC', 'cursive', 'serif']
+          },
+          colors: {
+            brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+            inkBlue: 'var(--accent-dark, #1d4ed8)',
+            inkDeep: 'var(--accent-deep, #1e3a8a)',
+            sticky: 'var(--sticky-bg, #eff6ff)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent-400: #60a5fa;
+      --accent-500: #3b82f6;
+      --accent-600: #2563eb;
+      --accent-700: #1d4ed8;
+      --accent-rgb: 37, 99, 235;
+      --accent-soft-rgb: 59, 130, 246;
+      --sticky-bg: #eff6ff;
+      --sticky-bg-end: #dbeafe;
+      --sticky-border: #93c5fd;
+    }
+    html[data-accent="sky"] {
+      --accent-400: #38bdf8;
+      --accent-500: #0ea5e9;
+      --accent-600: #0284c7;
+      --accent-700: #0369a1;
+      --accent-rgb: 2, 132, 199;
+      --accent-soft-rgb: 14, 165, 233;
+      --sticky-bg: #f0f9ff;
+      --sticky-bg-end: #e0f2fe;
+      --sticky-border: #7dd3fc;
+    }
+    html[data-accent="indigo"] {
+      --accent-400: #818cf8;
+      --accent-500: #6366f1;
+      --accent-600: #4f46e5;
+      --accent-700: #4338ca;
+      --accent-rgb: 79, 70, 229;
+      --accent-soft-rgb: 99, 102, 241;
+      --sticky-bg: #eef2ff;
+      --sticky-bg-end: #e0e7ff;
+      --sticky-border: #a5b4fc;
+    }
+    html[data-accent="emerald"] {
+      --accent-400: #34d399;
+      --accent-500: #10b981;
+      --accent-600: #059669;
+      --accent-700: #047857;
+      --accent-rgb: 5, 150, 105;
+      --accent-soft-rgb: 16, 185, 129;
+      --sticky-bg: #ecfdf5;
+      --sticky-bg-end: #d1fae5;
+      --sticky-border: #6ee7b7;
+    }
+    html[data-accent="rose"] {
+      --accent-400: #fb7185;
+      --accent-500: #f43f5e;
+      --accent-600: #e11d48;
+      --accent-700: #be123c;
+      --accent-rgb: 225, 29, 72;
+      --accent-soft-rgb: 244, 63, 94;
+      --sticky-bg: #fff1f2;
+      --sticky-bg-end: #ffe4e6;
+      --sticky-border: #fda4af;
+    }
+    html[data-accent="amber"] {
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #d97706;
+      --accent-700: #b45309;
+      --accent-rgb: 217, 119, 6;
+      --accent-soft-rgb: 245, 158, 11;
+      --sticky-bg: #fffbeb;
+      --sticky-bg-end: #fef3c7;
+      --sticky-border: #fcd34d;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(var(--accent-soft-rgb), 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.45); }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.65); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+    }
+    .listening-pulse { animation: pulse-ring 1.5s infinite; }
+
+    .drawer-enter { animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0.6; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .blue-wavy {
+      text-decoration: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: var(--accent-600);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+
+    .red-circle-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50% 47% 52% 48% / 48% 52% 47% 50%;
+      border: 2px solid var(--accent-600);
+      color: var(--accent-600);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .dark .red-circle-num {
+      border-color: var(--accent-400);
+      color: var(--accent-400);
+    }
+    .red-circle-num.checked {
+      background-color: var(--accent-600);
+      border-color: var(--accent-600);
+      color: #ffffff;
+      transform: scale(1.06) rotate(-4deg);
+      box-shadow: 0 3px 10px rgba(var(--accent-rgb), 0.3);
+    }
+
+    .red-pill-highlight {
+      display: inline-block;
+      border: 1.5px solid rgba(var(--accent-rgb), 0.55);
+      border-radius: 999px;
+      padding: 0.05rem 0.5rem;
+      color: var(--accent-700);
+      font-weight: 700;
+      background: rgba(var(--accent-soft-rgb), 0.09);
+    }
+    .dark .red-pill-highlight {
+      color: var(--accent-400);
+      border-color: rgba(var(--accent-soft-rgb), 0.45);
+      background: rgba(var(--accent-soft-rgb), 0.16);
+    }
+
+    .dashed-quote {
+      border: 2px dashed rgba(var(--accent-rgb), 0.45);
+      border-radius: 14px;
+      background: rgba(var(--accent-soft-rgb), 0.04);
+    }
+
+    .sticky-note {
+      background: linear-gradient(135deg, var(--sticky-bg) 0%, var(--sticky-bg-end) 100%);
+      border: 1.5px solid var(--sticky-border);
+      box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.12);
+    }
+    .dark .sticky-note {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.32) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border-color: rgba(var(--accent-soft-rgb), 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-accent-bg { background-color: var(--accent-600); }
+    .theme-accent-bg:hover { background-color: var(--accent-700); }
+    .theme-accent-text { color: var(--accent-600); }
+    .dark .theme-accent-text { color: var(--accent-400); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-500/30">
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 h-14 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 lg:px-5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button id="sidebar-toggle" onclick="toggleSidebar()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Toggle sidebar">
+          <i data-lucide="panel-left" class="w-5 h-5"></i>
+        </button>
+        <div class="flex items-center gap-2 cursor-pointer" onclick="setView('my-day')">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold shadow-sm shadow-blue-500/25">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+          <span class="font-bold text-base sm:text-lg tracking-tight">FlowTask</span>
+          <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">Tasks · Habits · 2027</span>
+        </div>
+      </div>
+
+      <!-- Global Search (Desktop) -->
+      <div class="flex-1 max-w-md mx-2 hidden md:block relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input id="global-search" type="text" oninput="syncSearchQuery(this.value)" placeholder="Search tasks, notes, tags (#school), or projects..." class="w-full pl-9 pr-4 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition" />
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="openMobileSearchModal()" class="md:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Search tasks">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </button>
+        <button onclick="openFeatureGuideModal()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-xs font-semibold flex items-center gap-1 transition" title="How FlowTask Works">
+          <i data-lucide="help-circle" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+          <span class="hidden sm:inline">Guide</span>
+        </button>
+        <div id="sync-badge" onclick="toggleOfflineMode()" title="Click to simulate offline/online mode" class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 select-none">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="sync-text" class="hidden sm:inline">Synced</span>
+        </div>
+        <button onclick="openDailyReviewModal('morning')" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:hover:bg-blue-500/25 dark:text-blue-300 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Daily Review</span>
+        </button>
+        <button onclick="openThemeModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Theme & Appearance">
+          <i data-lucide="palette" class="w-4 h-4 theme-accent-text"></i>
+        </button>
+        <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Toggle light/dark mode">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Body Shell -->
+    <div class="flex-1 flex relative overflow-hidden">
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+
+      <!-- Sidebar -->
+      <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto">
+        <div class="p-3 space-y-5">
+          <!-- Tasks -->
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Tasks</div>
+            <button data-nav="my-day" onclick="setView('my-day')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="sun" class="w-4 h-4 text-blue-600"></i> My Day</span>
+              <span id="badge-my-day" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+            <button data-nav="important" onclick="setView('important')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="star" class="w-4 h-4 text-blue-500"></i> Important</span>
+              <span id="badge-important" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+            <button data-nav="upcoming" onclick="setView('upcoming')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="calendar-range" class="w-4 h-4 text-blue-600"></i> Upcoming</span>
+              <span id="badge-upcoming" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+            <button data-nav="all" onclick="setView('all')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4 text-blue-500"></i> All Tasks</span>
+              <span id="badge-all" class="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+          </div>
+
+          <!-- Focus & Review -->
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Focus & Review</div>
+            <button data-nav="habits" onclick="setView('habits')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="flame" class="w-4 h-4 text-blue-600"></i> Habits & Routines</span>
+            </button>
+            <button data-nav="focus" onclick="setView('focus')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="timer" class="w-4 h-4 text-blue-500"></i> Focus Timer</span>
+            </button>
+            <button data-nav="analytics" onclick="setView('analytics')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i> Weekly Progress</span>
+            </button>
+          </div>
+
+          <!-- 2027 Goals & Card -->
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">2027 Goals & Card</div>
+            <button data-nav="groundwork" onclick="setView('groundwork')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="compass" class="w-4 h-4 text-blue-600"></i> 2027 Goals & Card</span>
+              <span id="badge-gw" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">0/21</span>
+            </button>
+          </div>
+
+          <!-- Projects / Folders -->
+          <div>
+            <div class="flex items-center justify-between px-2.5 pb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Projects</span>
+              <button onclick="openNewProjectModal()" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-blue-600 transition" title="Add project">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div id="project-list" class="space-y-0.5"></div>
+          </div>
+
+          <!-- Tags -->
+          <div>
+            <div class="px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Tags</div>
+            <div id="tag-list" class="flex flex-wrap gap-1.5 px-2"></div>
+          </div>
+
+          <!-- Help & Setup -->
+          <div class="space-y-0.5">
+            <div class="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Help & Setup</div>
+            <button data-nav="integrations" onclick="setView('integrations')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="plug" class="w-4 h-4 text-blue-500"></i> Sync & Integrations</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+            <span>Completed today</span>
+            <span id="sidebar-done-ratio" class="font-semibold text-slate-700 dark:text-slate-200">0/0</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="sidebar-done-bar" class="h-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex gap-1.5 pt-1">
+            <button onclick="exportData()" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition flex items-center justify-center gap-1" title="Export JSON backup">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+            </button>
+            <button onclick="document.getElementById('import-file').click()" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition flex items-center justify-center gap-1" title="Import JSON backup">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+            </button>
+            <input id="import-file" type="file" accept="application/json" class="hidden" onchange="importData(event)" />
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <!-- View Toolbar & Quick Capture -->
+        <div class="p-4 lg:p-6 pb-3 space-y-4 border-b border-slate-200/60 dark:border-slate-800/60 bg-white/40 dark:bg-slate-900/30">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 id="view-title" class="text-xl sm:text-2xl font-bold tracking-tight">My Day</h1>
+                <span id="view-date" class="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400"></span>
+              </div>
+              <p id="view-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Focused daily plan. Unfinished tasks carry over automatically.</p>
+            </div>
+
+            <!-- Layout Switcher (shown on task views) -->
+            <div id="layout-switcher" class="flex items-center p-1 rounded-xl bg-slate-200/75 dark:bg-slate-800/90 border border-slate-300/50 dark:border-slate-700/60">
+              <button data-layout="list" onclick="setLayout('list')" class="layout-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                <i data-lucide="list-todo" class="w-3.5 h-3.5"></i> List
+              </button>
+              <button data-layout="kanban" onclick="setLayout('kanban')" class="layout-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                <i data-lucide="kanban" class="w-3.5 h-3.5"></i> Kanban
+              </button>
+              <button data-layout="calendar" onclick="setLayout('calendar')" class="layout-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Calendar
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Capture Bar (Natural Language + Voice) -->
+          <form id="quick-capture-form" onsubmit="handleQuickCapture(event)" class="relative">
+            <div class="flex items-center gap-2 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+              <button type="button" onclick="quickAddStarToggle()" id="qc-star-btn" class="p-2 rounded-xl text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Mark as Important">
+                <i data-lucide="star" class="w-4 h-4"></i>
+              </button>
+              <input id="quick-capture-input" type="text" oninput="updateNlpPreview()" placeholder='Quick capture: e.g. "Submit report Friday at 4 PM #school !high"' class="flex-1 bg-transparent text-sm outline-none px-1 py-1.5 placeholder:text-slate-400" autocomplete="off" />
+              <button id="voice-btn" type="button" onclick="toggleVoiceInput()" class="p-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800 transition" title="Voice-to-Task entry">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-blue-600/25 transition flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Task</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 px-1">
+              Tip: Type naturally with a day/time (like <span class="font-medium text-slate-700 dark:text-slate-300">"Friday at 4 PM"</span>), <span class="font-medium text-slate-700 dark:text-slate-300">#tag</span>, or <span class="font-medium text-slate-700 dark:text-slate-300">!high</span> — or tap the mic to speak.
+            </p>
+            <!-- Live NLP Parsed Chips -->
+            <div id="nlp-preview" class="hidden flex-wrap items-center gap-1.5 mt-2 px-1 text-xs"></div>
+          </form>
+        </div>
+
+        <!-- Dynamic Content Viewport -->
+        <div id="viewport" class="flex-1 p-4 lg:p-6 overflow-y-auto"></div>
+      </main>
+
+      <!-- Task Detail Slide-Over Drawer -->
+      <aside id="task-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[430px] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl hidden flex-col drawer-enter">
+        <div id="drawer-content" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Generic Modal Container -->
+  <div id="modal-backdrop" onclick="if(event.target===this)closeModal()" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div id="modal-card" class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Modular Application Scripts -->
+  <script id="flowtask-dates-and-audio">
+    const STORAGE_KEY = 'flowtask_pro_v1';
+    let audioCtxInstance = null;
+
+    // Format a local Date object as YYYY-MM-DD without UTC timezone drift
+    function formatLocalDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function todayStr() {
+      return formatLocalDate(new Date());
+    }
+
+    function addDaysStr(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + Number(days || 0));
+      return formatLocalDate(d);
+    }
+
+    function getAudioContext() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!audioCtxInstance || audioCtxInstance.state === 'closed') {
+          audioCtxInstance = new AudioCtx();
+        }
+        if (audioCtxInstance.state === 'suspended') {
+          audioCtxInstance.resume().catch(() => {});
+        }
+        return audioCtxInstance;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        if (type === 'check') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        }
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (e) { /* audio blocked */ }
+    }
+  </script>
+
+  <script id="flowtask-state-and-content">
+    const GW_CONTENT = {
+      en: {
+        tabs: ['Daily', 'Weekly', 'Monthly', 'Annual'],
+        quotes: {
+          daily: '“Anyone who can get up early every day is someone who didn’t stay up late the night before.”',
+          weekly: '“When the Buddha preached, even the lamp wicks became spirits and the oil-stealing rat attained enlightenment. What is common knowledge at the top is often a closely guarded secret at the bottom.”',
+          monthly: '“Money you can’t see is money you actually keep.”',
+          annual: '“If you write down ten things, you won’t finish a single one by year’s end.”'
+        },
+        habits: {
+          daily: [
+            { id: 'd1', badge: '22:50', title: 'Put phone in the living room to charge at 22:50', detail: 'No charger in the bedroom. Early mornings are won the night before.' },
+            { id: 'd2', badge: '40 + 12', title: 'Commute: listen only, don’t scroll', detail: '40 audiobooks a year + 30 min physical book before bed (12 books/yr).' },
+            { id: 'd3', badge: 'Top 3', title: 'Write 3 things for tomorrow before bed', detail: 'Tackle the hardest one first the next morning.' },
+            { id: 'd4', badge: '8,000', title: 'Walk 8,000 steps daily & 30 push-ups every other day', detail: 'No gym needed. Stick with it for a year and watch your confidence grow.' },
+            { id: 'd5', badge: '1 min', title: 'Check the mirror before leaving', detail: 'Hair, collar, and shoes. People decide before you say a word.' }
+          ],
+          weekly: [
+            { id: 'w1', badge: '½ day', title: 'Library or study room deep dive', detail: 'Lock your phone in a locker, close the door, dig into one topic.' },
+            { id: 'w2', badge: '10 km', title: 'Sunday 7 AM walk (7–10 km, no headphones)', detail: 'Walk until you break a sweat and walk yourself out of your own head.' },
+            { id: 'w3', badge: '1 post', title: 'Publish something you wrote every week', detail: 'Write for a full year before worrying whether anyone reads it.' },
+            { id: 'w4', badge: 'Sun 8 PM', title: 'Fixed video call with parents & book tickets early', detail: 'Reserve holiday tickets one month in advance.' },
+            { id: 'w5', badge: 'Pay tab', title: 'Coffee or meal with someone better than you', detail: 'Prepare 3 sharp questions and always pick up the tab.' }
+          ],
+          monthly: [
+            { id: 'm1', badge: '20%', title: 'Auto-transfer 20% on payday to an unlinked card', detail: 'No quick-pay linked—or invest straight into a broad index fund.' },
+            { id: 'm2', badge: 'Last Sun', title: 'Clear wardrobe & contacts', detail: 'Donate unworn clothes (1 yr); prune contacts silent for 3 yrs.' },
+            { id: 'm3', badge: '1 page', title: 'Use AI to dissect one profitable business case', detail: 'Cost, customer spend, repeat rate—then handwrite a full page.' },
+            { id: 'm4', badge: 'Solo', title: 'Explore an unfamiliar neighborhood alone for half a day', detail: 'No check-ins, no photos. Break out of the home-work loop.' },
+            { id: 'm5', badge: 'Unpaid', title: 'Spend one afternoon doing something unpaid', detail: 'Community event, helping a neighbor, or mentoring newcomers.' }
+          ],
+          annual: [
+            { id: 'a1', badge: 'Only 3', title: 'New Year’s Day: write ONLY three things for the year', detail: 'Zero side projects allowed.' },
+            { id: 'a2', badge: 'March', title: 'Book a regular health checkup for you & your parents', detail: 'Never gamble decades to save one afternoon.' },
+            { id: 'a3', badge: 'DCA', title: 'Review S&P 500 & Nasdaq 100 once a year, delete the app', detail: 'Daily market checkers usually earn less than those who delete the app.' },
+            { id: 'a4', badge: '5 days', title: 'Spend 5 full days where you don’t speak the language', detail: 'See how others live; your worries shrink when you return.' },
+            { id: 'a5', badge: '2 trips', title: 'Return home for Qingming & Spring Festival', detail: 'Honor ancestors and share a drink with childhood friends.' },
+            { id: 'a6', badge: 'AI Plan', title: 'Compile your whole year and feed it to AI', detail: 'Review what worked and draft next year’s blueprint.' }
+          ]
+        },
+        mirrorItems: ['Hair', 'Collar', 'Shoes']
+      },
+      zh: {
+        tabs: ['每天', '每周', '每月', '每年'],
+        quotes: {
+          daily: '「能早起的人，头天晚上都没熬夜。」',
+          weekly: '「佛祖讲经，灯芯成精，老鼠得道。上层的常识，是底层天大的秘密。」',
+          monthly: '「看不见的钱，才存得下。」',
+          annual: '「写十件的，年底一件都结不了账。」'
+        },
+        habits: {
+          daily: [
+            { id: 'd1', badge: '22:50', title: '手机 22:50 放客厅充电，卧室不留充电器', detail: '能早起的人，头天晚上都没熬夜。' },
+            { id: 'd2', badge: '40+12本', title: '通勤只听不刷：一年 40 本有声书', detail: '睡前纸书半小时，一年再加 12 本。' },
+            { id: 'd3', badge: '三件事', title: '睡前写下明天三件事', detail: '第二天先啃最难的那件，拖到晚上大概率黄了。' },
+            { id: 'd4', badge: '8000步', title: '每天 8000 步，隔天 30 个俯卧撑', detail: '不用去健身房，坚持一年人会变自信。' },
+            { id: 'd5', badge: '1分钟', title: '出门照镜子一分钟：头发、领口、鞋面', detail: '你还没开口，别人已经给你下了判断。' }
+          ],
+          weekly: [
+            { id: 'w1', badge: '半天', title: '每周半天图书馆：手机锁柜', detail: '关门啃透一个专题。' },
+            { id: 'w2', badge: '10公里', title: '周日早 7 点走 7–10 公里，不带耳机', detail: '走到出汗，想不通的事走着走着就通了。' },
+            { id: 'w3', badge: '发一条', title: '每周发一条自己写的东西', detail: '写够一年再谈有没有人看。' },
+            { id: 'w4', badge: '周日8点', title: '周日晚 8 点固定和爸妈视频', detail: '节假票提前一个月订。' },
+            { id: 'w5', badge: '记得买单', title: '每周约一个比你强的人喝咖啡', detail: '备 3 个问题，请教完记得买单。' }
+          ],
+          monthly: [
+            { id: 'm1', badge: '20%', title: '工资到账先转 20% 到不绑快捷支付的卡', detail: '看不见的钱才存得下，或直接定投宽基指数。' },
+            { id: 'm2', badge: '末周日', title: '清一次衣柜和通讯录', detail: '一年没穿的捐，三年没聊的删。' },
+            { id: 'm3', badge: '一页纸', title: '用 AI 拆一个赚钱案例', detail: '成本、客单、回头客，手写满一页纸。' },
+            { id: 'm4', badge: '一个人', title: '去一个没逛过的城区走半天', detail: '不打卡不拍照，打破两点一线。' },
+            { id: 'm5', badge: '不给钱', title: '腾一个下午，做一件不给钱的事', detail: '社区活动、帮邻居、回答新人问题。' }
+          ],
+          annual: [
+            { id: 'a1', badge: '三件事', title: '元旦写一页纸：明年只干三件事', detail: '多一件都不写，写十件年底一件都结不了账。' },
+            { id: 'a2', badge: '三月', title: '三月固定体检，把爸妈那份一起约上', detail: '省几百块，赌的是后面几十年。' },
+            { id: 'a3', badge: '定投', title: '检查一次投资：标普 500 和纳指 100', detail: '定投买完删软件，十年见分晓。' },
+            { id: 'a4', badge: '五天', title: '去一个语言不通的地方，待满五天', detail: '回来再看自己的烦恼，会小一点。' },
+            { id: 'a5', badge: '回老家', title: '清明和春节回老家', detail: '给祖辈上坟，跟发小喝顿酒。' },
+            { id: 'a6', badge: 'AI复盘', title: '全年清单投喂给 AI', detail: '协助制定新一年的计划。' }
+          ]
+        },
+        mirrorItems: ['头发', '领口', '鞋面']
+      }
+    };
+
+    const defaultState = {
+      theme: 'dark',
+      accentTheme: 'blue',
+      lang: 'en',
+      isOnline: typeof navigator !== 'undefined' ? navigator.onLine !== false : true,
+      activeView: 'my-day',
+      activeLayout: 'list',
+      quickStar: false,
+      showGuideBanner: true,
+      projects: [
+        { id: 'p-school', name: 'School', color: '#3b82f6', sharedWith: ['Alex', 'Maya'] },
+        { id: 'p-personal', name: 'Personal', color: '#2563eb', sharedWith: [] },
+        { id: 'p-hobbies', name: 'Hobbies', color: '#0284c7', sharedWith: ['Sam'] }
+      ],
+      tasks: [
+        {
+          id: 't1',
+          title: 'Submit capstone proposal draft',
+          notes: 'Include methodology table and weekly milestones.',
+          projectId: 'p-school',
+          tags: ['school', 'urgent'],
+          priority: 'high',
+          status: 'in-progress',
+          important: true,
+          myDay: true,
+          startDate: addDaysStr(-1),
+          dueDate: todayStr(),
+          dueTime: '16:00',
+          timeBlockHour: 14,
+          recurrence: 'none',
+          locationReminder: { enabled: true, trigger: 'arrive', place: 'Library / Campus' },
+          subtasks: [
+            { id: 's1', title: 'Outline research question', done: true },
+            { id: 's2', title: 'Add 3 citations', done: false }
+          ],
+          attachments: [{ name: 'proposal_outline.pdf', size: '240 KB' }],
+          completedAt: null
+        },
+        {
+          id: 't2',
+          title: 'Carry-over: Grocery & meal prep list',
+          notes: 'Picked up from yesterday’s My Day list.',
+          projectId: 'p-personal',
+          tags: ['errands'],
+          priority: 'medium',
+          status: 'todo',
+          important: false,
+          myDay: true,
+          startDate: addDaysStr(-1),
+          dueDate: addDaysStr(-1),
+          dueTime: '18:30',
+          timeBlockHour: null,
+          recurrence: 'weekly',
+          locationReminder: { enabled: true, trigger: 'arrive', place: 'Grocery Store' },
+          subtasks: [
+            { id: 's3', title: 'Oats, bananas, Greek yogurt', done: false },
+            { id: 's4', title: 'Chicken breast & greens', done: false }
+          ],
+          attachments: [],
+          completedAt: null
+        },
+        {
+          id: 't3',
+          title: 'Practice acoustic fingerstyle riff',
+          notes: 'Focus on clean hammer-ons at 80 BPM.',
+          projectId: 'p-hobbies',
+          tags: ['music'],
+          priority: 'low',
+          status: 'todo',
+          important: false,
+          myDay: true,
+          startDate: todayStr(),
+          dueDate: todayStr(),
+          dueTime: '20:00',
+          timeBlockHour: 19,
+          recurrence: 'daily',
+          locationReminder: { enabled: false, trigger: 'arrive', place: 'Home' },
+          subtasks: [],
+          attachments: [],
+          completedAt: null
+        },
+        {
+          id: 't4',
+          title: 'Prepare slide deck for study group',
+          notes: 'Keep each slide under 30 words.',
+          projectId: 'p-school',
+          tags: ['school', 'group'],
+          priority: 'high',
+          status: 'todo',
+          important: true,
+          myDay: false,
+          startDate: todayStr(),
+          dueDate: addDaysStr(2),
+          dueTime: '11:00',
+          timeBlockHour: null,
+          recurrence: 'none',
+          locationReminder: { enabled: false, trigger: 'leave', place: 'Home' },
+          subtasks: [{ id: 's5', title: 'Create diagram', done: false }],
+          attachments: [],
+          completedAt: null
+        }
+      ],
+      customHabits: [
+        { id: 'h1', name: 'Read 20 pages before sleep', streak: 2, history: [addDaysStr(-1), todayStr()] },
+        { id: 'h2', name: 'Stretch & drink 2L water', streak: 1, history: [todayStr()] }
+      ],
+      sampleEvents: [
+        { id: 'e1', title: 'Morning Lecture', hour: 9, color: '#2563eb' },
+        { id: 'e2', title: 'Mentor Sync Call', hour: 15, color: '#0284c7' }
+      ],
+      integrations: {
+        googleCalendar: true,
+        emailTasks: false,
+        slackBot: true
+      },
+      gw: {
+        activeTab: 'daily',
+        checked: {},
+        phonePledged: false,
+        steps: 0,
+        pushups: 0,
+        audioBooks: 0,
+        paperBooks: 0,
+        mirror: [false, false, false],
+        curfewTime: '22:50',
+        habitOverrides: {},
+        sticky: [{ text: '', hardest: true, done: false }, { text: '', hardest: false, done: false }, { text: '', hardest: false, done: false }],
+        coffeePerson: '',
+        coffeeQ: ['', '', ''],
+        pickedUpTab: false,
+        salary: 5000,
+        currency: 'RM',
+        bizName: '', bizCost: '', bizSpend: '', bizRepeat: '',
+        annualThree: ['', '', ''],
+        compMonthly: 1000,
+        compRate: 8,
+        compYears: 10,
+        handle: '@builder2027'
+      },
+      focus: { totalSec: 50 * 60, secLeft: 50 * 60, running: false, sessions: 1, linkedTaskId: 't1' }
+    };
+
+    // Deep-merge parsed state so nested objects (gw, focus, integrations, sticky, etc.) never become undefined
+    function mergeWithDefaults(parsed) {
+      const base = structuredClone(defaultState);
+      if (!parsed || typeof parsed !== 'object') return base;
+      const merged = {
+        ...base,
+        ...parsed,
+        theme: parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : base.theme,
+        accentTheme: typeof parsed.accentTheme === 'string' && parsed.accentTheme ? parsed.accentTheme : base.accentTheme,
+        lang: parsed.lang === 'zh' || parsed.lang === 'en' ? parsed.lang : base.lang,
+        isOnline: typeof navigator !== 'undefined' ? navigator.onLine !== false : base.isOnline,
+        projects: Array.isArray(parsed.projects) && parsed.projects.length ? parsed.projects : base.projects,
+        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : base.tasks,
+        customHabits: Array.isArray(parsed.customHabits) ? parsed.customHabits : base.customHabits,
+        sampleEvents: Array.isArray(parsed.sampleEvents) ? parsed.sampleEvents : base.sampleEvents,
+        integrations: {
+          ...base.integrations,
+          ...(parsed.integrations && typeof parsed.integrations === 'object' ? parsed.integrations : {})
+        },
+        gw: {
+          ...base.gw,
+          ...(parsed.gw && typeof parsed.gw === 'object' ? parsed.gw : {}),
+          checked: {
+            ...base.gw.checked,
+            ...(parsed.gw?.checked && typeof parsed.gw.checked === 'object' ? parsed.gw.checked : {})
+          },
+          habitOverrides: {
+            ...base.gw.habitOverrides,
+            ...(parsed.gw?.habitOverrides && typeof parsed.gw.habitOverrides === 'object' ? parsed.gw.habitOverrides : {})
+          },
+          mirror: Array.isArray(parsed.gw?.mirror) && parsed.gw.mirror.length === 3 ? parsed.gw.mirror.map(Boolean) : base.gw.mirror,
+          sticky: Array.isArray(parsed.gw?.sticky) && parsed.gw.sticky.length === 3
+            ? parsed.gw.sticky.map((s, idx) => ({
+                text: typeof s?.text === 'string' ? s.text : '',
+                hardest: Boolean(s?.hardest ?? idx === 0),
+                done: Boolean(s?.done)
+              }))
+            : base.gw.sticky,
+          coffeeQ: Array.isArray(parsed.gw?.coffeeQ) && parsed.gw.coffeeQ.length === 3
+            ? parsed.gw.coffeeQ.map(q => (typeof q === 'string' ? q : ''))
+            : base.gw.coffeeQ,
+          annualThree: Array.isArray(parsed.gw?.annualThree) && parsed.gw.annualThree.length === 3
+            ? parsed.gw.annualThree.map(g => (typeof g === 'string' ? g : ''))
+            : base.gw.annualThree
+        },
+        focus: {
+          ...base.focus,
+          ...(parsed.focus && typeof parsed.focus === 'object' ? parsed.focus : {}),
+          running: false
+        }
+      };
+      return merged;
+    }
+
+    function computeConsecutiveStreak(historyArr) {
+      if (!Array.isArray(historyArr) || historyArr.length === 0) return 0;
+      const dateSet = new Set(historyArr.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)));
+      const today = todayStr();
+      const yesterday = addDaysStr(-1);
+      let cursor = null;
+      if (dateSet.has(today)) {
+        cursor = new Date();
+      } else if (dateSet.has(yesterday)) {
+        cursor = new Date();
+        cursor.setDate(cursor.getDate() - 1);
+      } else {
+        return 0;
+      }
+      let streak = 0;
+      while (dateSet.has(formatLocalDate(cursor))) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return streak;
+    }
+
+    let state = loadState();
+    let selectedTaskId = null;
+    let draggedTaskId = null;
+    let lastDeletedTask = null;
+    let undoDeleteTimer = null;
+    let shareCardDebounceTimer = null;
+    let focusInterval = null;
+    let compoundChart = null;
+    let weeklyTasksChart = null;
+    let recognition = null;
+    let isListening = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return mergeWithDefaults(JSON.parse(raw));
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* storage fallback */ }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Escape values embedded inside single-quoted JS string literals inside HTML attributes
+    function escapeJsAttr(str) {
+      return escapeHtml(
+        String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/'/g, "\\'")
+          .replace(/\r/g, '\\r')
+          .replace(/\n/g, '\\n')
+      );
+    }
+
+    function showToast(msg, kind, undoAction) {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const tone = kind === 'success'
+        ? 'border-blue-500/40 bg-slate-900 text-white'
+        : 'border-slate-700 bg-slate-900 text-slate-100';
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-lg pointer-events-auto flex items-center justify-between gap-3 ${tone}`;
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = msg;
+      el.appendChild(textSpan);
+
+      if (typeof undoAction === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold shrink-0';
+        btn.textContent = 'Undo';
+        btn.addEventListener('click', () => {
+          undoAction();
+          el.remove();
+        });
+        el.appendChild(btn);
+      }
+
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, undoAction ? 5000 : 2500);
+    }
+
+    function formatMoney(val, curr) {
+      const n = Math.round(Number(val) || 0);
+      return (curr === 'RM' ? 'RM ' : curr) + n.toLocaleString('en-US');
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      const accent = state.accentTheme || 'blue';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.setAttribute('data-accent', accent);
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      if (state.activeView === 'analytics') renderViewport();
+    }
+
+    function setAccentTheme(accent) {
+      state.accentTheme = accent;
+      saveState();
+      applyTheme();
+      if (state.activeView === 'analytics') renderViewport();
+      openThemeModal();
+      showToast(`Theme switched to ${accent.charAt(0).toUpperCase() + accent.slice(1)}`, 'success');
+    }
+
+    function openThemeModal() {
+      const curMode = state.theme || 'dark';
+      const curAccent = state.accentTheme || 'blue';
+      const palettes = [
+        { id: 'blue', label: 'Cobalt Blue', hex: '#2563eb' },
+        { id: 'sky', label: 'Ocean Sky', hex: '#0284c7' },
+        { id: 'indigo', label: 'Deep Indigo', hex: '#4f46e5' },
+        { id: 'emerald', label: 'Forest Emerald', hex: '#059669' },
+        { id: 'rose', label: 'Crimson Rose', hex: '#e11d48' },
+        { id: 'amber', label: 'Warm Amber', hex: '#d97706' }
+      ];
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base">Theme & Appearance</h3>
+            <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Brightness Mode</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="state.theme='light'; saveState(); applyTheme(); openThemeModal();" class="p-3 rounded-xl border text-left transition ${curMode === 'light' ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-500/15' : 'border-slate-200 dark:border-slate-700'}">
+                <div class="flex items-center gap-2 text-xs font-bold"><i data-lucide="sun" class="w-4 h-4 text-amber-500"></i> Light Mode</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Crisp daylight workspace</p>
+              </button>
+              <button type="button" onclick="state.theme='dark'; saveState(); applyTheme(); openThemeModal();" class="p-3 rounded-xl border text-left transition ${curMode === 'dark' ? 'border-blue-500 bg-blue-50/70 dark:bg-blue-500/15' : 'border-slate-200 dark:border-slate-700'}">
+                <div class="flex items-center gap-2 text-xs font-bold"><i data-lucide="moon" class="w-4 h-4 text-blue-400"></i> Dark Mode</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Low-glare night focus</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Color Theme</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              ${palettes.map(p => `
+                <button type="button" onclick="setAccentTheme('${escapeJsAttr(p.id)}')" class="flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-semibold transition ${curAccent === p.id ? 'border-slate-900 dark:border-white bg-slate-100 dark:bg-slate-800 ring-2 ring-blue-500/30' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
+                  <span class="w-4 h-4 rounded-full shrink-0" style="background:${p.hex}"></span>
+                  <span class="truncate">${escapeHtml(p.label)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl theme-accent-bg text-white text-xs font-semibold">Done</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const card = document.getElementById('modal-card');
+      if (!backdrop || !card) return;
+      card.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function toggleSidebar(forceState) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (!sb || !bd) return;
+      const isOpen = !sb.classList.contains('-translate-x-full');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+      sb.classList.toggle('-translate-x-full', !nextOpen);
+      bd.classList.toggle('hidden', !nextOpen || window.innerWidth >= 1024);
+    }
+
+    function syncNetworkStatus() {
+      state.isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge() {
+      const dot = document.getElementById('sync-dot');
+      const txt = document.getElementById('sync-text');
+      if (!dot || !txt) return;
+      if (!state.isOnline) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'Offline';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        txt.textContent = 'Synced';
+      }
+    }
+
+    function toggleOfflineMode() {
+      state.isOnline = !state.isOnline;
+      updateSyncBadge();
+      showToast(
+        state.isOnline
+          ? 'Switched to Online mode — changes sync locally'
+          : 'Switched to Offline mode — changes saved locally',
+        state.isOnline ? 'success' : 'info'
+      );
+    }
+
+    function syncSearchQuery(val) {
+      const desktopInp = document.getElementById('global-search');
+      const mobileInp = document.getElementById('mobile-search-input');
+      if (desktopInp && desktopInp.value !== val) desktopInp.value = val;
+      if (mobileInp && mobileInp.value !== val) mobileInp.value = val;
+      renderViewport();
+    }
+
+    function openMobileSearchModal() {
+      const cur = document.getElementById('global-search')?.value || '';
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm">Search Tasks, Notes & Tags</h3>
+            <button type="button" onclick="closeModal()" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <input id="mobile-search-input" type="text" value="${escapeHtml(cur)}" oninput="syncSearchQuery(this.value)" placeholder="Type keyword or #tag..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none focus:border-blue-500" autofocus />
+          <div class="flex justify-between items-center pt-1">
+            <button type="button" onclick="syncSearchQuery(''); const m=document.getElementById('mobile-search-input'); if(m)m.value='';" class="text-xs text-slate-400 hover:text-slate-200">Clear filter</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-1.5 rounded-xl theme-accent-bg text-white text-xs font-semibold">Done</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function setView(viewName) {
+      state.activeView = viewName;
+      saveState();
+      toggleSidebar(false);
+      renderSidebar();
+      renderViewport();
+    }
+
+    function setLayout(layoutName) {
+      state.activeLayout = layoutName;
+      saveState();
+      renderViewport();
+    }
+
+    function quickAddStarToggle() {
+      state.quickStar = !state.quickStar;
+      const btn = document.getElementById('qc-star-btn');
+      if (btn) {
+        btn.classList.toggle('text-blue-600', state.quickStar);
+        btn.classList.toggle('text-slate-400', !state.quickStar);
+      }
+    }
+
+    function parseNaturalLanguage(raw) {
+      let text = String(raw || '').trim();
+      let priority = 'medium';
+      if (/!high\b/i.test(text)) { priority = 'high'; text = text.replace(/!high\b/i, ''); }
+      else if (/!low\b/i.test(text)) { priority = 'low'; text = text.replace(/!low\b/i, ''); }
+      else if (/!med(ium)?\b/i.test(text)) { priority = 'medium'; text = text.replace(/!med(ium)?\b/i, ''); }
+
+      const tags = [];
+      text = text.replace(/#([a-zA-Z0-9_-]+)/g, (_, tag) => {
+        const clean = tag.toLowerCase();
+        if (!tags.includes(clean)) tags.push(clean);
+        return '';
+      });
+
+      let dueDate = null;
+      let dueTime = null;
+      const timeMatch = text.match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
+      if (timeMatch) {
+        let hr = parseInt(timeMatch[1], 10);
+        const min = timeMatch[2] || '00';
+        const mer = timeMatch[3].toLowerCase();
+        if (mer === 'pm' && hr < 12) hr += 12;
+        if (mer === 'am' && hr === 12) hr = 0;
+        dueTime = `${String(hr).padStart(2, '0')}:${min}`;
+        text = text.replace(timeMatch[0], '');
+      }
+
+      if (/\btomorrow\b/i.test(text)) {
+        dueDate = addDaysStr(1);
+        text = text.replace(/\btomorrow\b/i, '');
+      } else if (/\btoday\b/i.test(text)) {
+        dueDate = todayStr();
+        text = text.replace(/\btoday\b/i, '');
+      } else {
+        const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+        const dayMatch = text.match(/\b(?:on\s+|next\s+)?(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i);
+        if (dayMatch) {
+          const targetIdx = days.indexOf(dayMatch[1].toLowerCase());
+          const now = new Date();
+          let diff = (targetIdx - now.getDay() + 7) % 7;
+          if (diff === 0) diff = 7;
+          dueDate = addDaysStr(diff);
+          text = text.replace(dayMatch[0], '');
+        }
+      }
+
+      const title = text.replace(/\s+/g, ' ').trim();
+      return { title, priority, tags, dueDate, dueTime };
+    }
+
+    function updateNlpPreview() {
+      const inp = document.getElementById('quick-capture-input');
+      const box = document.getElementById('nlp-preview');
+      if (!inp || !box) return;
+      const raw = inp.value.trim();
+      if (!raw) {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        box.innerHTML = '';
+        return;
+      }
+      const parsed = parseNaturalLanguage(raw);
+      const chips = [];
+      if (parsed.dueDate) chips.push(`<span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 font-medium">Due: ${parsed.dueDate}</span>`);
+      if (parsed.dueTime) chips.push(`<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 font-medium">Time: ${parsed.dueTime}</span>`);
+      chips.push(`<span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">Priority: ${parsed.priority}</span>`);
+      parsed.tags.forEach(t => chips.push(`<span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 font-medium">#${escapeHtml(t)}</span>`));
+      box.innerHTML = chips.join('');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function handleQuickCapture(e) {
+      e.preventDefault();
+      const inp = document.getElementById('quick-capture-input');
+      if (!inp) return;
+      const parsed = parseNaturalLanguage(inp.value);
+      if (!parsed.title) {
+        showToast('Enter a task title first');
+        return;
+      }
+      const newTask = {
+        id: 't-' + Date.now(),
+        title: parsed.title,
+        notes: '',
+        projectId: state.projects[0]?.id || 'p-personal',
+        tags: parsed.tags,
+        priority: parsed.priority,
+        status: 'todo',
+        important: state.quickStar || parsed.priority === 'high',
+        myDay: state.activeView === 'my-day' || !parsed.dueDate || parsed.dueDate === todayStr(),
+        startDate: todayStr(),
+        dueDate: parsed.dueDate || todayStr(),
+        dueTime: parsed.dueTime || '17:00',
+        timeBlockHour: null,
+        recurrence: 'none',
+        locationReminder: { enabled: false, trigger: 'arrive', place: '' },
+        subtasks: [],
+        attachments: [],
+        completedAt: null
+      };
+      state.tasks.unshift(newTask);
+      state.quickStar = false;
+      const starBtn = document.getElementById('qc-star-btn');
+      if (starBtn) { starBtn.classList.remove('text-blue-600'); starBtn.classList.add('text-slate-400'); }
+      inp.value = '';
+      updateNlpPreview();
+      saveState();
+      playSound('check');
+      renderSidebar();
+      renderViewport();
+      showToast('Task added', 'success');
+    }
+
+    function toggleVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById('voice-btn');
+      if (!SpeechRec) {
+        showToast('Voice-to-task is not supported in this browser; please type your task.');
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        isListening = true;
+        if (btn) btn.classList.add('listening-pulse', 'text-blue-600');
+        showToast('Listening... speak your task');
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        const inp = document.getElementById('quick-capture-input');
+        if (inp && transcript) { inp.value = transcript; updateNlpPreview(); }
+      };
+      recognition.onerror = () => showToast('Could not capture voice');
+      recognition.onend = () => {
+        isListening = false;
+        if (btn) btn.classList.remove('listening-pulse', 'text-blue-600');
+      };
+      recognition.start();
+    }
+
+    function getAllHabitDefinitions() {
+      const source = GW_CONTENT[state.lang]?.habits || GW_CONTENT.en.habits;
+      return ['daily', 'weekly', 'monthly', 'annual'].flatMap(k => source[k] || []);
+    }
+
+    function countGwChecked() {
+      const allHabits = getAllHabitDefinitions();
+      let n = 0;
+      allHabits.forEach(h => { if (state.gw.checked[h.id]) n++; });
+      return n;
+    }
+
+    function getHabitDisplay(rawH) {
+      const ov = state.gw.habitOverrides?.[rawH.id];
+      if (!ov) return rawH;
+      return {
+        ...rawH,
+        title: ov.title || rawH.title,
+        badge: ov.badge || rawH.badge,
+        detail: ov.detail || rawH.detail
+      };
+    }
+
+    function renderSidebar() {
+      const today = todayStr();
+      const myDayCount = state.tasks.filter(t => t.status !== 'done' && (t.myDay || t.dueDate === today)).length;
+      const impCount = state.tasks.filter(t => t.status !== 'done' && t.important).length;
+      const upCount = state.tasks.filter(t => t.status !== 'done' && t.dueDate && t.dueDate > today).length;
+      const allCount = state.tasks.filter(t => t.status !== 'done').length;
+      const totalHabits = Math.max(1, getAllHabitDefinitions().length);
+
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+      setText('badge-my-day', myDayCount);
+      setText('badge-important', impCount);
+      setText('badge-upcoming', upCount);
+      setText('badge-all', allCount);
+      setText('badge-gw', `${countGwChecked()}/${totalHabits}`);
+
+      const doneToday = state.tasks.filter(t => t.status === 'done').length;
+      const totalTasks = Math.max(1, state.tasks.length);
+      setText('sidebar-done-ratio', `${doneToday}/${state.tasks.length}`);
+      const bar = document.getElementById('sidebar-done-bar');
+      if (bar) bar.style.width = `${Math.round((doneToday / totalTasks) * 100)}%`;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const nav = btn.getAttribute('data-nav');
+        const active = nav === state.activeView;
+        btn.classList.toggle('bg-blue-50', active);
+        btn.classList.toggle('dark:bg-blue-500/15', active);
+        btn.classList.toggle('text-blue-700', active);
+        btn.classList.toggle('dark:text-blue-300', active);
+        btn.classList.toggle('font-semibold', active);
+      });
+
+      const projBox = document.getElementById('project-list');
+      if (projBox) {
+        projBox.innerHTML = state.projects.map(p => {
+          const safeId = escapeJsAttr(p.id);
+          const active = state.activeView === 'project-' + p.id;
+          return `<button onclick="setView('project-${safeId}')" class="w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-medium transition ${active ? 'bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+            <span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(p.color)}"></span><span class="truncate">${escapeHtml(p.name)}</span></span>
+            ${p.sharedWith?.length ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">${p.sharedWith.length}</span>` : ''}
+          </button>`;
+        }).join('');
+      }
+
+      const tagSet = new Set();
+      state.tasks.forEach(t => (t.tags || []).forEach(tg => tagSet.add(tg)));
+      const tagBox = document.getElementById('tag-list');
+      if (tagBox) {
+        tagBox.innerHTML = Array.from(tagSet).map(tg => {
+          const safeTag = escapeJsAttr(tg);
+          const active = state.activeView === 'tag-' + tg;
+          return `<button onclick="setView('tag-${safeTag}')" class="px-2 py-0.5 rounded-full text-[11px] font-medium transition ${active ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-slate-700'}">#${escapeHtml(tg)}</button>`;
+        }).join('');
+      }
+    }
+
+    function getFilteredTasks() {
+      const q = (document.getElementById('global-search')?.value || '').trim().toLowerCase();
+      const today = todayStr();
+      return state.tasks.filter(t => {
+        let matchView = true;
+        if (state.activeView === 'my-day') matchView = !!(t.myDay || t.dueDate === today);
+        else if (state.activeView === 'important') matchView = !!t.important;
+        else if (state.activeView === 'upcoming') matchView = !!(t.dueDate && t.dueDate >= today);
+        else if (state.activeView?.startsWith('project-')) matchView = t.projectId === state.activeView.replace('project-', '');
+        else if (state.activeView?.startsWith('tag-')) matchView = (t.tags || []).includes(state.activeView.replace('tag-', ''));
+
+        if (!matchView) return false;
+        if (!q) return true;
+        return (
+          (t.title || '').toLowerCase().includes(q) ||
+          (t.notes || '').toLowerCase().includes(q) ||
+          (t.tags || []).some(tg => tg.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function renderViewport() {
+      const vp = document.getElementById('viewport');
+      if (!vp) return;
+      const view = state.activeView || 'my-day';
+      const titleEl = document.getElementById('view-title');
+      const subEl = document.getElementById('view-subtitle');
+      const dateEl = document.getElementById('view-date');
+      const layoutSw = document.getElementById('layout-switcher');
+
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      }
+
+      const isTaskView = ['my-day', 'important', 'upcoming', 'all'].includes(view) || view.startsWith('project-') || view.startsWith('tag-');
+      if (layoutSw) layoutSw.classList.toggle('hidden', !isTaskView);
+
+      if (view === 'habits') {
+        if (titleEl) titleEl.textContent = 'Habits & Routines';
+        if (subEl) subEl.textContent = 'Daily streaks, 21 structured habits, steps, reading, and mirror check.';
+        renderHabitsView(vp);
+      } else if (view === 'focus') {
+        if (titleEl) titleEl.textContent = 'Focus Timer';
+        if (subEl) subEl.textContent = 'Deep-work focus intervals linked to your active tasks.';
+        renderFocusView(vp);
+      } else if (view === 'analytics') {
+        if (titleEl) titleEl.textContent = 'Weekly Progress';
+        if (subEl) subEl.textContent = 'Completed task trends, 20% savings check, and compound curve.';
+        renderAnalyticsView(vp);
+      } else if (view === 'groundwork') {
+        if (titleEl) titleEl.textContent = '2027 Goals & Card';
+        if (subEl) subEl.textContent = 'Your 3 core priorities, coffee prep, AI helpers, and shareable 2027 card.';
+        renderGroundworkView(vp);
+      } else if (view === 'integrations') {
+        if (titleEl) titleEl.textContent = 'Sync & Integrations';
+        if (subEl) subEl.textContent = 'Offline storage, calendar & messaging sync, and project sharing.';
+        renderIntegrationsView(vp);
+      } else {
+        if (view === 'my-day') {
+          if (titleEl) titleEl.textContent = 'My Day';
+          if (subEl) subEl.textContent = 'Focused daily plan, tomorrow’s top 3, and tonight’s phone curfew.';
+        } else if (view === 'important') {
+          if (titleEl) titleEl.textContent = 'Important';
+          if (subEl) subEl.textContent = 'High-priority and starred tasks.';
+        } else if (view === 'upcoming') {
+          if (titleEl) titleEl.textContent = 'Upcoming';
+          if (subEl) subEl.textContent = 'Scheduled tasks and deadlines ahead.';
+        } else if (view.startsWith('project-')) {
+          const proj = state.projects.find(p => 'project-' + p.id === view);
+          if (titleEl) titleEl.textContent = proj ? proj.name : 'Project';
+          if (subEl) subEl.textContent = proj?.sharedWith?.length ? `Shared with ${proj.sharedWith.join(', ')}` : 'Project tasks and checklist.';
+        } else if (view.startsWith('tag-')) {
+          const tg = view.replace('tag-', '');
+          if (titleEl) titleEl.textContent = `#${tg}`;
+          if (subEl) subEl.textContent = `Filtered by tag #${tg}`;
+        } else {
+          if (titleEl) titleEl.textContent = 'All Tasks';
+          if (subEl) subEl.textContent = 'Every task across all projects and dates.';
+        }
+        renderTaskWorkspace(vp, view);
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderTaskWorkspace(vp, view) {
+      const tasks = getFilteredTasks();
+      const today = todayStr();
+      const carryOverTasks = view === 'my-day' ? state.tasks.filter(t => t.status !== 'done' && t.dueDate && t.dueDate < today) : [];
+
+      let html = '<div class="max-w-5xl mx-auto space-y-5">';
+
+      if (view === 'my-day' && state.showGuideBanner) {
+        html += `<div class="p-4 rounded-2xl bg-blue-50/90 dark:bg-blue-500/10 border border-blue-200/80 dark:border-blue-500/25 flex items-start justify-between gap-3">
+          <div class="space-y-1 text-xs">
+            <div class="font-bold text-blue-800 dark:text-blue-200">Welcome to FlowTask</div>
+            <p class="text-slate-600 dark:text-slate-300">Use Quick Capture with natural dates/tags, switch layouts (List, Kanban, Calendar time-blocking), track daily habits, and plan your 2027 goals.</p>
+          </div>
+          <button onclick="state.showGuideBanner=false; saveState(); renderViewport();" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>`;
+      }
+
+      if (carryOverTasks.length > 0) {
+        html += `<div class="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-blue-700 dark:text-blue-300">${carryOverTasks.length} unfinished task(s) from earlier dates carried over to today.</span>
+          <button onclick="bringCarryOversToToday()" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">Set Due Today</button>
+        </div>`;
+      }
+
+      if (state.activeLayout === 'kanban') {
+        const cols = [
+          { id: 'todo', label: 'To Do' },
+          { id: 'in-progress', label: 'In Progress' },
+          { id: 'done', label: 'Completed' }
+        ];
+        html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">` + cols.map(col => {
+          const items = tasks.filter(t => t.status === col.id);
+          return `<div ondragover="event.preventDefault()" ondrop="dropTaskToStatus('${escapeJsAttr(col.id)}')" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2.5 min-h-[260px]">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">${col.label}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800">${items.length}</span>
+            </div>
+            <div class="space-y-2">${items.map(t => renderTaskCard(t, true)).join('')}</div>
+          </div>`;
+        }).join('') + `</div>`;
+      } else if (state.activeLayout === 'calendar') {
+        const hours = Array.from({ length: 15 }, (_, i) => i + 7);
+        const unscheduled = tasks.filter(t => t.status !== 'done' && (t.timeBlockHour === null || t.timeBlockHour === undefined));
+        html += `<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-1.5">
+            <div class="flex items-center justify-between pb-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Today’s Time Blocks (Drag tasks onto an hour)</div>
+              <button type="button" onclick="openAddEventModal()" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 text-xs font-semibold transition">+ Add Event</button>
+            </div>
+            ${hours.map(hr => {
+              const label = `${String(hr).padStart(2, '0')}:00`;
+              const evs = (state.sampleEvents || []).filter(e => e.hour === hr);
+              const tks = tasks.filter(t => t.timeBlockHour === hr);
+              return `<div ondragover="event.preventDefault()" ondrop="dropTaskToHour(${hr})" class="flex items-stretch gap-3 min-h-[44px] rounded-xl border border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-400 transition">
+                <div class="w-14 shrink-0 py-2 pl-2 text-xs font-semibold text-slate-400 tabular-nums">${label}</div>
+                <div class="flex-1 p-1.5 flex flex-wrap gap-1.5">
+                  ${evs.map(e => {
+                    const safeEvId = escapeJsAttr(e.id);
+                    return `<div class="px-2.5 py-1 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5" style="background:${escapeHtml(e.color)}">
+                      <span onclick="openEditEventModal('${safeEvId}')" class="cursor-pointer hover:underline">${escapeHtml(e.title)} ✎</span>
+                      <button type="button" onclick="event.stopPropagation(); deleteCalendarEvent('${safeEvId}')" title="Delete event" class="hover:opacity-80">✕</button>
+                    </div>`;
+                  }).join('')}
+                  ${tks.map(t => {
+                    const safeTid = escapeJsAttr(t.id);
+                    return `<div onclick="openDrawer('${safeTid}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200 border border-blue-200 dark:border-blue-500/30 cursor-pointer flex items-center gap-2">${escapeHtml(t.title)} <button onclick="event.stopPropagation(); unscheduleTask('${safeTid}')">✕</button></div>`;
+                  }).join('')}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Unscheduled Tasks</div>
+            ${unscheduled.length ? unscheduled.map(t => renderTaskCard(t, true)).join('') : '<p class="text-xs text-slate-400 py-4">All tasks time-blocked.</p>'}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80">` +
+          (tasks.length ? tasks.map(t => renderTaskCard(t, false)).join('') : `<div class="p-8 text-center text-sm text-slate-400">No tasks in this view yet. Add one above!</div>`) +
+          `</div>`;
+      }
+
+      if (view === 'my-day') {
+        const gw = state.gw;
+        html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+          <!-- Tomorrow's 3 Things Sticky Note -->
+          <div class="sticky-note rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-hand text-2xl font-bold text-blue-700 dark:text-blue-300">Tomorrow’s 3 Things</h4>
+              <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Star hardest → Do first</span>
+            </div>
+            <div class="space-y-2">
+              ${(gw.sticky || []).map((s, idx) => `
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleStickyHardest(${idx})" class="text-base leading-none ${s.hardest ? 'text-blue-600 dark:text-blue-400 scale-110' : 'text-slate-400'}">★</button>
+                  <input type="text" value="${escapeHtml(s.text)}" oninput="updateStickyText(${idx}, this.value)" placeholder="Priority #${idx + 1}..." class="flex-1 bg-white/80 dark:bg-slate-900/70 border border-blue-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-blue-500 ${s.done ? 'line-through opacity-55' : ''}" />
+                  <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStickyDone(${idx}, this.checked)" class="accent-blue-600 w-4 h-4 cursor-pointer" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Phone Curfew Countdown -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3">
+            <div class="flex justify-between items-center gap-2">
+              <div>
+                <h4 class="font-bold text-sm">${escapeHtml(gw.curfewTime || '22:50')} Phone Curfew</h4>
+                <p class="text-xs text-slate-500">Charge outside the bedroom for better sleep</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openEditCurfewModal()" title="Edit curfew time" class="px-2 py-0.5 rounded-lg border border-blue-200 dark:border-slate-700 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800">Edit</button>
+                <span id="curfew-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-300">Live</span>
+              </div>
+            </div>
+            <div class="text-center py-1">
+              <div id="curfew-clock" class="text-4xl font-bold tabular-nums tracking-tight">--:--:--</div>
+              <p class="text-xs text-slate-400 mt-1">until phone leaves the bedroom</p>
+            </div>
+            <button onclick="toggleCurfewPledge()" class="w-full py-2.5 rounded-xl ${gw.phonePledged ? 'bg-blue-600 text-white' : 'bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'} text-xs font-semibold transition">
+              ${gw.phonePledged ? 'Locked in Living Room Tonight ✓' : 'Confirm Phone Outside Bedroom'}
+            </button>
+          </div>
+        </div>`;
+      }
+
+      html += '</div>';
+      vp.innerHTML = html;
+      updateCurfewClock();
+    }
+
+    function renderTaskCard(t, compact) {
+      const safeId = escapeJsAttr(t.id);
+      const isDone = t.status === 'done';
+      const proj = state.projects.find(p => p.id === t.projectId);
+      const prioMap = {
+        high: 'bg-blue-600/15 text-blue-700 dark:text-blue-300',
+        medium: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+        low: 'bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+      };
+      return `<div draggable="true" ondragstart="draggedTaskId='${safeId}'" onclick="openDrawer('${safeId}')" class="group ${compact ? 'p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40' : 'px-4 py-3'} hover:bg-blue-50/40 dark:hover:bg-slate-800/60 cursor-pointer flex items-start gap-3 transition">
+        <button onclick="event.stopPropagation(); toggleTaskDone('${safeId}')" class="mt-0.5 w-5 h-5 rounded-full border-2 shrink-0 flex items-center justify-center text-xs transition ${isDone ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300 dark:border-slate-600 hover:border-blue-500'}">${isDone ? '✓' : ''}</button>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-medium truncate ${isDone ? 'line-through text-slate-400' : ''}">${escapeHtml(t.title)}</span>
+            <button onclick="event.stopPropagation(); toggleTaskImportant('${safeId}')" class="text-slate-400 hover:text-blue-600 ${t.important ? 'text-blue-600 dark:text-blue-400' : ''}">★</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px]">
+            <span class="px-1.5 py-0.5 rounded font-semibold ${prioMap[t.priority] || prioMap.medium}">${escapeHtml(t.priority || 'medium')}</span>
+            ${proj ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${escapeHtml(proj.name)}</span>` : ''}
+            ${t.dueDate ? `<span class="text-slate-400">${escapeHtml(t.dueDate)}${t.dueTime ? ' · ' + escapeHtml(t.dueTime) : ''}</span>` : ''}
+            ${t.subtasks?.length ? `<span class="text-slate-400">☑ ${t.subtasks.filter(s => s.done).length}/${t.subtasks.length}</span>` : ''}
+            ${(t.tags || []).map(tg => `<span class="text-blue-600 dark:text-blue-400">#${escapeHtml(tg)}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.status = t.status === 'done' ? 'todo' : 'done';
+      t.completedAt = t.status === 'done' ? new Date().toISOString() : null;
+      saveState();
+      playSound(t.status === 'done' ? 'check' : 'tap');
+      renderSidebar();
+      renderViewport();
+      if (selectedTaskId === id) openDrawer(id);
+    }
+
+    function toggleTaskImportant(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.important = !t.important;
+      saveState();
+      renderSidebar();
+      renderViewport();
+      if (selectedTaskId === id) openDrawer(id);
+    }
+
+    function dropTaskToStatus(status) {
+      if (!draggedTaskId) return;
+      const t = state.tasks.find(x => x.id === draggedTaskId);
+      draggedTaskId = null;
+      if (!t) return;
+      t.status = status;
+      t.completedAt = status === 'done' ? new Date().toISOString() : null;
+      saveState();
+      playSound('check');
+      renderSidebar();
+      renderViewport();
+    }
+
+    function dropTaskToHour(hour) {
+      if (!draggedTaskId) return;
+      const t = state.tasks.find(x => x.id === draggedTaskId);
+      draggedTaskId = null;
+      if (!t) return;
+      t.timeBlockHour = hour;
+      saveState();
+      playSound('check');
+      renderViewport();
+      showToast(`Time-blocked at ${String(hour).padStart(2, '0')}:00`, 'success');
+    }
+
+    function unscheduleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.timeBlockHour = null;
+      saveState();
+      renderViewport();
+    }
+
+    function bringCarryOversToToday() {
+      const today = todayStr();
+      state.tasks.forEach(t => {
+        if (t.status !== 'done' && t.dueDate && t.dueDate < today) {
+          t.dueDate = today;
+          t.myDay = true;
+        }
+      });
+      saveState();
+      renderViewport();
+      showToast('Carry-over tasks updated to today', 'success');
+    }
+
+    function openDrawer(id) {
+      selectedTaskId = id;
+      const t = state.tasks.find(x => x.id === id);
+      const drawer = document.getElementById('task-drawer');
+      const box = document.getElementById('drawer-content');
+      if (!t || !drawer || !box) return;
+      const safeTid = escapeJsAttr(t.id);
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Task Details</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="deleteTask('${safeTid}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Delete task"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <input type="text" value="${escapeHtml(t.title)}" onchange="updateTaskField('${safeTid}','title',this.value)" class="w-full text-base font-bold bg-transparent border-b border-slate-200 dark:border-slate-800 pb-2 outline-none focus:border-blue-500" />
+          <textarea rows="3" placeholder="Notes, links, or context..." onchange="updateTaskField('${safeTid}','notes',this.value)" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs outline-none focus:border-blue-500">${escapeHtml(t.notes || '')}</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Priority</label>
+            <select onchange="updateTaskField('${safeTid}','priority',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="low" ${t.priority === 'low' ? 'selected' : ''}>Low</option>
+              <option value="medium" ${t.priority === 'medium' ? 'selected' : ''}>Medium</option>
+              <option value="high" ${t.priority === 'high' ? 'selected' : ''}>High</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Project</label>
+            <select onchange="updateTaskField('${safeTid}','projectId',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              ${state.projects.map(p => `<option value="${escapeHtml(p.id)}" ${t.projectId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Start Date</label>
+            <input type="date" value="${escapeHtml(t.startDate || '')}" onchange="updateTaskField('${safeTid}','startDate',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Due Date</label>
+            <input type="date" value="${escapeHtml(t.dueDate || '')}" onchange="updateTaskField('${safeTid}','dueDate',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Due Time</label>
+            <input type="time" value="${escapeHtml(t.dueTime || '')}" onchange="updateTaskField('${safeTid}','dueTime',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="text-slate-400 font-semibold block mb-1">Repeat</label>
+            <select onchange="updateTaskField('${safeTid}','recurrence',this.value)" class="w-full px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="none" ${t.recurrence === 'none' ? 'selected' : ''}>None</option>
+              <option value="daily" ${t.recurrence === 'daily' ? 'selected' : ''}>Daily</option>
+              <option value="weekly" ${t.recurrence === 'weekly' ? 'selected' : ''}>Weekly</option>
+              <option value="monthly" ${t.recurrence === 'monthly' ? 'selected' : ''}>Monthly</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Snooze -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-slate-400">Quick Snooze / Reschedule</div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="snoozeTask('${safeTid}', 15)" class="flex-1 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-medium">+15m</button>
+            <button onclick="snoozeTask('${safeTid}', 60)" class="flex-1 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-medium">+1h</button>
+            <button onclick="snoozeTask('${safeTid}', 'tomorrow')" class="flex-1 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-medium">Tomorrow</button>
+          </div>
+        </div>
+
+        <!-- Subtasks -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-slate-400">Subtasks Checklist</div>
+          <div class="space-y-1.5">
+            ${(t.subtasks || []).map(s => `
+              <div class="flex items-center gap-2 text-xs">
+                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${safeTid}','${escapeJsAttr(s.id)}')" class="accent-blue-600 w-4 h-4" />
+                <span class="flex-1 ${s.done ? 'line-through text-slate-400' : ''}">${escapeHtml(s.title)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <form onsubmit="addSubtask(event,'${safeTid}')" class="flex gap-1.5">
+            <input id="subtask-inp" placeholder="Add step..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+            <button class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">Add</button>
+          </form>
+        </div>
+
+        <!-- Location Reminder -->
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2 text-xs">
+          <label class="flex items-center justify-between font-semibold cursor-pointer">
+            <span>Location Reminder</span>
+            <input type="checkbox" ${t.locationReminder?.enabled ? 'checked' : ''} onchange="toggleLocReminder('${safeTid}', this.checked)" class="accent-blue-600 w-4 h-4" />
+          </label>
+          <div class="flex gap-2">
+            <select onchange="updateLocReminder('${safeTid}','trigger',this.value)" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <option value="arrive" ${t.locationReminder?.trigger === 'arrive' ? 'selected' : ''}>Arrive at</option>
+              <option value="leave" ${t.locationReminder?.trigger === 'leave' ? 'selected' : ''}>Leave</option>
+            </select>
+            <input type="text" value="${escapeHtml(t.locationReminder?.place || '')}" placeholder="Place (e.g., Campus)" onchange="updateLocReminder('${safeTid}','place',this.value)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <button onclick="triggerLocationAlert('${safeTid}')" class="w-full py-1.5 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-semibold hover:bg-blue-100 transition">Test Location Alert Now</button>
+        </div>
+      `;
+
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeDrawer() {
+      selectedTaskId = null;
+      const drawer = document.getElementById('task-drawer');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function updateTaskField(id, field, val) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t[field] = val;
+      saveState();
+      renderSidebar();
+      renderViewport();
+    }
+
+    function deleteTask(id) {
+      const idx = state.tasks.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const [removed] = state.tasks.splice(idx, 1);
+      lastDeletedTask = { task: removed, index: idx };
+      saveState();
+      closeDrawer();
+      renderSidebar();
+      renderViewport();
+
+      if (undoDeleteTimer) clearTimeout(undoDeleteTimer);
+      undoDeleteTimer = setTimeout(() => { lastDeletedTask = null; }, 5200);
+
+      showToast(`Deleted "${removed.title}"`, 'info', () => {
+        if (!lastDeletedTask) return;
+        const restoreIdx = Math.min(state.tasks.length, Math.max(0, lastDeletedTask.index));
+        state.tasks.splice(restoreIdx, 0, lastDeletedTask.task);
+        lastDeletedTask = null;
+        saveState();
+        renderSidebar();
+        renderViewport();
+        showToast('Task restored', 'success');
+      });
+    }
+
+    function snoozeTask(id, minsOrDay) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      if (minsOrDay === 'tomorrow') {
+        t.dueDate = addDaysStr(1);
+        t.myDay = false;
+      } else {
+        const [hh, mm] = (t.dueTime || '12:00').split(':').map(Number);
+        const total = ((hh || 12) * 60 + (mm || 0) + Number(minsOrDay)) % (24 * 60);
+        t.dueTime = `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+      }
+      saveState();
+      openDrawer(id);
+      renderViewport();
+      showToast('Reminder snoozed', 'success');
+    }
+
+    function addSubtask(e, id) {
+      e.preventDefault();
+      const inp = document.getElementById('subtask-inp');
+      const t = state.tasks.find(x => x.id === id);
+      if (!t || !inp || !inp.value.trim()) return;
+      t.subtasks = t.subtasks || [];
+      t.subtasks.push({ id: 's-' + Date.now(), title: inp.value.trim(), done: false });
+      saveState();
+      openDrawer(id);
+      renderViewport();
+    }
+
+    function toggleSubtask(taskId, subId) {
+      const t = state.tasks.find(x => x.id === taskId);
+      const s = t?.subtasks?.find(x => x.id === subId);
+      if (!s) return;
+      s.done = !s.done;
+      saveState();
+      openDrawer(taskId);
+      renderViewport();
+    }
+
+    function toggleLocReminder(id, enabled) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.locationReminder = { ...(t.locationReminder || { trigger: 'arrive', place: '' }), enabled };
+      saveState();
+    }
+
+    function updateLocReminder(id, field, val) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.locationReminder = { ...(t.locationReminder || { enabled: true, trigger: 'arrive', place: '' }), [field]: val };
+      saveState();
+    }
+
+    function triggerLocationAlert(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      const lr = t.locationReminder || { trigger: 'arrive', place: 'Location' };
+      showToast(`Location alert: ${lr.trigger === 'leave' ? 'Left' : 'Arrived at'} ${lr.place || 'place'} — "${t.title}"`, 'success');
+    }
+
+    function toggleStickyHardest(idx) {
+      state.gw.sticky = (state.gw.sticky || []).map((s, i) => ({ ...s, hardest: i === idx }));
+      saveState();
+      renderViewport();
+    }
+
+    function updateStickyText(idx, val) {
+      if (!state.gw.sticky?.[idx]) return;
+      state.gw.sticky[idx].text = val;
+      saveState();
+    }
+
+    function toggleStickyDone(idx, done) {
+      if (!state.gw.sticky?.[idx]) return;
+      state.gw.sticky[idx].done = done;
+      saveState();
+      playSound(done ? 'check' : 'tap');
+      renderViewport();
+    }
+
+    function toggleCurfewPledge() {
+      state.gw.phonePledged = !state.gw.phonePledged;
+      if (state.gw.phonePledged) state.gw.checked.d1 = true;
+      saveState();
+      playSound(state.gw.phonePledged ? 'check' : 'tap');
+      renderSidebar();
+      renderViewport();
+    }
+
+    function openEditCurfewModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="font-bold text-base">Edit Phone Curfew Time</h3>
+          <div>
+            <label class="text-xs font-semibold text-slate-400 block mb-1">Curfew Time</label>
+            <input id="curfew-time-inp" type="time" value="${escapeHtml(state.gw.curfewTime || '22:50')}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+            <button type="button" onclick="saveCurfewTime()" class="px-4 py-2 rounded-xl theme-accent-bg text-white text-xs font-semibold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveCurfewTime() {
+      const inp = document.getElementById('curfew-time-inp');
+      if (inp && inp.value) {
+        state.gw.curfewTime = inp.value;
+        saveState();
+        updateCurfewClock();
+        renderViewport();
+      }
+      closeModal();
+    }
+
+    function openAddEventModal() {
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="font-bold text-base">Add Calendar Event</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-slate-400 font-semibold block mb-1">Title</label>
+              <input id="new-ev-title" type="text" placeholder="e.g. Study Session" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="text-slate-400 font-semibold block mb-1">Hour (7–21)</label>
+              <input id="new-ev-hour" type="number" min="7" max="21" value="11" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+            <button type="button" onclick="createCalendarEvent()" class="px-4 py-2 rounded-xl theme-accent-bg text-white text-xs font-semibold">Add Event</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function createCalendarEvent() {
+      const title = (document.getElementById('new-ev-title')?.value || '').trim();
+      const hour = Math.max(7, Math.min(21, parseInt(document.getElementById('new-ev-hour')?.value, 10) || 11));
+      if (!title) { showToast('Enter an event title'); return; }
+      state.sampleEvents = state.sampleEvents || [];
+      state.sampleEvents.push({ id: 'e-' + Date.now(), title, hour, color: '#2563eb' });
+      saveState();
+      closeModal();
+      renderViewport();
+      showToast('Event added', 'success');
+    }
+
+    function deleteCalendarEvent(eventId) {
+      state.sampleEvents = (state.sampleEvents || []).filter(e => e.id !== eventId);
+      saveState();
+      renderViewport();
+      showToast('Event removed');
+    }
+
+    function openEditEventModal(eventId) {
+      const ev = (state.sampleEvents || []).find(e => e.id === eventId);
+      if (!ev) return;
+      const safeEvId = escapeJsAttr(ev.id);
+      openModal(`
+        <div class="space-y-4">
+          <h3 class="font-bold text-base">Edit Calendar Event</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-slate-400 font-semibold block mb-1">Title</label>
+              <input id="ev-title-inp" type="text" value="${escapeHtml(ev.title)}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="text-slate-400 font-semibold block mb-1">Hour (7–21)</label>
+              <input id="ev-hour-inp" type="number" min="7" max="21" value="${ev.hour}" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+          </div>
+          <div class="flex justify-between gap-2">
+            <button type="button" onclick="deleteCalendarEvent('${safeEvId}'); closeModal();" class="px-3 py-2 rounded-xl border border-rose-500/30 text-rose-500 text-xs font-semibold">Delete</button>
+            <div class="flex gap-2">
+              <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+              <button type="button" onclick="saveEventEdit('${safeEvId}')" class="px-4 py-2 rounded-xl theme-accent-bg text-white text-xs font-semibold">Save</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveEventEdit(eventId) {
+      const ev = (state.sampleEvents || []).find(e => e.id === eventId);
+      const tInp = document.getElementById('ev-title-inp');
+      const hInp = document.getElementById('ev-hour-inp');
+      if (ev && tInp && tInp.value.trim()) {
+        ev.title = tInp.value.trim();
+        ev.hour = Math.max(7, Math.min(21, parseInt(hInp?.value, 10) || ev.hour));
+        saveState();
+        renderViewport();
+      }
+      closeModal();
+    }
+
+    function updateCurfewClock() {
+      const el = document.getElementById('curfew-clock'); if (!el) return;
+      const parts = String(state.gw.curfewTime || '22:50').split(':');
+      const cHour = Math.max(0, Math.min(23, parseInt(parts[0], 10) || 22));
+      const cMin = Math.max(0, Math.min(59, parseInt(parts[1], 10) || 50));
+      const now = new Date(), tgt = new Date(now); tgt.setHours(cHour, cMin, 0, 0);
+      if (now >= tgt) tgt.setDate(tgt.getDate() + 1);
+      const diff = Math.max(0, Math.floor((tgt - now) / 1000));
+      el.textContent = `${String(Math.floor(diff/3600)).padStart(2,'0')}:${String(Math.floor((diff%3600)/60)).padStart(2,'0')}:${String(diff%60).padStart(2,'0')}`;
+    }
+  </script>
+
+  <script id="flowtask-habits-focus-analytics">
+    function renderHabitsView(vp) {
+      const c = GW_CONTENT[state.lang] || GW_CONTENT.en;
+      const gw = state.gw;
+ 
