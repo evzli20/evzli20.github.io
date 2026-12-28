@@ -1035,6 +1035,10 @@
       toggleSidebar(false);
       renderSidebar();
       renderViewport();
+      const mainEl = document.querySelector('main');
+      const vpEl = document.getElementById('viewport');
+      if (mainEl) mainEl.scrollTop = 0;
+      if (vpEl) vpEl.scrollTop = 0;
     }
 
     function setLayout(layoutName) {
