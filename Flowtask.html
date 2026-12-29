@@ -95,6 +95,10 @@
                 <div>
                     <div class="px-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workspace</div>
                     <div class="space-y-0.5">
+                        <button onclick="toggleTimerWidget()" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition">
+                            <span class="flex items-center gap-2.5"><span>⏱️</span> Focus Timer</span>
+                            <span id="sidebarTimerDisplay" class="text-[11px] font-bold tabular-nums">25:00</span>
+                        </button>
                         <button onclick="setActiveView('habits')" data-nav="habits" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium transition">
                             <span class="flex items-center gap-2.5"><span>🔥</span> Habits & Streaks</span>
                             <span id="habitBadge" class="text-xs px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">0</span>
@@ -155,10 +159,10 @@
                     </div>
 
                     <!-- Mini Focus Timer Trigger -->
-                    <button onclick="toggleTimerWidget()" id="headerTimerBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-xs font-semibold transition">
-                        <span id="headerTimerDot" class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                        <span id="headerTimerModeLabel" class="hidden sm:inline text-[10px] uppercase tracking-wider opacity-80">Focus</span>
-                        <span id="headerTimerDisplay" class="tabular-nums">25:00</span>
+                    <button onclick="toggleTimerWidget()" id="headerTimerBtn" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/30 text-xs font-semibold transition">
+                        <span id="headerTimerDot" class="w-2 h-2 rounded-full bg-white"></span>
+                        <span id="headerTimerModeLabel" class="hidden sm:inline text-[10px] uppercase tracking-wider opacity-90">Focus</span>
+                        <span id="headerTimerDisplay" class="tabular-nums font-bold">25:00</span>
                     </button>
 
                     <!-- Notification Toggle -->
@@ -1168,6 +1172,41 @@
             return `<div class="max-w-6xl mx-auto space-y-2">${tasks.map(t => renderTaskCard(t)).join('')}</div>`;
         }
 
+        function renderKanbanView(tasks) {
+            const cols = [
+                { id: 'todo', label: 'To Do', dot: 'bg-slate-400' },
+                { id: 'inprogress', label: 'In Progress', dot: 'bg-indigo-500' },
+                { id: 'done', label: 'Done', dot: 'bg-emerald-500' }
+            ];
+            return `
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                    ${cols.map(col => {
+                        const colTasks = tasks.filter(t => (t.status || (t.completed ? 'done' : 'todo')) === col.id);
+                        return `
+                            <div class="bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-3 min-h-[260px] flex flex-col gap-2.5 transition"
+                                ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                                ondragleave="this.classList.remove('drag-over')"
+                                ondrop="onKanbanDrop(event, '${col.id}'); this.classList.remove('drag-over')">
+                                <div class="flex items-center justify-between px-1 mb-0.5">
+                                    <span class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                        <span class="w-2 h-2 rounded-full ${col.dot}"></span>
+                                        ${col.label}
+                                    </span>
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-500 shadow-2xs">${colTasks.length}</span>
+                                </div>
+                                <div class="space-y-2 flex-1">
+                                    ${colTasks.length
+                                        ? colTasks.map(t => renderTaskCard(t, true)).join('')
+                                        : `<div class="border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl p-4 text-center text-[11px] text-slate-400">Drop tasks here</div>`
+                                    }
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
         /* =====================================================================
            UPGRADED POMODORO FOCUS TIMER (Custom Durations, Chime & Notifications)
         ===================================================================== */
@@ -1418,13 +1457,15 @@
                 el.className = `flex-1 py-1.5 rounded-lg transition ${active ? `bg-white dark:bg-slate-700 ${activeText} shadow-sm` : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`;
             });
 
-            // Persistent Header Mini-Timer Badge
+            // Persistent Header & Sidebar Mini-Timer Badges
             document.getElementById('headerTimerDisplay').textContent = timeStr;
+            const sidebarTimer = document.getElementById('sidebarTimerDisplay');
+            if (sidebarTimer) sidebarTimer.textContent = timeStr;
             document.getElementById('headerTimerModeLabel').textContent = shortLabel;
             const dot = document.getElementById('headerTimerDot');
-            dot.className = `w-2 h-2 rounded-full ${isWork ? 'bg-indigo-500' : isShort ? 'bg-emerald-500' : 'bg-sky-500'} ${timerState.running ? 'animate-pulse' : ''}`;
+            dot.className = `w-2 h-2 rounded-full bg-white ${timerState.running ? 'animate-pulse' : ''}`;
             const headerBtn = document.getElementById('headerTimerBtn');
-            headerBtn.className = `flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition ${isWork ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100' : isShort ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100' : 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 hover:bg-sky-100'}`;
+            headerBtn.className = `flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-white shadow-sm text-xs font-semibold transition ${isWork ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/30' : isShort ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-500/30' : 'bg-sky-600 hover:bg-sky-700 shadow-sky-500/30'}`;
 
             // Notification permission label
             const notifStatus = document.getElementById('timerNotifStatus');
@@ -1471,9 +1512,12 @@
                     const dayTasks = state.tasks.filter(t => t.dueDate === iso);
                     const isToday = iso === todayIso(0);
                     cells.push(`
-                        <div class="h-24 p-1.5 rounded-xl border ${isToday ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} overflow-y-auto">
+                        <div class="h-24 p-1.5 rounded-xl border transition ${isToday ? 'border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/30' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} overflow-y-auto"
+                            ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                            ondragleave="this.classList.remove('drag-over')"
+                            ondrop="onCalendarDayDrop(event, '${iso}'); this.classList.remove('drag-over')">
                             <div class="text-[11px] font-semibold mb-1 ${isToday ? 'text-indigo-600' : 'text-slate-500'}">${d}</div>
-                            ${dayTasks.map(t => `<div onclick="openDetailDrawer('${t.id}')" class="cursor-pointer truncate text-[10px] px-1.5 py-0.5 rounded mb-0.5 ${t.completed ? 'line-through opacity-50 bg-slate-100 dark:bg-slate-800' : 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200'}">${escapeHtml(t.title)}</div>`).join('')}
+                            ${dayTasks.map(t => `<div draggable="true" ondragstart="onTaskDragStart(event, '${t.id}')" onclick="openDetailDrawer('${t.id}')" class="cursor-grab active:cursor-grabbing truncate text-[10px] px-1.5 py-0.5 rounded mb-0.5 ${t.completed ? 'line-through opacity-50 bg-slate-100 dark:bg-slate-800' : 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-800 dark:text-indigo-200 hover:brightness-95'}">${escapeHtml(t.title)}</div>`).join('')}
                         </div>
                     `);
                 }
@@ -1499,7 +1543,10 @@
                         <div class="flex gap-1">${modeBtns}</div>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
-                        <div class="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
+                        <div class="lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 transition"
+                            ondragover="event.preventDefault(); this.classList.add('drag-over')"
+                            ondragleave="this.classList.remove('drag-over')"
+                            ondrop="onUnscheduleDrop(event); this.classList.remove('drag-over')">
                             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Unscheduled (${unscheduled.length})</div>
                             <div class="space-y-2">
                                 ${unscheduled.map(t => `
@@ -1524,7 +1571,7 @@
                                             <div class="w-12 text-[11px] font-medium text-slate-400 pt-1 shrink-0">${label}</div>
                                             <div class="flex-1 flex flex-wrap gap-2 items-center">
                                                 ${blocks.map(b => `
-                                                    <div onclick="openDetailDrawer('${b.id}')" class="cursor-pointer flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200 text-xs font-medium">
+                                                    <div draggable="true" ondragstart="onTaskDragStart(event, '${b.id}')" onclick="openDetailDrawer('${b.id}')" class="cursor-grab active:cursor-grabbing flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-200 text-xs font-medium">
                                                         <span>${escapeHtml(b.title)}</span>
                                                         <button onclick="event.stopPropagation(); updateTaskField('${b.id}', 'timeBlockHour', null)" class="text-indigo-400 hover:text-rose-500">✕</button>
                                                     </div>
@@ -1538,6 +1585,29 @@
                     </div>
                 </div>
             `;
+        }
+
+        function onCalendarDayDrop(e, isoDate) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            const t = state.tasks.find(x => x.id === id);
+            if (!t) return;
+            t.dueDate = isoDate;
+            t.reminderSent = false;
+            saveState();
+            showToast(`Moved "${t.title}" to ${isoDate}`, 'success');
+            render();
+        }
+
+        function onUnscheduleDrop(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            const t = state.tasks.find(x => x.id === id);
+            if (!t) return;
+            t.timeBlockHour = null;
+            saveState();
+            showToast(`Unscheduled "${t.title}"`, 'info');
+            render();
         }
 
         function onTimeBlockDrop(e, hour) {
