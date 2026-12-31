@@ -637,6 +637,7 @@
             let tags = [];
             let dueDate = null;
             let dueTime = null;
+            let durationMinutes = null;
 
             // Priority (!high, !med, !medium, !low)
             const priMatch = clean.match(/!(high|medium|med|low)\b/i);
@@ -691,14 +692,36 @@
                 }
             }
 
+            // Duration (e.g., "20m", "30 min", "45 mins", "1h", "1.5 hours")
+            const durMatch = clean.match(/\b(?:for\s+)?(\d+(?:\.\d+)?)\s*(m|min|mins|minute|minutes|h|hr|hrs|hour|hours)\b/i);
+            if (durMatch) {
+                const num = parseFloat(durMatch[1]);
+                const unit = durMatch[2].toLowerCase();
+                if (num > 0) {
+                    durationMinutes = unit.startsWith('h') ? Math.round(num * 60) : Math.round(num);
+                    clean = clean.replace(durMatch[0], '');
+                }
+            }
+
             return {
                 title: clean.replace(/\s+/g, ' ').trim(),
                 priority,
                 folderId,
                 tags,
                 dueDate,
-                dueTime
+                dueTime,
+                durationMinutes
             };
+        }
+
+        function formatDuration(mins) {
+            if (!mins) return '';
+            if (mins >= 60) {
+                const h = Math.floor(mins / 60);
+                const m = mins % 60;
+                return m ? `${h}h ${m}m` : `${h}h`;
+            }
+            return `${mins}m`;
         }
 
         function updateNlpPreview(val) {
@@ -708,6 +731,7 @@
             const pills = [];
             if (p.dueDate) pills.push(`<span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium">📅 ${p.dueDate}</span>`);
             if (p.dueTime) pills.push(`<span class="px-2 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-300 text-[11px] font-medium">⏰ ${p.dueTime}</span>`);
+            if (p.durationMinutes) pills.push(`<span class="px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-300 text-[11px] font-medium">⏱️ ${formatDuration(p.durationMinutes)}</span>`);
             if (p.priority) {
                 const c = p.priority === 'high' ? 'bg-rose-50 text-rose-600' : p.priority === 'medium' ? 'bg-amber-50 text-amber-600' : 'bg-blue-50 text-blue-600';
                 pills.push(`<span class="px-2 py-0.5 rounded-full ${c} text-[11px] font-semibold">! ${p.priority}</span>`);
@@ -747,7 +771,8 @@
                 dueDate: p.dueDate || (state.activeView === 'myday' ? todayIso(0) : ''),
                 dueTime: p.dueTime || '',
                 timeBlockHour: null,
-                durationHours: 1,
+                durationMinutes: p.durationMinutes || null,
+                durationHours: p.durationMinutes ? Math.max(0.25, +(p.durationMinutes / 60).toFixed(2)) : 1,
                 recurrence: 'none',
                 location: '',
                 assignee: 'you',
@@ -1129,6 +1154,7 @@
                             ${priorityBadge(t.priority)}
                             ${folder ? `<span class="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">${folder.icon} ${escapeHtml(folder.name)}</span>` : ''}
                             ${t.dueDate ? `<span class="${isOverdue ? 'text-rose-600 font-semibold' : ''}">📅 ${t.dueDate}${t.dueTime ? ' ' + t.dueTime : ''}</span>` : ''}
+                            ${t.durationMinutes ? `<span class="px-1.5 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 font-medium">⏱️ ${formatDuration(t.durationMinutes)}</span>` : ''}
                             ${t.recurrence && t.recurrence !== 'none' ? `<span title="Recurring">🔁 ${t.recurrence}</span>` : ''}
                             ${t.location ? `<span class="text-indigo-500">📍 ${escapeHtml(t.location)}</span>` : ''}
                             ${subTotal > 0 ? `<span class="text-slate-400">☑️ ${subDone}/${subTotal}</span>` : ''}
